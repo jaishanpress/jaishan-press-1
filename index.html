@@ -9,23 +9,6 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200" id="ogImage">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-(function(){
-  try{
-    var id = new URLSearchParams(location.search).get('id');
-    if(!id && location.pathname.indexOf('/news/')===0) id = location.pathname.replace('/news/','').replace('/','');
-    if(!id) return;
-    fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/news/'+id+'.json')
-    .then(r=>r.json()).then(n=>{
-      if(!n) return;
-      if(n.image) document.getElementById('ogImage').setAttribute('content', n.image);
-      document.getElementById('ogTitle').setAttribute('content', n.title||'جيشان برس');
-      document.getElementById('ogDesc').setAttribute('content', (n.text||'').substring(0,150));
-      document.title = (n.title||'جيشان برس') + ' | جيشان برس';
-    }).catch(()=>{});
-  }catch(e){}
-})();
-</script>
 <style>
 *{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;background:#fff;margin:0;padding-bottom:70px;color:#111}
 .topbar{background:#A6192E;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 14px;font-size:12px;flex-wrap:wrap;gap:6px}
@@ -247,7 +230,7 @@ window.openAuthorsPage=function(){document.getElementById('homePage').style.disp
 window.openAuthor=function(name){currentAuthor=name;document.getElementById('homePage').style.display='none';document.getElementById('authorPage').style.display='block';document.getElementById('aName').innerText=name;let a=getAuthorByName(name);document.getElementById('aRole').innerText=a?.role||'كاتب';document.getElementById('aPhoto').innerHTML=a?.photo?`<img src="${a.photo}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #A6192E">`:'';let list=allNews.filter(n=>(n.author||'قسم الأخبار - جيشان برس')===name);document.getElementById('aCount').innerText=list.length+' خبر ومقال';document.getElementById('authorNewsList').innerHTML=list.map(n=>`<div class="card" onclick="openNewsByKey('${allKeys[allNews.indexOf(n)]}')"><div class="c-body"><h2>${escapeHtml(n.title)}</h2><p>${escapeHtml((n.text||'').substring(0,120))}</p></div></div>`).join('')||'<p style="text-align:center;color:#888">لا توجد أعمال بعد</p>'};
 window.openPagesMenu=function(){document.getElementById('homePage').style.display='none';document.getElementById('pagesMenuPage').style.display='block';document.getElementById('pagesMenuList').innerHTML=Object.keys(allPages).map(k=>`<div class="card" onclick="viewPage('${k}')"><div class="c-body"><h2>${escapeHtml(allPages[k].title)}</h2></div></div>`).join('')||'<p style="text-align:center;color:#888">لا توجد صفحات بعد</p>';window.scrollTo(0,0)};
 window.openStaticPage=function(t){document.getElementById('homePage').style.display='none';document.getElementById('staticPage').style.display='block';document.getElementById('staticContent').innerHTML=t==='about'?`<h1>من نحن</h1><p>جيشان برس موقع إخباري يمني جنوبي مستقل، من مديرية جيشان بمحافظة أبين. رئيس التحرير: الصحفي أبوبكر المنصوري</p>`:`<h1>تواصل معنا</h1><p>📧 bkra7567@gmail.com<br>💬 واتساب: قناة جيشان برس<br>رئيس التحرير: الصحفي أبوبكر المنصوري</p>`};
-window.shareWA=function(){if(currentNews)window.open('https://wa.me/?text='+encodeURIComponent(currentNews.title+'\n\nhttps://jaishan-press-1.vercel.app/news/'+currentKey),'_blank')};
+window.shareWA=function(){if(currentNews)window.open('https://wa.me/?text='+encodeURIComponent(currentNews.title+'\n\nاقرأ الخبر كامل هنا 👇\nhttps://jaishan-press-1-ufmv.vercel.app/api/news/'+currentKey),'_blank')};
 (function(){const BASE=21480;const today=new Date().toDateString();const last=localStorage.getItem('jaishan_real_visit_date');const isNew=last!==today;if(isNew)localStorage.setItem('jaishan_real_visit_date',today);const r=ref(db,'stats/realVisitors');if(isNew){runTransaction(r,c=>(c||0)+1).then(res=>{document.getElementById('visitors').innerText=BASE+(res.snapshot.val()||0);let sv=document.getElementById('statVisitors');if(sv)sv.innerText=BASE+(res.snapshot.val()||0)})}else{onValue(r,s=>{document.getElementById('visitors').innerText=BASE+(s.val()||0);let sv=document.getElementById('statVisitors');if(sv)sv.innerText=BASE+(s.val()||0)},{onlyOnce:true})}})();
 onValue(ref(db,'news'),(snap)=>{const d=snap.val();if(!d){allNews=[];allKeys=[];buildTicker([]);renderList([]);return}allKeys=Object.keys(d).reverse();allNews=allKeys.map(k=>d[k]);document.getElementById('newsCount').innerText=allNews.length;buildTicker(allNews);renderFiltered();renderAdmin();let pid=new URLSearchParams(location.search).get('id');if(!pid && location.pathname.indexOf('/news/')===0) pid=location.pathname.replace('/news/','').replace('/','');if(pid&&allKeys.includes(pid))openNewsByKey(pid)});
 </script>
