@@ -9,8 +9,7 @@
 <meta property="og:description" content="صوت الجنوب يصل للعالم - أخبار الجنوب والعالم">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaishan-press-1.vercel.app/">
-<meta property="og:image" content="https://jaishan-press-1.vercel.app/logo.jpg">
-<link rel="icon" href="logo.jpg">
+<meta property="og:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800">
 <style>
 *{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;background:#f2f2f2;margin:0;padding:0;padding-bottom:60px;color:#222;transition:.3s}
 body.dark{background:#111;color:#eee}body.dark .logo,body.dark .card,body.dark .hero,body.dark .mini-card,body.dark .writer-card,body.dark .admin,body.dark .social-box,body.dark .detail,body.dark .stats,body.dark .search-box,body.dark .static-page{background:#1e1e1e;color:#eee}body.dark .card p,body.dark .hero-body p{color:#ccc}body.dark input,body.dark textarea,body.dark select{background:#2a2a2a;color:#fff;border-color:#444}
@@ -57,7 +56,7 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 </head>
 <body>
 <div class="topbar"><div style="display:flex;gap:6px"><button onclick="openAdmin()">لوحة التحكم ⚙️</button><button class="darkbtn" onclick="toggleDark()">🌙 وضع ليلي</button></div><span>رئيس التحرير: أبوبكر المنصوري</span></div>
-<div class="logo"><div style="width:80px;height:80px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #c9a227;background:#fff"><img src="logo.jpg" style="width:100%;height:100%;object-fit:cover;display:block" alt="صحيفة جيشان برس" onerror="this.src='https://jaishan-press-1.vercel.app/logo.jpg'"></div><div style="text-align:center"><h1>صحيفة جيشان برس</h1><p>يومية مستقلة جامعة - أخبار - مقالات - تقارير</p><b>JAISHAN PRESS</b></div></div>
+<div class="logo"><div style="width:70px;height:70px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #ddd"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><rect width="200" height="66.7" fill="#D21034"/><rect y="66.7" width="200" height="66.7" fill="#FFFFFF"/><rect y="133.3" width="200" height="66.7" fill="#000000"/><polygon points="200,0 115,100 200,200" fill="#00A9E0"/><polygon points="172,78 178,94 195,94 181,104 186,121 172,111 158,121 163,104 149,94 166,94" fill="#D21034"/></svg></div><div style="text-align:center"><h1>صحيفة جيشان برس</h1><p>يومية مستقلة جامعة - أخبار - مقالات - تقارير</p><b>JAISHAN PRESS</b></div></div>
 <div class="date-bar" id="todayDate">عدن - صحيفة جيشان برس</div>
 <nav id="mainNav"><button onclick="filterCat('الكل',this)" class="active">الرئيسية</button><button onclick="filterCat('عاجل',this)">عاجل</button><button onclick="filterCat('أخبار الجنوب',this)">أخبار الجنوب</button><button onclick="filterCat('أخبار اليمن',this)">أخبار اليمن</button><button onclick="filterCat('أخبار العالم',this)">أخبار العالم</button><button onclick="filterCat('مقالات',this)">مقالات وآراء</button><button onclick="filterCat('تقارير',this)">تقارير وتحقيقات</button><button onclick="filterCat('اقتصاد',this)">اقتصاد</button><button onclick="filterCat('رياضة',this)">رياضة</button><button onclick="filterCat('ثقافة',this)">ثقافة ومجتمع</button><button onclick="filterCat('فيديو',this)">فيديو</button><button onclick="showWriters()">كتّاب جيشان ✍️</button><button onclick="showStaticPage('about')">من نحن</button><button onclick="showStaticPage('contact')">اتصل بنا 📩</button></nav>
 <div id="homePage">
