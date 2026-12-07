@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/news/:id", "destination": "/api/index.js?id=:id" }
+    { "source": "/api/:path*", "destination": "/api/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
