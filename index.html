@@ -66,7 +66,7 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 </style>
 </head>
 <body>
-<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+ <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="topbar"><div style="display:flex;gap:6px"><button class="darkbtn" onclick="toggleDark()">🌙 ليلي</button></div><span>جيشان برس - صحيفة إلكترونية | صوت الجنوب يصل للعالم</span></div>
 <div class="masthead" onclick="mastheadClick()"><div style="display:flex;align-items:center;justify-content:center;gap:12px"><div style="width:62px;height:62px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #ddd"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><rect width="200" height="66.7" fill="#D21034"/><rect y="66.7" width="200" height="66.7" fill="#FFFFFF"/><rect y="133.3" width="200" height="66.7" fill="#000000"/><polygon points="200,0 115,100 200,200" fill="#00A9E0"/><polygon points="172,70 179,90 200,90 183,103 189,124 172,112 155,124 161,103 144,90 165,90" fill="#D21034"/></svg></div><div style="text-align:right"><h1 id="siteName">جيشان برس</h1><div class="tagline">صحيفة إلكترونية - يومية مستقلة جامعة - أخبار - مقالات - تقارير</div></div></div><div class="owner-line">رئيس التحرير والمالك: <b>الصحفي أبوبكر المنصوري</b></div></div>
 <div class="date-bar" id="todayDate">عدن - جيشان برس</div>
@@ -119,8 +119,8 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <div id="writerDetailPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع</button><div id="writerDetailContent"></div></div>
 <div id="staticPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button><div id="staticContent" class="static-page"></div><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button></div>
 <div id="detailPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button><div class="detail"><div class="d-body"><span class="badge badge-عاجل" id="dCat">عاجل</span><h1 id="dTitle"></h1><div class="d-meta"><span id="dDate"></span><span id="dAuthor">✍️ جيشان برس</span><span id="dViews">👁️ مشاهدة</span><span id="dReadTime"></span></div></div><img id="dImg" class="main-detail" src="" onerror="this.src='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800'"><div class="d-body"><div id="dStats" style="background:#fff3cd;padding:12px;border-radius:8px;display:flex;gap:12px;justify-content:space-around;text-align:center;margin:10px 0"></div><p id="dText"></p><div id="dVideo"></div><div id="dWriterBox"></div><div class="wa-cta" onclick="window.open('https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36','_blank')">💬 تابعنا على واتساب ليصلك كل جديد<small>جيشان برس - صوت الجنوب يصل للعالم</small></div><div class="share-row"><button style="background:#25D366;color:#fff" onclick="shareWA()">💬 واتساب</button><button style="background:#1877F2;color:#fff" onclick="shareFB()">فيسبوك</button><button style="background:#000;color:#fff" onclick="shareX()">إكس</button><button style="background:#c00000;color:#fff" onclick="shareYT()">▶️ يوتيوب</button></div><button onclick="likeCurrent()" style="width:100%;margin-top:10px;padding:12px;border:0;background:#c00000;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold">❤️ إعجاب بهذا الخبر</button><button onclick="copyLink()" style="width:100%;margin-top:10px;padding:12px;border:1px dashed #c00000;background:#fff;border-radius:8px;cursor:pointer">🔗 نسخ رابط الخبر</button><div class="section">📰 أخبار ذات صلة</div><div id="relatedBox"></div></div></div><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button></div>
-<div class="bottom"><button style="background:#25D366" onclick="window.open('https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36','_blank')">واتساب</button><button style="background:#1877F2" onclick="window.open('https://www.facebook.com/share/1CLri6Dot2/','_blank')">فيسبوك</button><button style="background:#000" onclick="window.open('https://x.com/JayshanNewsYE','_blank')">إكس</button><button style="background:#c00000" onclick="window.open('https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB','_blank')">يوتيوب</button><button style="background:#333" onclick="showStaticPage('contact')">اتصل بنا</button></div>
-<script>
+<div class="bottom"><button style="background:#25D366" onclick="window.open('https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36','_blank')">واتساب</button><button style="background:#1877F2" onclick="window.open('https://www.facebook.com/share/1CLri6Dot2/','_blank')">فيسبوك</button><button style="background:#000" onclick="window.open('https://x.com/JayshanNewsYE','_blank')">إكس</button><button style="background:#c00000" onclick="window.open('https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB','_blank')">يوتيوب</button><button style="background:#333" onclick="showStaticPage('contact')">اتصل بنا</button></div> 
+  <script>
 try{document.getElementById('todayDate').innerText='عدن - '+new Date().toLocaleDateString('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' | جيشان برس';if(localStorage.getItem('jaishan_dark')==='1')document.body.classList.add('dark');}catch(e){}
 window.addEventListener('scroll',()=>{document.getElementById('topBtn').style.display=window.scrollY>600?'block':'none';});
 let mastheadClicks=0;window.mastheadClick=function(){mastheadClicks++;if(mastheadClicks>=3){mastheadClicks=0;openAdmin();}setTimeout(()=>mastheadClicks=0,2000);};
@@ -136,6 +136,17 @@ const FB_URL="https://www.facebook.com/share/1CLri6Dot2/";
 const X_URL="https://x.com/JayshanNewsYE";
 const WA_URL="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36";
 let allNews=[]; let allKeys=[]; let allWriters=[]; let writerKeys=[]; let allPages=[]; let pageKeys=[]; let allCats=[]; let currentNews=null; let currentKey=null; let currentFilter='الكل';
+// ✅ الإصلاح: فتح الخبر من الرابط بعد ما توصل الأخبار
+const SHARED_ID = new URLSearchParams(location.search).get('id');
+let sharedOpened = false;
+function tryOpenShared(){
+  if(!SHARED_ID || sharedOpened) return;
+  if(allKeys.includes(SHARED_ID)){
+    sharedOpened = true;
+    const idx = allKeys.indexOf(SHARED_ID);
+    showNewsByKey(SHARED_ID, allNews[idx]);
+  }
+}
 const DEFAULT_AUTHOR="جيشان برس";
 const BASE_CATS=["عاجل","أخبار الجنوب","أخبار اليمن","أخبار العالم","مقالات","تقارير","رياضة","اقتصاد","ثقافة","فيديو","حوادث","منوعات","الطقس"];
 let ADMIN_PASS = localStorage.getItem('jaishan_admin_pass') || 'gigigi321';
@@ -254,8 +265,10 @@ function renderAll(list){
   let liBox=document.getElementById('likesStatBox');
   if(liBox) liBox.style.display=totalLikes>=20?'block':'none';
   buildTicker(list);renderFront();renderFiltered();renderAdmin();renderWriters();renderNav();
-  const params=new URLSearchParams(location.search);const id=params.get('id');if(id&&allKeys.includes(id)){const idx=allKeys.indexOf(id);showNewsByKey(id,allNews[idx]);}
+  // ✅ الإصلاح: بدل الكود القديم اللي كان يقرأ id ولا يفتح الخبر
+  const params=new URLSearchParams(location.search);
   const adminParam=params.get('admin');if(adminParam==='1'){openAdmin();}
+  tryOpenShared();
 }
 const welcome=[{title:"جيشان برس تطلق موقعها الرسمي الجديد - صوت الجنوب يصل للعالم",text:"أطلقت جيشان برس، برئاسة تحرير الصحفي أبوبكر المنصوري، لتكون منبراً جنوبياً عالمياً ينقل أخبار الجنوب والعالم.",image:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800",cat:"عاجل",author:"جيشان برس",time:Date.now(),views:0,likes:0,shares:0,inTicker:true}];
 renderNav();renderAll(welcome);
@@ -267,7 +280,7 @@ runTransaction(ref(db,'stats/visitors'),(cur)=>{let v=cur||0; if(v<40000) return
   }
 }catch(e){}
 onValue(ref(db,'stats/visitors'),(snap)=>{let v=snap.val()||0;let el=document.getElementById('visitors');if(el)el.innerText=v.toLocaleString('ar-EG');});
-onValue(ref(db,'news'),(snap)=>{const data=snap.val();if(!data){allNews=welcome;allKeys=['welcome'];renderAll(welcome);return;}allKeys=Object.keys(data).reverse();allNews=allKeys.map(k=>data[k]);renderAll(allNews);});
+onValue(ref(db,'news'),(snap)=>{const data=snap.val();if(!data){allNews=welcome;allKeys=['welcome'];renderAll(welcome);return;}allKeys=Object.keys(data).reverse();allNews=allKeys.map(k=>data[k]);renderAll(allNews);tryOpenShared();});
 onValue(ref(db,'writers'),(snap)=>{const data=snap.val()||{};writerKeys=Object.keys(data);allWriters=Object.values(data);renderWriters();renderAdmin();renderWritersPage();renderNav();});
 onValue(ref(db,'pages'),(snap)=>{const data=snap.val()||{};pageKeys=Object.keys(data);allPages=Object.values(data);renderAdmin();});
 onValue(ref(db,'categories'),(snap)=>{const data=snap.val()||{};allCats=Object.values(data);renderAdmin();renderNav();});
@@ -275,4 +288,4 @@ onValue(ref(db,'settings/tickerSpeed'),(snap)=>{const v=snap.val();if(v==='slow'
 const savedName=localStorage.getItem('jaishan_site_name');if(savedName){document.getElementById('siteName').innerText=savedName;document.getElementById('footerName').innerText=savedName+' - JAISHAN PRESS';}
 </script>
 </body>
-  </html>
+</html>
