@@ -298,5 +298,16 @@ box.innerHTML='<h3>📤 مشاركة الخبر</h3><button class="btn-group" on
 dText.parentNode.insertBefore(box,dText.nextSibling);
 },1000);
 </script>
+<script>
+  try{
+    fetch('https://abacus.jasoncameron.dev/hit/jaishanpress-1/visits').then(function(r){return r.json();}).then(function(d){
+      var el = document.getElementById('visitorCount');
+      if(el) el.textContent = d.value;
+    }).catch(function(){
+      var el2 = document.getElementById('visitorCount');
+      if(el2) el2.textContent = 1240;
+    });
+  }catch(e){}
+</script>  
 </body>
 </html>    
