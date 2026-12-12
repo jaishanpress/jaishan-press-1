@@ -277,9 +277,9 @@ renderNav(); applySiteSettings();
 <script>
 function jaishanBuildGroup(){
   var n = window.currentNews || {};
-  var title = n.title || (document.querySelector('h1') ? document.querySelector('h1').innerText : '');
+   var title = n.title || n.tit || (document.getElementById('dTitle') ? document.getElementById('dTitle').innerText : '') || (document.querySelector('.detail-title') ? document.querySelector('.detail-title').innerText : '') || (document.querySelector('h2') ? document.querySelector('h2').innerText : ''); 
   var txt = n.text || (document.getElementById('dText') ? document.getElementById('dText').innerText : '');
-  var cat = n.cat || 'عاجل';
+   var cat = n.cat || n.category || (document.querySelector('.badge') ? document.querySelector('.badge').innerText : 'عاجل'); 
   if(cat==='أخبار اليمن') cat='اليمن';
   if(cat==='أخبار العالم') cat='العالم';
   var link = window.getShareLink ? window.getShareLink() : location.href;
