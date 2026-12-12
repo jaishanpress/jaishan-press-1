@@ -224,29 +224,74 @@ function renderProSections(){
   let html='';
   cats.forEach(([cat,title])=>{
     let items=allNews.filter(n=>n.cat===cat).slice(0,3); if(items.length===0) return;
-    let cards=items.map(n=>{let idx=allNews.indexOf(n); return `<div class="pro-card" onclick="openNewsByIndex(${idx})"><img src="${n.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="pro-card-body"><span class="badge ${catClass(n.cat)}">${n.cat}</span><span class="time-ago" style="float:left">${timeAgo(n.time)}</span><h4>${n.title}</h4><div style="font-size:12px;color:#777">✍️ ${n.author||DEFAULT_AUTHOR} | ${readTime(n.text)}</div></div></div>`;}).join('');
-    html+=`<div class="pro-section"><div class="pro-section-head"><h3>${title}</h3><button onclick="filterCat('${cat}',this)">عرض الكل ➜</button></div><div class="pro-grid">${cards}</div></div>`;
+    let cards=items.map(n=>{let idx=allNews.indexOf(n); return `<div class="pro-card" onclick="openNewsByIndex(${idx})"><img src="${n.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="pro-card-body"><span class="badge ${catClass(n.cat)}">${n.cat}</span><span class="time-ago" style="float:left">${timeAgo(n.time)}</span><h4>${n.tit
+// تكملة الملف الناقص
   });
-  box.innerHTML=html;
+  box.innerHTML = html;
 }
-function renderFront(){if(allNews.length===0){document.getElementById('frontGrid').innerHTML='<div class="loading-box">⏳ جاري تحميل الأخبار...</div>';return;}let pinned=allNews.find(n=>n.pinned)||allNews[0];let heroIdx=allNews.indexOf(pinned);let side=allNews.filter(n=>n!==pinned).slice(0,4);let sideHtml=side.map(n=>{let idx=allNews.indexOf(n);return `<div class="pro-side-item" onclick="openNewsByIndex(${idx})"><img src="${n.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div><span class="badge ${catClass(n.cat)}" style="font-size:11px">${n.cat}</span><h3>${n.title}</h3><div style="font-size:11px;color:#888"><span class="time-ago">${timeAgo(n.time)}</span></div></div></div>`;}).join('');document.getElementById('frontGrid').innerHTML=`<div class="pro-hero"><div class="pro-main" onclick="openNewsByIndex(${heroIdx})"><img src="${pinned.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="overlay"><span class="badge ${catClass(pinned.cat)}">${pinned.cat}</span> <span class="time-ago">${timeAgo(pinned.time)}</span><h2>${pinned.title}</h2><p>${pinned.text.substring(0,160)}...</p><div style="font-size:12px;margin-top:8px">✍️ ${pinned.author||DEFAULT_AUTHOR} | ${readTime(pinned.text)}</div></div></div><div class="pro-side">${sideHtml}</div></div>`;let arts=allNews.filter(n=>n.cat==='مقالات').slice(0,4);let abox=document.getElementById('articlesList');abox.innerHTML='';arts.forEach(n=>{let idx=allNews.indexOf(n);abox.innerHTML+=`<div class="card" onclick="openNewsByIndex(${idx})"><div class="c-body"><span class="badge ${catClass(n.cat)}">مقالات</span> <span class="time-ago">${timeAgo(n.time)}</span><h2>${n.title}</h2><p>✍️ ${n.author||DEFAULT_AUTHOR}</p><div class="meta">${viewsHtml(n)}<span>${readTime(n.text)}</span></div></div></div>`;});let most=[...allNews].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,3);let mbox=document.getElementById('mostRead');mbox.innerHTML='';most.forEach(n=>{let idx=allNews.indexOf(n);mbox.innerHTML+=`<div class="card" onclick="openNewsByIndex(${idx})"><div class="c-body"><span class="badge badge-عاجل">🔥 الأكثر قراءة</span> <span class="time-ago">${timeAgo(n.time)}</span><h2>${n.title}</h2><div class="meta">${viewsHtml(n)}</div></div></div>`;});}
-function renderWriters(){let box=document.getElementById('writersList');if(!box)return;box.innerHTML='';if(allWriters.length===0){box.innerHTML=`<div class="writer-card" onclick="showWriterPageByIndex(-1)"><img src="${FALLBACK_IMG}"><div><b>الصحفي أبوبكر المنصوري</b><div style="font-size:12px;color:#777">رئيس التحرير والمالك</div></div></div>`;}else{allWriters.forEach((w,i)=>{box.innerHTML+=`<div class="writer-card" onclick="showWriterPageByIndex(${i})"><img src="${w.img}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div><b>${w.name}</b><div style="font-size:12px;color:#777">${w.bio||''} - ${allNews.filter(n=>n.author===w.name).length} مقال</div></div></div>`;});}let sel=document.getElementById('authorSelect');if(sel)sel.innerHTML='<option value="جيشان برس">جيشان برس (افتراضي)</option>'+allWriters.map(w=>`<option value="${w.name}">${w.name}</option>`).join('');}
-function renderWritersPage(){let box=document.getElementById('writersPageList');if(!box)return;box.innerHTML='';if(allWriters.length===0){box.innerHTML=`<div class="writer-row"><img src="${FALLBACK_IMG}"><div style="flex:1"><b>الصحفي أبوبكر المنصوري</b><div style="font-size:12px;color:#777">رئيس التحرير والمالك - جيشان برس</div><div class="writer-btns"><button style="background:#4CAF50;color:#fff" onclick="showWriterPageByIndex(-1)">👁️ عرض صفحته</button></div></div></div>`;return;}allWriters.forEach((w,i)=>{let key=writerKeys[i];box.innerHTML+=`<div class="writer-row"><img src="${w.img}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div style="flex:1"><b>${w.name}</b><div style="font-size:12px;color:#777">${w.bio||''}</div><div style="font-size:12px;color:#c00000">${allNews.filter(n=>n.author===w.name).length} مقال</div><div class="writer-btns"><button style="background:#4CAF50;color:#fff" onclick="showWriterPageByIndex(${i})">👁️ عرض صفحته</button><button style="background:#2196F3;color:#fff" onclick="addArticleForWriter('${w.name.replace(/'/g,"")}')">📝 إضافة مقال له</button><button style="background:#ffcc00" onclick="editWriter('${key}')">✏️ تعديل</button><button style="background:#c00000;color:#fff" onclick="deleteWriter('${key}')">🗑️ حذف</button></div></div></div>`;});}
-function renderAdmin(){const box=document.getElementById('adminList');box.innerHTML='';allNews.forEach((n,i)=>{let key=allKeys[i];box.innerHTML+=`<div class="admin-item"><b>${n.title} - ${n.cat} - 👁️ ${n.views||0} ❤️ ${n.likes||0} ✈️ ${n.shares||0} ${n.pinned?'📌':''}</b><div style="display:flex;gap:4px;flex-wrap:wrap"><button style="background:#4CAF50;color:#fff" onclick="viewNews('${key}')">👁️ عرض</button><button style="background:#ffcc00" onclick="editNews('${key}')">تعديل</button><button style="background:#2196F3;color:#fff" onclick="togglePin('${key}')">تثبيت</button><button style="background:#9E9E9E;color:#fff" onclick="toggleTicker('${key}')">${n.inTicker===false?'إظهار في الشريط':'إخفاء من الشريط'}</button><button style="background:#c00000;color:#fff" onclick="deleteNews('${key}')">حذف</button></div></div>`;});let wbox=document.getElementById('writersAdminList');if(wbox){wbox.innerHTML='';allWriters.forEach((w,i)=>{let key=writerKeys[i];wbox.innerHTML+=`<div class="admin-item"><b>${w.name}</b><div><button onclick="showWriterPageByIndex(${i})">عرض صفحته</button> <button style="background:#2196F3;color:#fff" onclick="addArticleForWriter('${w.name.replace(/'/g,"")}')">إضافة مقال</button> <button style="background:#ffcc00" onclick="editWriter('${key}')">تعديل</button> <button style="background:#c00000;color:#fff" onclick="deleteWriter('${key}')">حذف</button></div></div>`;});}let pbox=document.getElementById('pagesList');if(pbox){pbox.innerHTML=allPages.map((p,i)=>`<div class="admin-item"><b>${p.title}</b><button style="background:#c00000;color:#fff" onclick="deletePage('${pageKeys[i]}')">حذف</button></div>`).join('');}let cbox=document.getElementById('catsList');if(cbox){cbox.innerHTML=allCats.map(c=>`<div class="admin-item"><b>${c.name}</b></div>`).join('')||'<p style="color:#888">لا توجد تصنيفات مخصصة بعد</p>';}let tbox=document.getElementById('tickerList');if(tbox){tbox.innerHTML=allNews.map((n,i)=>`<div class="admin-item"><b>${n.title}</b><button onclick="toggleTicker('${allKeys[i]}')">${n.inTicker===false?'إظهار':'إخفاء'}</button></div>`).join('');}}
-function buildTicker(list){ const track=document.getElementById('jayshanTickerTrack'); if(!track) return; let useList=list; if(!useList||useList.length===0){track.innerHTML='<span>⏳ جاري تحميل الأخبار... يرجى الانتظار</span>';return;} const sorted=[...useList].filter(n=>n.inTicker!==false).sort((a,b)=>b.time-a.time); const items=sorted.map((n)=>{ const idx=allNews.indexOf(n); const key=allKeys[idx]||'welcome'; const link=key!=='welcome'?SITE_URL+'/api/og?id='+key:SITE_URL+'/'; let catLabel=n.cat; if(n.cat==='مقالات') catLabel='مقال رأي'; let titleText=(n.title||'').trim(); if(titleText.length<15 && n.text){ titleText = titleText + ' - ' + n.text.substring(0,60); } if(n.cat==='مقالات') titleText = `${titleText} - بقلم ${n.author||DEFAULT_AUTHOR}`; return `<span class="j-item"><span class="j-cat">${catLabel}</span><span>${titleText}</span><a href="${link}">اقرأ المزيد ←</a><span class="j-dot">•</span></span>`; }).join(''); const html=items+items; if(track.innerHTML!==html) track.innerHTML=html; applyGlobalTickerSpeed(); }
-function renderAll(list){ document.getElementById('newsCount').innerText=list.length; let totalLikes=list.reduce((s,n)=>s+(n.likes||0),0); let totalShares=list.reduce((s,n)=>s+(n.shares||0),0); document.getElementById('likesTotal').innerText=totalLikes.toLocaleString('ar-EG'); document.getElementById('sharesTotal').innerText=totalShares.toLocaleString('ar-EG'); let shBox=document.getElementById('sharesStatBox'); if(shBox) shBox.style.display=totalShares>=20?'block':'none'; let liBox=document.getElementById('likesStatBox'); if(liBox) liBox.style.display=totalLikes>=20?'block':'none'; buildTicker(list);renderFront();renderProSections();renderFiltered();renderAdmin();renderWriters();renderNav();applySiteSettings(); const params=new URLSearchParams(location.search); const adminParam=params.get('admin');if(adminParam==='1'){openAdmin();} tryOpenShared(); }
-renderNav();
-try{ if(!sessionStorage.getItem('jaishan_counted')){ sessionStorage.setItem('jaishan_counted','1'); runTransaction(ref(db,'stats/visitors'),(cur)=>{let v=cur||0; if(v<40000) return 40001; return v+1;}); } }catch(e){}
-onValue(ref(db,'stats/visitors'),(snap)=>{let v=snap.val()||0;let el=document.getElementById('visitors');if(el)el.innerText=v.toLocaleString('ar-EG');});
-onValue(ref(db,'news'),(snap)=>{const data=snap.val();if(!data){allNews=[];allKeys=[];renderAll([]);return;}allKeys=Object.keys(data).reverse();allNews=allKeys.map(k=>data[k]);renderAll(allNews);tryOpenShared();});
-onValue(ref(db,'writers'),(snap)=>{const data=snap.val()||{};writerKeys=Object.keys(data);allWriters=Object.values(data);renderWriters();renderAdmin();renderWritersPage();renderNav();});
-onValue(ref(db,'pages'),(snap)=>{const data=snap.val()||{};pageKeys=Object.keys(data);allPages=Object.values(data);renderAdmin();});
-onValue(ref(db,'categories'),(snap)=>{const data=snap.val()||{};allCats=Object.values(data);renderAdmin();renderNav();});
-onValue(ref(db,'settings/tickerSpeed'),(snap)=>{const v=snap.val();if(v==='slow'||v==='normal'||v==='fast'){globalTickerSpeed=v;applyGlobalTickerSpeed();}else{globalTickerSpeed='slow';applyGlobalTickerSpeed();}});
-onValue(ref(db,'settings/siteSettings'),(snap)=>{const v=snap.val(); if(v){ siteSettings={...siteSettings,...v}; applySiteSettings(); }});
-onValue(ref(db,'editors'),(snap)=>{const d=snap.val()||{}; const box=document.getElementById('editorsList'); if(box) box.innerHTML=Object.entries(d).map(([k,e])=>`<div class="admin-item"><b>${e.name}</b><button onclick="removeEditor('${k}')" style="background:#c00000;color:#fff">حذف</button></div>`).join('');});
-window.removeEditor=function(k){ if(confirm('حذف المحرر؟')) remove(ref(db,'editors/'+k)); };
-const savedName=localStorage.getItem('jaishan_site_name');if(savedName){document.getElementById('siteName').innerText=savedName;document.getElementById('footerName').innerText=savedName+' - JAISHAN PRESS';}
+function renderFront(){
+  const pinned = allNews.find(n=>n.pinned);
+  const box = document.getElementById('frontGrid');
+  if(!box) return;
+  if(!pinned){ box.innerHTML=''; return; }
+  let idx = allNews.indexOf(pinned);
+  box.innerHTML = `<div class="pro-hero"><div class="pro-main" onclick="openNewsByIndex(${idx})"><img src="${pinned.image||FALLBACK_IMG}"><div class="overlay"><span class="badge ${catClass(pinned.cat)}">${pinned.cat}</span><h2>${pinned.title}</h2><p>${pinned.text.substring(0,120)}...</p></div></div></div>`;
+  renderProSections();
+}
+function renderWritersPage(){
+  const box=document.getElementById('writersPageList'); if(!box) return;
+  box.innerHTML = allWriters.map((w,i)=>`<div class="writer-row" onclick="showWriterPage('${w.name}')"><img src="${w.img}"><div><b>${w.name}</b><div style="font-size:12px;color:#777">${w.bio||''}</div></div></div>`).join('') || '<p style="text-align:center">لا يوجد كتّاب بعد</p>';
+}
+function renderWriters(){
+  const box=document.getElementById('writersList'); if(!box) return;
+  box.innerHTML = allWriters.slice(0,6).map(w=>`<div class="writer-card" onclick="showWriterPage('${w.name}')"><img src="${w.img}"><div><b>${w.name}</b><div style="font-size:12px;color:#777">${w.bio||''}</div></div></div>`).join('');
+}
+function renderAdminList(){
+  const box=document.getElementById('adminList'); if(!box) return;
+  box.innerHTML = allNews.map((n)=>{
+    let k = allKeys[allNews.indexOf(n)];
+    return `<div class="admin-item"><b>${n.title.substring(0,60)}</b><div style="display:flex;gap:5px"><button onclick="viewNews('${k}')">عرض</button><button onclick="editNews('${k}')">تعديل</button><button onclick="deleteNews('${k}')" style="background:#c00000;color:#fff">حذف</button></div></div>`;
+  }).join('');
+}
+function renderAll(){
+  renderFiltered(); renderProSections(); renderFront(); renderWriters(); renderWritersPage(); renderAdminList();
+  const nc=document.getElementById('newsCount'); if(nc) nc.innerText=allNews.length;
+}
+onValue(ref(db,'news'), (s)=>{
+  const d=s.val()||{}; const pairs=Object.entries(d).sort((a,b)=>(b[1].time||0)-(a[1].time||0));
+  allKeys=pairs.map(p=>p[0]); allNews=pairs.map(p=>p[1]);
+  renderAll(); tryOpenShared();
+});
+onValue(ref(db,'writers'), (s)=>{ const d=s.val()||{}; writerKeys=Object.keys(d); allWriters=Object.values(d); renderWriters(); renderWritersPage(); const sel=document.getElementById('authorSelect'); if(sel){ sel.innerHTML='<option value="جيشان برس">جيشان برس (افتراضي)</option>'+allWriters.map(w=>`<option>${w.name}</option>`).join(''); } });
+onValue(ref(db,'pages'), (s)=>{ const d=s.val()||{}; pageKeys=Object.keys(d); allPages=Object.values(d); });
+onValue(ref(db,'categories'), (s)=>{ const d=s.val()||{}; allCats=Object.values(d); renderNav(); });
+onValue(ref(db,'settings/siteSettings'), (s)=>{ if(s.val()){ siteSettings={...siteSettings, ...s.val()}; applySiteSettings(); } });
+onValue(ref(db,'settings/tickerSpeed'), (s)=>{ if(s.val()){ globalTickerSpeed=s.val(); applyGlobalTickerSpeed(); } });
+renderNav(); applySiteSettings();
+</script>
+<style>
+.share-group-box{background:#d9f2c8;padding:14px;border-radius:14px;margin:14px 0;text-align:center}
+.share-group-box button{width:100%;padding:14px;border:0;border-radius:20px;color:#fff;font-size:17px;font-weight:bold;margin-bottom:10px}
+.btn-group{background:#25D366}.btn-channel{background:#075E54}
+</style>
+<script>
+function jaishanBuildGroup(){
+var txt=window.currentNews?window.currentNews.text:'';
+var cat=window.currentNews?window.currentNews.cat:'عاجل';
+if(cat==='أخبار اليمن')cat='اليمن'; if(cat==='أخبار الجنوب')cat='الجنوب';
+var lines=txt.split('\n').filter(function(t){return t.trim();}).slice(0,5);
+var link=window.getShareLink?window.getShareLink():'https://jaishan-press-1.vercel.app/';
+return `*#${cat} | صحيفة جيشان برس*\n\n`+lines.map(function(l){return '🔴 '+l.trim();}).join('\n\n')+`\n\n_إقرأ المزيد من جيشان برس_\n`+link;
+}
+window.shareGroup=function(){window.open('https://wa.me/?text='+encodeURIComponent(jaishanBuildGroup()),'_blank');};
+window.shareChannel=function(){window.open('https://wa.me/?text='+encodeURIComponent(jaishanBuildGroup()),'_blank');};
+setInterval(function(){
+var dText=document.getElementById('dText'); if(!dText) return;
+if(document.getElementById('jaishanShareBox')) return;
+var box=document.createElement('div'); box.id='jaishanShareBox'; box.className='share-group-box';
+box.innerHTML='<h3>📤 مشاركة الخبر</h3><button class="btn-group" onclick="shareGroup()">💬 إرسال للقروب</button><button class="btn-channel" onclick="shareChannel()">📢 إرسال للقناة</button>';
+dText.parentNode.insertBefore(box,dText.nextSibling);
+},1000);
 </script>
 </body>
-</html>  
+</html>    
