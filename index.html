@@ -276,12 +276,16 @@ renderNav(); applySiteSettings();
 </style>
 <script>
 function jaishanBuildGroup(){
-var txt=window.currentNews?window.currentNews.text:'';
-var cat=window.currentNews?window.currentNews.cat:'عاجل';
-if(cat==='أخبار اليمن')cat='اليمن'; if(cat==='أخبار الجنوب')cat='الجنوب';
-var lines=txt.split('\n').filter(function(t){return t.trim();}).slice(0,5);
-var link=window.getShareLink?window.getShareLink():'https://jaishan-press-1.vercel.app/';
-return `*#${cat} | صحيفة جيشان برس*\n\n`+lines.map(function(l){return '🔴 '+l.trim();}).join('\n\n')+`\n\n_إقرأ المزيد من جيشان برس_\n`+link;
+  var n = window.currentNews || {};
+  var title = n.title || (document.querySelector('h1') ? document.querySelector('h1').innerText : '');
+  var txt = n.text || (document.getElementById('dText') ? document.getElementById('dText').innerText : '');
+  var cat = n.cat || 'عاجل';
+  if(cat==='أخبار اليمن') cat='اليمن';
+  if(cat==='أخبار العالم') cat='العالم';
+  var link = window.getShareLink ? window.getShareLink() : location.href;
+  link = link.replace('jaishan-press-1.vercel.app','jaishanpress-1.vercel.app');
+  var cleanTxt = txt.split('\n').filter(function(l){return l.trim()!=='';}).join('\n');
+  return '*#'+cat+' | '+title+'*\n\n'+cleanTxt+'\n\n_إقرأ المزيد من جيشان برس_\n'+link;
 }
 window.shareGroup=function(){window.open('https://wa.me/?text='+encodeURIComponent(jaishanBuildGroup()),'_blank');};
 window.shareChannel=function(){window.open('https://wa.me/?text='+encodeURIComponent(jaishanBuildGroup()),'_blank');};
