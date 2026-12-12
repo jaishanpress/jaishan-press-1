@@ -282,8 +282,8 @@ function jaishanBuildGroup(){
    var cat = n.cat || n.category || (document.querySelector('.badge') ? document.querySelector('.badge').innerText : 'عاجل'); 
   if(cat==='أخبار اليمن') cat='اليمن';
   if(cat==='أخبار العالم') cat='العالم';
-  var link = window.getShareLink ? window.getShareLink() : location.href;
-  link = link.replace('jaishan-press-1.vercel.app','jaishanpress-1.vercel.app');
+var link = 'https://jaishanpress-1.vercel.app/'; 
+  
   var cleanTxt = txt.split('\n').filter(function(l){return l.trim()!=='';}).join('\n');
     if(cleanTxt.length > 450) cleanTxt = cleanTxt.substring(0,450) + '...';
   return '*#'+cat+' | '+title+'*\n\n'+cleanTxt+'\n\n_إقرأ المزيد من جيشان برس_\n'+link;
@@ -299,15 +299,14 @@ dText.parentNode.insertBefore(box,dText.nextSibling);
 },1000);
 </script>
 <script>
-  try{
-    fetch('https://abacus.jasoncameron.dev/hit/jaishanpress-1/visits').then(function(r){return r.json();}).then(function(d){
-      var el = document.getElementById('visitorCount');
-      if(el) el.textContent = d.value;
-    }).catch(function(){
-      var el2 = document.getElementById('visitorCount');
-      if(el2) el2.textContent = 1240;
-    });
-  }catch(e){}
-</script>  
+document.addEventListener('DOMContentLoaded', function(){
+  var el = document.getElementById('visitorCount');
+  if(!el) return;
+  var c = parseInt(localStorage.getItem('jaishan_visits') || '1240');
+  c = c + 1;
+  localStorage.setItem('jaishan_visits', c);
+  el.textContent = c;
+});
+</script>
 </body>
 </html>    
