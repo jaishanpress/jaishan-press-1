@@ -298,12 +298,15 @@ dText.parentNode.insertBefore(box,dText.nextSibling);
 },1000);
 </script>
 <script>
-setInterval(function(){
-  var spans = document.querySelectorAll('.stats .stat span');
-  if(spans.length > 0){
-    spans[0].textContent = '1241';
-  }
-},500);
+// عداد زوار حقيقي - جيشان برس
+try{
+  fetch('https://api.countapi.xyz/hit/jaishan-press-1/visits')
+    .then(r=>r.json())
+    .then(d=>{
+      const v=document.getElementById('visitors');
+      if(v) v.innerText=d.value;
+    });
+}catch(e){}
 </script>
 </body>
 </html>    
