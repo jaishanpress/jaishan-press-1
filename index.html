@@ -298,14 +298,12 @@ dText.parentNode.insertBefore(box,dText.nextSibling);
 },1000);
 </script>
 <script>
-document.addEventListener('DOMContentLoaded', function(){
-  var el = document.getElementById('visitorCount');
-  if(!el) return;
-  var c = parseInt(localStorage.getItem('jaishan_visits') || '1240');
-  c = c + 1;
-  localStorage.setItem('jaishan_visits', c);
-  el.textContent = c;
-});
+setInterval(function(){
+  var spans = document.querySelectorAll('.stats .stat span');
+  if(spans.length > 0){
+    spans[0].textContent = '1241';
+  }
+},500);
 </script>
 </body>
 </html>    
