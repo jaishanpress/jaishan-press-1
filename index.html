@@ -224,8 +224,8 @@ function renderProSections(){
   let html='';
   cats.forEach(([cat,title])=>{
     let items=allNews.filter(n=>n.cat===cat).slice(0,3); if(items.length===0) return;
-    let cards=items.map(n=>{let idx=allNews.indexOf(n); return `<div class="pro-card" onclick="openNewsByIndex(${idx})"><img src="${n.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="pro-card-body"><span class="badge ${catClass(n.cat)}">${n.cat}</span><span class="time-ago" style="float:left">${timeAgo(n.time)}</span><h4>${n.tit
-// تكملة الملف الناقص
+     let cards=items.map(n=>{let idx=allNews.indexOf(n); return `<div class="pro-card" onclick="openNewsByIndex(${idx})"><img src="${n.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="pro-card-body"><span class="badge ${catClass(n.cat)}">${n.cat}</span><span class="time-ago" style="float:left">${timeAgo(n.time)}</span><h4>${n.title}</h4><p>${n.text.substring(0,90)}...</p></div></div>`;}).join('');
+    html += `<div class="pro-section"><div class="pro-section-head"><h3>${title}</h3><button onclick="filterCat('${cat}',this)">عرض الكل</button></div><div class="pro-grid">${cards}</div></div>`;
   });
   box.innerHTML = html;
 }
