@@ -285,6 +285,7 @@ function jaishanBuildGroup(){
   var link = window.getShareLink ? window.getShareLink() : location.href;
   link = link.replace('jaishan-press-1.vercel.app','jaishanpress-1.vercel.app');
   var cleanTxt = txt.split('\n').filter(function(l){return l.trim()!=='';}).join('\n');
+    if(cleanTxt.length > 450) cleanTxt = cleanTxt.substring(0,450) + '...';
   return '*#'+cat+' | '+title+'*\n\n'+cleanTxt+'\n\n_إقرأ المزيد من جيشان برس_\n'+link;
 }
 window.shareGroup=function(){window.open('https://wa.me/?text='+encodeURIComponent(jaishanBuildGroup()),'_blank');};
