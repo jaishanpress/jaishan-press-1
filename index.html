@@ -282,8 +282,7 @@ function jaishanBuildGroup(){
    var cat = n.cat || n.category || (document.querySelector('.badge') ? document.querySelector('.badge').innerText : 'عاجل'); 
   if(cat==='أخبار اليمن') cat='اليمن';
   if(cat==='أخبار العالم') cat='العالم';
-var link = 'https://jaishanpress-1.vercel.app/'; 
-  
+var link = 'https://jaishan-press-1.vercel.app/';
   var cleanTxt = txt.split('\n').filter(function(l){return l.trim()!=='';}).join('\n');
     if(cleanTxt.length > 450) cleanTxt = cleanTxt.substring(0,450) + '...';
   return '*#'+cat+' | '+title+'*\n\n'+cleanTxt+'\n\n_إقرأ المزيد من جيشان برس_\n'+link;
