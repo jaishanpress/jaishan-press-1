@@ -351,5 +351,18 @@ setTimeout(function(){
   }
 }, 2500);
 </script>
+<script>
+setInterval(function(){
+  try{
+    var all = document.querySelectorAll('div,p,span');
+    for(var i=0;i<all.length;i++){
+      var el = all[i];
+      if(el.innerHTML && el.innerHTML.indexOf('bit.ly/4ByoENi')!==-1 && el.innerHTML.indexOf('اضغط هنا')===-1){
+        el.innerHTML = el.innerHTML.replace(/https:\/\/bit\.ly\/4ByoENi/g, '<a href="https://bit.ly/4ByoENi" target="_blank" style="display:inline-block; background:#25D366; color:white; padding:13px 30px; border-radius:30px; font-size:17px; font-weight:bold; text-decoration:none;">اضغط هنا 👈</a>');
+      }
+    }
+  }catch(e){}
+},500);
+</script>
 </body>
                                                        </html>
