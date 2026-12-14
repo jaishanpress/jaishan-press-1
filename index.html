@@ -351,7 +351,16 @@ setTimeout(function(){
   }
 }, 2500);
 </script>
-<script>
+<style>
+img{
+  object-position: top center !important;
+}
+.news-card img, .card img, .news-image img{
+  object-fit: cover !important;
+  object-position: top center !important;
+  height: 220px !important;
+}
+</style><script>
 setInterval(function(){
   try{
     var all = document.querySelectorAll('div,p,span');
