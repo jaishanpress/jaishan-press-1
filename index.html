@@ -307,14 +307,16 @@ setInterval(function(){
 </script>
 <script>
 try{ fetch('https://abacus.jasoncameron.dev/hit/jaishan-press-1/visits').then(function(r){return r.json();}).then(function(d){ var v=document.getElementById('visitors'); if(v && d && d.value!=null) v.innerText=d.value; }).catch(function(){ var c=parseInt(localStorage.getItem('jaishan_visits')||'0')+1; localStorage.setItem('jaishan_visits',c); var v=document.getElementById('visitors'); if(v) v.innerText=c; }); }catch(e){}
-</script>
-</body>
- // إصلاح العداد - يبدأ من 43423
 setTimeout(function(){
   var el = document.getElementById('visitors');
   if(el){
     var v = parseInt(el.innerText.replace(/[^0-9]/g,'')) || 0;
     el.innerText = (43423 + v).toLocaleString('ar-EG');
   }
-}, 2500); 
+}, 2500);
+</script>
+</body>
+</html>
+
+
                                                                                                                                                                                                                                                                                  </html>                                                                                                                     
