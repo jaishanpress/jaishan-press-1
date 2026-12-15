@@ -106,6 +106,8 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <div class="owner-sec"><h4>9 - رسائل القراء 📩</h4><div id="messagesList">لا توجد رسائل بعد</div><button class="publish" onclick="loadMessages()">تحديث الرسائل 🔄</button></div>
 <div class="owner-sec"><h4>10 - إدارة المستخدمين</h4><p style="font-size:13px">أضف محرر، واعطه صلاحية إضافة خبر فقط، بدون كلمة سر المالك.</p><input id="editorName" placeholder="اسم المحرر"><input id="editorPass" placeholder="كلمة سر المحرر"><button class="publish" onclick="addEditor()">إضافة محرر ✅</button><div id="editorsList"></div></div>
 <div class="owner-sec"><h4>11 - الأرقام الحقيقية 📊 - تظهر لك فقط</h4><p style="font-size:13px">الزوار يشوفون رقم عام فقط. هنا تشوف الرقم الحقيقي من قاعدة البيانات.</p><button class="publish" onclick="refreshRealStats()">تحديث الأرقام الحقيقية 🔄</button></div>
+<div class="owner-sec"><h4>12 - عدد الزوار - تحكم كامل 👁️</h4><p style="font-size:13px">الرقم اللي يطلع للزوار = الرقم الأساسي + الزوار الحقيقيين الجدد. اكتب أي رقم تبغاه.</p><label>الرقم الأساسي - يضاف للزوار:</label><input id="visitorBase" type="number" placeholder="مثال: 43423"><label>إضافة زوار الآن - اكتب رقم وينضاف:</label><input id="visitorAdd" type="number" placeholder="مثال: 1000"><button class="publish" onclick="saveVisitorSettings()">حفظ عدد الزوار ✅</button><p id="visitorPreview" style="font-size:13px;background:#e8f5e9;padding:8px;border-radius:6px">العدد الحالي اللي يشوفه الزوار: ...</p></div>
+<div class="owner-sec"><h4>13 - الشريط المتحرك - تحكم كامل 📰</h4><label>نص جديد للشريط - اكتب أي خبر عاجل تبغاه يطلع في الشريط:</label><input id="customTickerText" placeholder="مثال: عاجل .. طيران حربي يشن غارات ..."><button class="publish" onclick="addCustomTicker()">إضافة للشريط ✅</button><label>سرعة الشريط:</label><select id="tickerSpeedSelect"><option value="slow">بطيء جداً 🐢</option><option value="normal">عادي 🚶</option><option value="fast">سريع 🐇</option></select><button class="publish" onclick="saveTickerSpeedManual()">حفظ سرعة الشريط ✅</button><div id="customTickerList"></div></div>
 </div>
 <button onclick="closeAdmin()" style="width:100%;margin-top:8px;padding:10px;border:0;background:#eee;border-radius:8px">إغلاق</button><h4 style="margin-top:20px">كل الأخبار - عرض / تعديل / حذف / تثبيت:</h4><div id="adminList"></div></div>
 <div id="frontGrid"><div class="loading-box">⏳ جاري تحميل الأخبار... يرجى الانتظار</div></div>
@@ -180,6 +182,13 @@ window.addEditor=function(){ const n=document.getElementById('editorName').value
 window.downloadBackup=function(){const data={news:allNews,writers:allWriters,pages:allPages,date:new Date().toISOString(),site:'jaishan-press'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jaishan-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();alert('تم تحميل النسخة ✅');};
 window.restoreBackup=async function(inp){if(!inp.files[0])return;if(!confirm('استعادة النسخة؟ سيتم إضافة الأخبار'))return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(d.news)for(let n of d.news)await push(ref(db,'news'),{...n,time:n.time||Date.now()});alert('تمت الاستعادة ✅');}catch(e){alert('ملف غير صالح');}};r.readAsText(inp.files[0]);};
 // الأرقام الحقيقية - للمالك فقط
+let visitorBase=0;
+let customTickers=[];
+window.saveVisitorSettings=function(){let b=parseInt(document.getElementById('visitorBase').value);if(!isNaN(b)){visitorBase=b;set(ref(db,'settings/visitorBase'),b);}let a=parseInt(document.getElementById('visitorAdd').value);if(!isNaN(a)&&a!==0){runTransaction(ref(db,'stats/visits'),(cur)=>{return (cur||0)+a;});document.getElementById('visitorAdd').value='';}alert('تم حفظ عدد الزوار ✅');updateVisitorPreview();};
+function updateVisitorPreview(){get(ref(db,'stats/visits')).then(s=>{let real=s.val()||0;let total=(visitorBase||0)+real;let p=document.getElementById('visitorPreview');if(p)p.innerText='العدد الحالي اللي يشوفه الزوار: '+total.toLocaleString('ar-EG')+' (أساسي: '+(visitorBase||0)+' + حقيقي: '+real+')';let v=document.getElementById('visitors');if(v)v.innerText=total.toLocaleString('ar-EG');});}
+window.addCustomTicker=function(){let t=document.getElementById('customTickerText').value.trim();if(!t)return alert('اكتب نص الشريط');push(ref(db,'customTickers'),{text:t,cat:'عاجل',time:Date.now()});document.getElementById('customTickerText').value='';alert('تمت الإضافة للشريط ✅');};
+window.deleteCustomTicker=function(k){if(confirm('حذف من الشريط؟'))remove(ref(db,'customTickers/'+k));};
+window.saveTickerSpeedManual=function(){let v=document.getElementById('tickerSpeedSelect').value;set(ref(db,'settings/tickerSpeed'),v).then(()=>alert('تم حفظ سرعة الشريط ✅'));};
 window.refreshRealStats=function(){
   get(ref(db,'stats/visits')).then(s=>{
     let totalVisits=s.val()||0;
@@ -333,8 +342,9 @@ try{
     sessionStorage.setItem('jaishan_counted','1');
     runTransaction(ref(db,'stats/visits'), (cur)=>{ return (cur||0)+1; });
   }
+  onValue(ref(db,'settings/visitorBase'), (s)=>{visitorBase=s.val()||0;});
   onValue(ref(db,'stats/visits'), (s)=>{
-    let v=s.val()||0;
+ let v=(visitorBase||0)+(s.val()||0);  
     let el=document.getElementById('visitors'); if(el) el.innerText=v.toLocaleString('ar-EG');
     let tv=document.getElementById('todayViews'); if(tv) tv.innerText=allNews.reduce((a,n)=>a+(n.views||0),0).toLocaleString('ar-EG');
   });
