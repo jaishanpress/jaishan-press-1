@@ -62,7 +62,6 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 .load-more{width:calc(100% - 20px);margin:10px;padding:14px;background:#111;color:#fff;border:0;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:bold;font-size:15px}
 .owner-sec{background:#f9f9f9;border:1px solid #eee;border-radius:10px;padding:12px;margin:10px 0}
 .owner-sec h4{margin:0 0 8px;color:#111}
-/* ===== جيشان برس - ترتيب احترافي 10/10 ===== */
 .masthead{padding:18px 12px 12px !important}
 .masthead h1{font-size:42px !important}
 .date-bar{background:#000 !important;font-size:12px !important}
@@ -82,7 +81,6 @@ nav button{padding:14px 16px !important;font-size:14px !important;font-weight:bo
 @media(max-width:700px){.pro-hero{grid-template-columns:1fr}.pro-grid{grid-template-columns:1fr}.pro-main{min-height:280px}.masthead h1{font-size:32px}.detail img.main-detail{height:260px}}
 @media(min-width:900px){#homePage,#writersPage,#writerDetailPage,#staticPage,#detailPage{max-width:1150px;margin:0 auto}#newsList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}#newsList .card{margin:10px}#articlesList{display:grid;grid-template-columns:1fr 1fr;gap:0}#mostRead{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}}
 @media(max-width:700px){.masthead h1{font-size:34px !important}.pro-main{min-height:300px !important}.pro-main h2{font-size:21px !important}}
-/* ===== جيشان برس - نظام الجزيرة ===== */
 .topbar{background:#000 !important;padding:6px 12px !important;font-size:12px !important}
 .masthead{background:#fff !important;padding:16px 12px 10px !important;border-bottom:4px solid #c00000 !important;text-align:center}
 .masthead h1{font-size:44px !important;color:#c00000 !important}
@@ -352,21 +350,17 @@ setTimeout(function(){
 }, 2500);
 </script>
 <style>
-img{
-width: 100% !important;
-aspect-ratio: 16 / 9 !important;
-object-fit: cover !important;
-object-position: center !important;
-display: block !important;
-}
-.news-card img, .card img, .news-image img{
-width: 100% !important;
-aspect-ratio: 16 / 9 !important;
-object-fit: cover !important;
-object-position: center !important;
-
-}
-</style><script>
+/* ===== إصلاح قص الصور - جيشان برس - النسخة النهائية والمصححة ===== */
+.card img.main{width:100% !important;height:210px !important;aspect-ratio:auto !important;object-fit:cover !important;object-position:center 25% !important;display:block !important}
+.pro-card img{width:100% !important;height:160px !important;aspect-ratio:auto !important;object-fit:cover !important;object-position:center 25% !important;display:block !important}
+.pro-main img{aspect-ratio:auto !important;object-position:center !important}
+.pro-side-item img{width:110px !important;height:80px !important;aspect-ratio:auto !important;object-fit:cover !important;object-position:center 25% !important}
+.related-card img{width:70px !important;height:55px !important;aspect-ratio:auto !important;object-fit:cover !important}
+.detail img.main-detail{width:100% !important;height:auto !important;max-height:480px !important;aspect-ratio:auto !important;object-fit:contain !important;background:#000 !important;display:block !important}
+.writer-card img,.writer-row img{width:60px !important;height:60px !important;aspect-ratio:1 / 1 !important;object-fit:cover !important}
+.writer-page-head img{width:110px !important;height:110px !important;aspect-ratio:1 / 1 !important;object-fit:cover !important}
+</style>
+<script>
 setInterval(function(){
   try{
     var all = document.querySelectorAll('div,p,span');
@@ -380,4 +374,4 @@ el.innerHTML = el.innerHTML.replace(/https:\/\/bit\.ly\/4ByCGP1/g, '<a href="htt
 },500);
 </script>
 </body>
-                                                                                                                                                                      </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </html>
