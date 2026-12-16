@@ -65,6 +65,20 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 @media(max-width:700px){.pro-hero{grid-template-columns:1fr}.pro-grid{grid-template-columns:1fr}.pro-main{min-height:300px}.pro-main h2{font-size:21px}.masthead h1{font-size:34px}.detail img.main-detail{max-height:360px}}
 @media(min-width:900px){#homePage,#writersPage,#writerDetailPage,#staticPage,#detailPage{max-width:1150px;margin:0 auto}#newsList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}#newsList .card{margin:10px}#articlesList{display:grid;grid-template-columns:1fr 1fr;gap:0}#mostRead{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}}
 .share-group-box{background:#d9f2c8;padding:14px;border-radius:14px;margin:14px 0;text-align:center}.share-group-box a{display:inline-block;margin:4px;padding:10px 14px;border-radius:8px;color:#fff;text-decoration:none;font-size:13px}
+@media (max-width: 768px) {
+  .news-grid, .articles-grid, .grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+  .news-card, .article-card {
+    font-size: 11px !important;
+  }
+  .news-card img, .article-card img {
+    height: 80px !important;
+    object-fit: cover !important;
+  }
+}
 </style>
 </head>
 <body>
