@@ -259,14 +259,14 @@ window.copyLink=function(){navigator.clipboard.writeText(getShareLink()).then(()
 window.addComment=function(){const name=document.getElementById('commentName').value.trim()||'زائر';const text=document.getElementById('commentText').value.trim();if(!text) return alert('اكتب تعليقك');push(ref(db,'comments/'+currentKey),{name,text,time:Date.now()});document.getElementById('commentText').value='';alert('تم إرسال تعليقك ✅');};
 function loadComments(key){const box=document.getElementById('commentsList');if(!box) return;onValue(ref(db,'comments/'+key),(s)=>{const d=s.val()||{};const list=Object.values(d).sort((a,b)=>(b.time||0)-(a.time||0));box.innerHTML=list.map(c=>`<div style="background:#fff;border:1px solid #eee;padding:10px;border-radius:8px;margin:8px 0"><b>👤 ${c.name}</b><div style="font-size:14px;line-height:1.7">${c.text}</div><small style="color:#888">${timeAgo(c.time)}</small></div>`).join('')||'<p style="color:#888">لا توجد تعليقات بعد، كن أول من يعلق</p>';});}
 function getJaishanDate(){return new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
-
-// ===== هذا هو التصحيح كامل - getShareText =====
 function getShareText(n,key){
   let link=SITE_URL+'/api/og?id='+key;
   let dateStr=new Date(n.time||Date.now()).toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   let teaser = (n.teaser||'').trim();
   if(!teaser){
-    let cleanText=(n.text||n.excerpt||'').replace(/\s+/g,' ').trim().replace(/^بقلم\s*\/\/\s*/,'').replace(/^بقلم\s*:\s*/,'').replace(/^بقلم\s+/,'');
+    let cleanText=(n.text||n.excerpt||'').replace(/\s+/g,' ').trim()
+      .replace(/^بقلم\s*\/\/\s*/,'').replace(/^بقلم\s*:\s*/,'').replace(/^بقلم\s+/,'')
+      .replace(/^جيشان برس\s*-\s*/,'').replace(/^جيشان برس\s*/,'');
     let sentences = cleanText.split(/[.،؛!؟]/);
     let first = (sentences[0]||'').trim();
     if(first.length < 20 && sentences[1]) first = sentences[1].trim();
@@ -278,69 +278,15 @@ function getShareText(n,key){
   teaser = teaser.slice(0,200);
   let kicker=(n.kicker||'').trim();
   if(!kicker){if(n.cat==='مقالات')kicker='مقال رأي';else if(n.cat==='عاجل')kicker='عاجل';else if(n.cat==='تقارير')kicker='تقرير خاص';else kicker='جيشان برس ترصد';}
+  let footer = `\n\n🔗 رابط الخبر:\n${link}\n\n🌐 _الموقع الإلكتروني:_\nhttps://jaishan-press-1.vercel.app/\n\n📲 _تابعنا على منصاتنا التالية:_\n\n🟢 قناتنا على الواتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🔵 صفحتنا على الفيسبوك: https://www.facebook.com/share/1ZrB4xBZYh/\n\n⚫ صفحتنا على منصة إكس: https://x.com/JaishanPress\n\n*_↗️ تابعنا وشاركنا.. ليبقى صوت الجنوب حاضراً_*\n\n*_موقع إخباري بمنظور جنوبي_*\nأخبار الجنوب والعالم.. كما هي، أولاً بأول.\n\n#صحيفة_جيشان_برس | #الجنوب`;
   if(n.cat==="مقالات"){
     let writer = allWriters.find(w=>w.name===n.author);
     let gender = writer ? (writer.gender||'male') : 'male';
-    let verb = gender==="female" ? "تكتب" : "يكتب";
-    return `📰 *_صحيفة جيشان برس_*
-
-*مقال رأي: ${n.title}*
-
-${teaser}
-
-📅 ${dateStr}
-✍️ بقلم: ${n.author||"جيشان برس"} - ${verb}
-
-🔗 رابط المقال:
-${link}
-
-🌐 _الموقع الإلكتروني:_
-https://jaishan-press-1.vercel.app/
-
-📲 _تابعنا على منصاتنا التالية:_
-
-🟢 قناتنا على الواتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
-
-🔵 صفحتنا على الفيسبوك: https://www.facebook.com/share/1ZrB4xBZYh/
-
-⚫ صفحتنا على منصة إكس: https://x.com/JaishanPress
-
-*_↗️ تابعنا وشاركنا.. ليبقى صوت الجنوب حاضراً_*
-
-*_موقع إخباري بمنظور جنوبي_*
-أخبار الجنوب والعالم.. كما هي، أولاً بأول.
-
-#صحيفة_جيشان_برس | #الجنوب`;
+  let verb = gender==="female" ? "تكتب" : "يكتب";  
+    return `📰 *_صحيفة جيشان برس_*\n\n✍️ *${n.author||"جيشان برس"} ${verb}: ${n.title}*\n\n📅 ${dateStr}\n\n${teaser}${footer.replace('رابط الخبر','رابط المقال')}`;
   }
-  return `📰 *_صحيفة جيشان برس_*
+  return `📰 *_صحيفة جيشان برس_*\n\n*${kicker}: ${n.title}*\n\n📅 ${dateStr}\n\n${teaser}${footer}`;
 
-*${kicker}: ${n.title}*
-
-${teaser}
-
-📅 ${dateStr}
-
-🔗 رابط الخبر:
-${link}
-
-🌐 _الموقع الإلكتروني:_
-https://jaishan-press-1.vercel.app/
-
-📲 _تابعنا على منصاتنا التالية:_
-
-🟢 قناتنا على الواتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
-
-🔵 صفحتنا على الفيسبوك: https://www.facebook.com/share/1ZrB4xBZYh/
-
-⚫ صفحتنا على منصة إكس: https://x.com/JaishanPress
-
-*_↗️ تابعنا وشاركنا.. ليبقى صوت الجنوب حاضراً_*
-
-*_موقع إخباري بمنظور جنوبي_*
-أخبار الجنوب والعالم.. كما هي، أولاً بأول.
-
-#صحيفة_جيشان_برس | #الجنوب`;
-}
 window.shareWA=function(){if(currentNews){update(ref(db,'news/'+currentKey),{shares:(currentNews.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(currentNews,currentKey)),'_blank');}};
 window.shareCard=function(e,key){e.stopPropagation();const idx=allKeys.indexOf(key);const n=allNews[idx];if(!n)return;update(ref(db,'news/'+key),{shares:(n.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(n,key)),'_blank');};
 function renderList(list){const box=document.getElementById('newsList');box.innerHTML='';if(list.length===0){box.innerHTML='<p style="text-align:center;color:#888;padding:20px">لا توجد أخبار في هذا القسم بعد</p>';document.getElementById('loadMoreBtn').style.display='none';return;}let show=list.slice(0,visibleCount);show.forEach((n,i)=>{let g=allNews.indexOf(n);let key=allKeys[g];box.innerHTML+=`<div class="card" onclick="openNewsByIndex(${g})"><img class="main" src="${n.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="c-body"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge ${catClass(n.cat)}">${n.cat}</span><span class="time-ago">${timeAgo(n.time)}</span></div><h2>${n.title}</h2><p>${n.text.substring(0,150)}...</p><div class="meta">${viewsHtml(n)}${likesHtml(n)}${sharesHtml(n)}<span>✍️ ${n.author||DEFAULT_AUTHOR}</span></div><div class="actions"><button onclick="likeNews(event,'${key}')">❤️ إعجاب</button><button onclick="shareCard(event,'${key}')">✈️ مشاركة</button><button class="readmore">اقرأ المزيد ➜</button></div></div></div>`;});document.getElementById('loadMoreBtn').style.display=list.length>visibleCount?'block':'none';}
