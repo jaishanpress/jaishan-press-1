@@ -3,13 +3,13 @@
 <head>
 <meta name="google-site-verification" content="K5az7_h7V1zLqs2sG7u8Dz0Zs92Bzb6Q-Ti5ZOSD3vs" />
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جيشان برس | JAISHAN PRESS - صوت الجنوب يصل للعالم</title>
 <meta name="description" content="جيشان برس - صحيفة إلكترونية - يومية مستقلة جامعة - أخبار الجنوب واليمن والعالم - رئيس التحرير والمالك الصحفي أبوبكر المنصوري">
 <meta property="og:title" content="جيشان برس | JAISHAN PRESS">
 <meta property="og:description" content="صوت الجنوب يصل للعالم - أخبار الجنوب واليمن والعالم">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jaishanpress.com/">
+<meta property="og:url" content="https://jaishan-press-1.vercel.app/">
 <meta property="og:image" content="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125(2).jpg">
 <style>
 *{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f0f0f0;margin:0;padding:0;padding-bottom:140px;color:#1a1a1a;line-height:1.6}
@@ -65,19 +65,14 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 @media(max-width:700px){.pro-hero{grid-template-columns:1fr}.pro-grid{grid-template-columns:1fr}.pro-main{min-height:300px}.pro-main h2{font-size:21px}.masthead h1{font-size:34px}.detail img.main-detail{max-height:360px}}
 @media(min-width:900px){#homePage,#writersPage,#writerDetailPage,#staticPage,#detailPage{max-width:1150px;margin:0 auto}#newsList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}#newsList .card{margin:10px}#articlesList{display:grid;grid-template-columns:1fr 1fr;gap:0}#mostRead{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}}
 .share-group-box{background:#d9f2c8;padding:14px;border-radius:14px;margin:14px 0;text-align:center}.share-group-box a{display:inline-block;margin:4px;padding:10px 14px;border-radius:8px;color:#fff;text-decoration:none;font-size:13px}
-@media (max-width: 768px) {
-  div[class*="grid"], div[class*="Grid"] {
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 6px !important;
-  }
-}
+/* FIX: حذف كود الـ 3 أعمدة اللي كان يثقل الجوال */
 </style>
 </head>
 <body>
 <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div id="maintenanceBanner" style="display:none;background:#000;color:#fff;text-align:center;padding:20px;font-size:18px">الموقع متوقف مؤقتاً للصيانة - نعود قريباً - جيشان برس</div>
 <div class="topbar"><div><button class="darkbtn" onclick="toggleDark()">🌙 ليلي</button></div><span>جيشان برس - صحيفة إلكترونية | صوت الجنوب يصل للعالم</span></div>
-<div class="masthead" onclick="mastheadClick()" style="padding:12px 10px 8px;background:#fff"><div style="display:flex;justify-content:center"><img src="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125%282%29.jpg" alt="جيشان برس" style="width:100%;max-width:380px;height:auto;display:block;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,0.08)"></div><div class="owner-line" style="margin-top:10px">رئيس التحرير والمالك: <b>الصحفي أبوبكر المنصوري</b></div></div>
+<div class="masthead" onclick="mastheadClick()" style="padding:12px 10px 8px;background:#fff"><div style="display:flex;justify-content:center"><img src="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125(2).jpg" alt="جيشان برس" style="width:100%;max-width:380px;height:auto;display:block;border-radius:10px" loading="eager"></div><div class="owner-line" style="margin-top:10px">رئيس التحرير والمالك: <b>الصحفي أبوبكر المنصوري</b></div></div>
 <div class="date-bar" id="todayDate">عدن - جيشان برس</div>
 <nav id="mainNav"></nav>
 <div id="homePage">
@@ -171,7 +166,7 @@ function applyGlobalTickerSpeed(){ const t=document.getElementById('jayshanTicke
 function applySiteSettings(){ document.documentElement.style.setProperty('--main', siteSettings.color||'#c00000'); const bb=document.getElementById('breakingBar'); if(bb) bb.style.display = siteSettings.tickerOn==='0'?'none':'flex'; const ad=document.getElementById('adBannerTop'); if(ad){ if(siteSettings.adOn==='1' && siteSettings.adText){ ad.style.display='block'; let adLink = siteSettings.adLink || 'https://chat.whatsapp.com/HJ5dZ77rxAX85JoQcpNxm9'; ad.innerHTML = '<a href="'+adLink+'" target="_blank" style="display:block;text-decoration:none;color:#000;font-weight:bold;font-size:16px;">📢 '+siteSettings.adText+'<br><span style="display:inline-block;background:#25D366;color:#fff;padding:8px 20px;border-radius:20px;margin-top:8px;">اضغط هنا للتواصل عبر واتساب 👈</span></a>'; } else ad.style.display='none'; } const mr=document.getElementById('mostRead'); const mrt=document.getElementById('mostReadTitle'); if(mr) mr.style.display = siteSettings.mostReadOn==='0'?'none':'grid'; if(mrt) mrt.style.display = siteSettings.mostReadOn==='0'?'none':'flex'; const mb=document.getElementById('maintenanceBanner'); if(mb) mb.style.display = (siteSettings.maintenance==='1' && !isAdmin)?'block':'none'; visibleCount = parseInt(siteSettings.homeCount||12); updateShareBoxes(); }
 function updateShareBoxes(){ const top=document.getElementById('shareTopBox'); const bottom=document.getElementById('shareBottomBox'); if(!top||!bottom) return; const sizeCls = siteSettings.shareSize==='small'?'small':''; const waBtn = siteSettings.showWA!=='0' ? `<div class="wa-top-big ${sizeCls}" onclick="shareWA()">📲 شارك هذا الخبر على واتساب - اضغط هنا</div>` : ''; if(siteSettings.sharePos==='hide'){ top.innerHTML=''; bottom.style.display='none'; } else if(siteSettings.sharePos==='top'){ top.innerHTML=waBtn; bottom.style.display='none'; } else if(siteSettings.sharePos==='bottom'){ top.innerHTML=''; bottom.style.display='flex'; } else { top.innerHTML=waBtn; bottom.style.display='flex'; } }
 window.setGlobalTickerSpeed=function(v){if(!isAdmin){alert('فقط المالك يغير السرعة');return;} set(ref(db,'settings/tickerSpeed'),v).then(()=>alert('تم ✅ تغيرت عند الكل'));};
-window.saveOwnerSettings=function(){const n=document.getElementById('ownerSiteName').value.trim();if(n){localStorage.setItem('jaishan_site_name',n);document.getElementById('siteName').innerText=n;document.getElementById('footerName').innerText=n+' - JAISHAN PRESS';alert('تم حفظ اسم الصحيفة ✅');}else alert('اكتب اسم الصحيفة');};
+window.saveOwnerSettings=function(){const n=document.getElementById('ownerSiteName').value.trim();if(n){localStorage.setItem('jaishan_site_name',n);document.getElementById('footerName').innerText=n+' - JAISHAN PRESS';alert('تم حفظ اسم الصحيفة ✅');}else alert('اكتب اسم الصحيفة');};
 window.changePassword=function(){const np=document.getElementById('newPassInput').value.trim();if(!np||np.length<4)return alert('اكتب كلمة سر 4 أحرف على الأقل');if(!confirm('تغيير كلمة السر إلى: '+np+' ؟'))return;ADMIN_PASS=np;localStorage.setItem('jaishan_admin_pass',np);alert('تم تغيير كلمة السر ✅');document.getElementById('newPassInput').value='';};
 window.saveShareSettings=function(){ siteSettings.sharePos=document.getElementById('sharePos').value; siteSettings.shareSize=document.getElementById('shareSize').value; siteSettings.showWA=document.getElementById('showWA').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>{applySiteSettings(); alert('تم حفظ إعدادات المشاركة ✅');}); };
 window.saveColorSettings=function(){ siteSettings.color=document.getElementById('siteColor').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>{applySiteSettings(); alert('تم حفظ اللون ✅');}); };
@@ -289,7 +284,8 @@ function getShareText(n,key){
 }
 window.shareWA=function(){if(currentNews){update(ref(db,'news/'+currentKey),{shares:(currentNews.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(currentNews,currentKey)),'_blank');}};
 window.shareCard=function(e,key){e.stopPropagation();const idx=allKeys.indexOf(key);const n=allNews[idx];if(!n)return;update(ref(db,'news/'+key),{shares:(n.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(n,key)),'_blank');};
-function renderList(list){const box=document.getElementById('newsList');box.innerHTML='';if(list.length===0){box.innerHTML='<p style="text-align:center;color:#888;padding:20px">لا توجد أخبار في هذا القسم بعد</p>';document.getElementById('loadMoreBtn').style.display='none';return;}let show=list.slice(0,visibleCount);show.forEach((n,i)=>{let g=allNews.indexOf(n);let key=allKeys[g];box.innerHTML+=`<div class="card" onclick="openNewsByIndex(${g})"><img class="main" src="${n.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="c-body"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge ${catClass(n.cat)}">${n.cat}</span><span class="time-ago">${timeAgo(n.time)}</span></div><h2>${n.title}</h2><p>${n.text.substring(0,150)}...</p><div class="meta">${viewsHtml(n)}${likesHtml(n)}${sharesHtml(n)}<span>✍️ ${n.author||DEFAULT_AUTHOR}</span></div><div class="actions"><button onclick="likeNews(event,'${key}')">❤️ إعجاب</button><button onclick="shareCard(event,'${key}')">✈️ مشاركة</button><button class="readmore">اقرأ المزيد ➜</button></div></div></div>`;});document.getElementById('loadMoreBtn').style.display=list.length>visibleCount?'block':'none';}
+// FIX: renderList سريع - بناء مرة واحدة بدل innerHTML+= في كل خبر
+function renderList(list){const box=document.getElementById('newsList');if(!box)return;if(list.length===0){box.innerHTML='<p style="text-align:center;color:#888;padding:20px">لا توجد أخبار في هذا القسم بعد</p>';document.getElementById('loadMoreBtn').style.display='none';return;}let show=list.slice(0,visibleCount);let html='';show.forEach((n,i)=>{let g=allNews.indexOf(n);let key=allKeys[g];html+=`<div class="card" onclick="openNewsByIndex(${g})"><img class="main" src="${n.image||FALLBACK_IMG}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="c-body"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge ${catClass(n.cat)}">${n.cat}</span><span class="time-ago">${timeAgo(n.time)}</span></div><h2>${n.title}</h2><p>${n.text.substring(0,150)}...</p><div class="meta">${viewsHtml(n)}${likesHtml(n)}${sharesHtml(n)}<span>✍️ ${n.author||DEFAULT_AUTHOR}</span></div><div class="actions"><button onclick="likeNews(event,'${key}')">❤️ إعجاب</button><button onclick="shareCard(event,'${key}')">✈️ مشاركة</button><button class="readmore">اقرأ المزيد ➜</button></div></div></div>`;});box.innerHTML=html;document.getElementById('loadMoreBtn').style.display=list.length>visibleCount?'block':'none';}
 function renderMostRead(){
   const box=document.getElementById('mostRead'); if(!box) return;
   let sorted=[...allNews].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6);
@@ -384,42 +380,6 @@ try{
     let tv=document.getElementById('todayViews'); if(tv) tv.innerText=allNews.reduce((a,n)=>a+(n.views||0),0).toLocaleString('ar-EG');
   });
 }catch(e){}
-</script>
-<script>
-document.querySelectorAll('img').forEach(function(img){ img.setAttribute('loading','lazy'); });
-document.addEventListener('click', function(e){
-  if(e.target.closest('.news-card, article, .card')){
-    setTimeout(function(){
-      let c = document.getElementById('comments');
-      if(c && !document.getElementById('commentBtn')){
-        let btn = document.createElement('button');
-        btn.id = 'commentBtn';
-        btn.textContent = '💬 التعليقات - اضغط هنا للتعليق';
-        btn.style.cssText = 'background:#1a73e8;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin:12px 0;width:100%';
-        btn.onclick = function(){ c.scrollIntoView({behavior:'smooth'}); };
-        c.parentNode.insertBefore(btn, c);
-      }
-    }, 300);
-  }
-});
-</script>
-<script>
-document.addEventListener('click', function(e){
-  let btn = e.target.closest('button, a, li, span');
-  if(!btn) return;
-  let txt = btn.innerText ? btn.innerText.trim() : '';
-  let cats = ['الكل','الرئيسية','أخبار الجنوب','أخبار اليمن','أخبار العالم','أخبار عربية','مقالات','رياضة','اقتصاد','ثقافة','منوعات','تقارير'];
-  if(cats.includes(txt)){
-    setTimeout(function(){
-      let cards = document.querySelectorAll('.news-card, article, .card');
-      cards.forEach(function(el){
-        if(txt === 'الكل' || txt === 'الرئيسية'){ el.style.display = ''; }
-        else { el.style.display = (el.innerText||'').includes(txt) ? '' : 'none'; }
-      });
-    }, 200);
-  }
-});
-document.querySelectorAll('img, iframe, video').forEach(function(el){ el.setAttribute('loading','lazy'); });
 </script>
 </body>
 </html>
