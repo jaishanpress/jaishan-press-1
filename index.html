@@ -382,7 +382,7 @@ function renderTicker(){
   if(tl) tl.innerHTML=list.map(n=>{let k=allKeys[allNews.indexOf(n)];return `<div class="admin-item"><b>${esc(n.title.substring(0,50))}</b><button onclick="toggleTicker('${k}')" style="background:#c00000;color:#fff">إزالة من الشريط</button></div>`;}).join('');
 }
 function renderAll(){
-  renderFiltered(); renderProSections(); renderFront(); renderWriters(); renderWritersPage(); renderAdminList(); renderWritersAdminList(); updateAdminOnlyUI();
+  renderTicker();renderFiltered(); renderProSections(); renderFront(); renderWriters(); renderWritersPage(); renderAdminList(); renderWritersAdminList(); updateAdminOnlyUI();
   const nc=document.getElementById('newsCount'); if(nc) nc.innerText=allNews.length;
 }
 onValue(ref(db,'news'), (s)=>{
