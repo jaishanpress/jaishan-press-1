@@ -268,27 +268,23 @@ window.addComment=function(){const name=document.getElementById('commentName').v
 function loadComments(key){const box=document.getElementById('commentsList');if(!box) return;onValue(ref(db,'comments/'+key),(s)=>{const d=s.val()||{};const list=Object.values(d).sort((a,b)=>(b.time||0)-(a.time||0));box.innerHTML=list.map(c=>`<div style="background:#fff;border:1px solid #eee;padding:10px;border-radius:8px;margin:8px 0"><b>👤 ${esc(c.name)}</b><div style="font-size:14px;line-height:1.7">${esc(c.text)}</div><small style="color:#888">${timeAgo(c.time)}</small></div>`).join('')||'<p style="color:#888">لا توجد تعليقات بعد، كن أول من يعلق</p>';});}
 // ===== القالب المعتمد النهائي - صحيفة جيشان برس =====
 function getShareText(n,key){
-  let link=SITE_URL+'/api/og?id='+key;
-  let dateStr=new Date(n.time||Date.now()).toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  let cleanText=(n.text||n.excerpt||'').replace(/\s+/g,' ').trim().replace(/^بقلم\s*\/\/\s*/,'').replace(/^بقلم\s*:\s*/,'').replace(/^بقلم\s+/,'').replace(/^جيشان برس\s*-\s*/,'').replace(/^جيشان برس\s*/,'');
-  let teaser=(n.teaser||'').trim();
-  if(!teaser){
-    let parts=cleanText.split(/[.؟!]/).map(s=>s.trim()).filter(s=>s.length>20);
-    teaser=parts.slice(0,2).join('. ')+'.';
-    if(!teaser||teaser=='.') teaser=n.title||'';
-  }
-  teaser=teaser.slice(0,350);
-  let kicker=(n.kicker||'').trim();
-  if(!kicker){if(n.cat==='مقالات')kicker='مقال رأي';else if(n.cat==='عاجل')kicker='🚨 عاجل';else if(n.cat==='تقارير')kicker='📊 تقرير خاص';else if(n.cat==='عسكري')kicker='⚔️ ميداني';else if(n.cat==='سياسي')kicker='🏛️ سياسي';else kicker='📰 خبر';}
-  let footer=`\n\n🔗 رابط الخبر:\n${link}\n\n🌐 *الموقع الإلكتروني:*\nhttps://jaishan-press-1.vercel.app/\n\n📲 *تابعنا على منصاتنا التالية:*\n\n🟢 قناتنا على الواتساب: ${WA_URL}\n\n🔵 صفحتنا على الفيسبوك: ${FB_URL}\n\n⚫ صفحتنا على منصة إكس: ${X_URL}\n\n*↗️ تابعنا وشاركنا.. ليبقى صوت الجنوب حاضراً*\n\n*صحيفة جيشان برس - موقع إخباري بمنظور جنوبي*\nأخبار الجنوب والعالم.. كما هي، أولاً بأول.\n\n#صحيفة_جيشان_برس | #الجنوب`;
-  if(n.cat==="مقالات"){
-    let writer=allWriters.find(w=>w.name===n.author);
-    let gender=writer?(writer.gender||'male'):'male';
-    let verb=gender==="female"?"تكتب":"يكتب";
-    let role=writer&&writer.bio?writer.bio.split('.')[0]:'كاتب';
-    return `📰 صحيفة جيشان برس | JAISHAN PRESS\n\n✍️ *${n.author||"جيشان برس"} ${verb}: ${n.title}*\n\n📅 ${dateStr}\n\n*${role} | ${n.title}*\n\n${teaser}${footer.replace('رابط الخبر','رابط المقال')}`;
-  }
-  return `📰 صحيفة جيشان برس | JAISHAN PRESS\n\n${kicker} | *${n.title}*\n\n📅 ${dateStr}\n\n📍 *${n.cat} | ${n.location||'الجنوب'}*\n\n${teaser}${footer}`;
+let link=SITE_URL+'/api/og?id='+key;
+let dateStr=new Date(n.time||Date.now()).toLocaleDateString('ar-YE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let timeStr=new Date(n.time||Date.now()).toLocaleTimeString('ar-YE',{hour:'2-digit',minute:'2-digit'});
+let cleanText=(n.text||n.excerpt||"").replace(/\s+/g,' ').trim();
+let teaser=(n.teaser||"").trim();
+if(!teaser){
+let parts=cleanText.split(/[!.؟]/).map(s=>s.trim()).filter(s=>s.length>10);
+teaser=parts.slice(0,2).join('. ')+'.';
+}
+if(!teaser||teaser=='.') teaser=n.title||"";
+if(teaser.length>350) teaser=teaser.slice(0,350);
+let location=(n.location||"عدن | الجنوب").trim();
+let footer=`\n\n🌐 *الموقع:*\n${SITE_URL}\n\n📲 *تابعنا:*\n🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n🔵 فيسبوك: https://www.facebook.com/share/1CLri6Dot2/\n⚫ إكس: https://x.com/JayshanNewsYE\n\n*↗️ شارك المقال .. ليبقى صوت الجنوب حاضراً*\n\n*جيشان برس نبض الحقيقة وعمق التفاصيل*`;
+if(n.cat==="مقالات"){
+return `*📰 صحيفة جيشان برس*\nJAISHAN PRESS\n\n✍️ *${n.title}*\n\n━━━━━━━━━━━━━━\n👤 *بقلم: ${n.author||""}*\n📅 ${dateStr} | 🕐 ${timeStr}\n📖 *مقال حصري | رأي وتحليل*\n━━━━━━━━━━━━━━\n\n💬 *أبرز ما جاء في المقال:*\n_${teaser}_\n\n🔗 *اقرأ المقال كاملاً👇:*\n${link}${footer}\n#صحيفة_جيشان_برس | #مقالات | #الجنوب`;
+}
+return `*📰 صحيفة جيشان برس*\nJAISHAN PRESS\n\n📰 *${n.title}*\n\n━━━━━━━━━━━━━━\n📅 ${dateStr} | 🕐 ${timeStr}\n📍 *${location}*\n📰 *خبر | أخبار*\n━━━━━━━━━━━━━━\n\n*التفاصيل:*\n${teaser}\n\n🔗 *اقرأ الخبر كاملاً👇:*\n${link}${footer}\n#صحيفة_جيشان_برس | #الجنوب | #أخبار`;
 }
 window.shareWA=function(){if(currentNews){update(ref(db,'news/'+currentKey),{shares:(currentNews.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(currentNews,currentKey)),'_blank');}};
 window.shareCard=function(e,key){e.stopPropagation();const idx=allKeys.indexOf(key);const n=allNews[idx];if(!n)return;update(ref(db,'news/'+key),{shares:(n.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(n,key)),'_blank');};
