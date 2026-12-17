@@ -346,7 +346,7 @@ function renderAdminList(){
   const box=document.getElementById('adminList'); if(!box) return;
   box.innerHTML = allNews.map((n)=>{
     let k = allKeys[allNews.indexOf(n)];
-    return `<div class="admin-item"><b>${esc(n.title.substring(0,60))}</b><div style="display:flex;gap:5px;flex-wrap:wrap"><button onclick="viewNews('${k}')">عرض</button><button onclick="editNews('${k')">تعديل</button><button onclick="togglePin('${k}')" style="background:#FF9800;color:#fff">${n.pinned?'إلغاء تثبيت':'📌 تثبيت'}</button><button onclick="toggleTicker('${k}')" style="background:#2196F3;color:#fff">${n.inTicker===false?'إضافة للشريط':'إزالة من الشريط'}</button><button onclick="deleteNews('${k}')" style="background:#c00000;color:#fff">حذف</button></div></div>`;
+  return `<div class="admin-item"><b>${esc(n.title.substring(0,60))}</b><div style="display:flex;gap:5px;flex-wrap:wrap"><button onclick="viewNews('${k}')">عرض</button><button onclick="editNews('${k}')">تعديل</button><button onclick="togglePin('${k}')" style="background:#FF9800;color:#fff">${n.pinned?'إلغاء تثبيت':'📌 تثبيت'}</button><button onclick="toggleTicker('${k}')" style="background:#2196F3;color:#fff">${n.inTicker===false?'إضافة للشريط':'إزالة من الشريط'}</button><button onclick="deleteNews('${k}')" style="background:#c00000;color:#fff">حذف</button></div></div>`;  
   }).join('');
 }
 function renderTicker(){
