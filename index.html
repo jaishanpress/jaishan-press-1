@@ -292,8 +292,7 @@ let footerBase=`\n\n🌐 *الموقع:*\n${SITE_URL}\n\n📲 *تابعنا:*\n�
 let footerArticle=footerBase+`*↗️ شارك المقال .. ليبقى صوت الجنوب حاضراً*\n\n*جيشان برس نبض الحقيقة وعمق التفاصيل*`;
 let footerNews=footerBase+`*↗️ شارك الخبر .. لتصل الحقيقة كما هي، أولاً بأول*\n\n*جيشان برس نبض الحقيقة وعمق التفاصيل*`;
 if(n.cat==="مقالات"){
-let label=(n.kicker||"").trim();
-if(!label) label="مقال حصري | رأي وتحليل";
+let label="مقال حصري | رأي وتحليل";
 return `*📰 صحيفة جيشان برس*\nJAISHAN PRESS\n\n✍️ *${n.title}*\n\n👤 *بقلم: ${n.author||""}*\n📅 ${dateStr}\n📖 *${label}*\n\n💬 *أبرز ما جاء في المقال:*\n${teaser}\n\n🔗 *اقرأ المقال كاملاً👇:*\n${link}${footerArticle}\n#صحيفة_جيشان_برس | #مقالات | #الجنوب`;
 }
 let newsLabel=isUrgent?"🚨 عاجل":"الأخبار";
