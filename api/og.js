@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   const SITE = 'https://jaishan-press-1.vercel.app';
   let title = 'جيشان برس | JAISHAN PRESS';
   let desc = 'صوت الجنوب يصل للعالم - أخبار الجنوب واليمن والعالم';
-  let image = 'https://jaishan-press-1.vercel.app/logo.jpg';
+  let image = 'https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125%282%29.jpg';
   let author = 'جيشان برس';
   if (id) {
     try {
@@ -13,7 +13,9 @@ export default async function handler(req, res) {
       if (n && n.title) {
         title = n.title;
         desc = (n.text || '').substring(0, 150);
-        if (n.image) image = n.image;
+        if (n.image && typeof n.image === 'string' && n.image.startsWith('http')) {
+          image = n.image;
+        }
         if (n.author) author = n.author;
       }
     } catch (e) {}
