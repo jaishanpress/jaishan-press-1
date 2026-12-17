@@ -280,10 +280,39 @@ let kicker=(n.kicker||'').trim();
 if(!kicker){if(n.cat==='مقالات')kicker='✍️ مقال رأي';else if(n.cat==='عاجل')kicker='🔴 عاجل';else if(n.cat==='تقارير')kicker='📋 تقرير خاص';else kicker='🦅 جيشان برس ترصد';}
   let excerpt = (n.excerpt||n.text||'').replace(/\s+/g,' ').trim();
 
-  // ===== المقالات =====
-  if(n.cat==='مقالات'){
-    return `✍️ صحيفة جيشان برس | مقالات وآراء
+if(n.cat==="مقالات"){
+let verb = n.gender==="female" ? "تكتب" : "يكتب";
+let shortTeaser = teaser.slice(0,200);
+return `📰 *_صحيفة جيشان برس_*
 
+*مقال رأي: ${n.title}*
+
+${shortTeaser}
+
+📅 ${dateStr}
+✍️ بقلم: ${n.author||"جيشان برس"} - ${verb}
+
+🔗 رابط المقال:
+${link}
+
+🌐 _الموقع الإلكتروني:_
+https://jaishan-press-1.vercel.app/
+
+📲 _تابعنا على منصاتنا التالية:_
+
+🟢 قناتنا على الواتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
+
+🔵 صفحتنا على الفيسبوك: https://www.facebook.com/share/1ZrB4xBZYh/
+
+⚫ صفحتنا على منصة إكس: https://x.com/JaishanPress
+
+*_↗️ تابعنا وشاركنا.. ليبقى صوت الجنوب حاضراً_*
+
+*_موقع إخباري بمنظور جنوبي_*
+أخبار الجنوب والعالم.. كما هي، أولاً بأول.
+
+#صحيفة_جيشان_برس | #الجنوب`;
+}
 *✍️ ${(n.author||'جيشان برس')} تكتب: ${teaser}*
 
 📅 ${dateStr}
