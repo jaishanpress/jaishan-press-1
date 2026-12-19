@@ -88,6 +88,7 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 
 <div class="admin" id="adminBox">
 <h3>لوحة تحكم المالك - أبوبكر المنصوري 🔒 <button onclick="logoutAdmin()" style="float:left;background:#000;color:#fff;border:0;padding:7px 12px;border-radius:6px;cursor:pointer">خروج</button></h3>
+<div style="background:#fff;padding:12px;border-radius:12px;margin:10px 0"><b>📊 إحصائيات الموقع - خاصة بك فقط</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div style="background:#f0f7ff;padding:10px;border-radius:10px;text-align:center">زوار اليوم<br><b id="statToday">0</b></div><div style="background:#f0fff4;padding:10px;border-radius:10px;text-align:center">مشاهدات كلي<br><b id="statViews">0</b></div><div style="background:#fff7ed;padding:10px;border-radius:10px;text-align:center">عدد الأخبار<br><b id="statNews">0</b></div><div style="background:#fef9c3;padding:10px;border-radius:10px;text-align:center">إعجابات<br><b id="statLikes">0</b></div></div><div style="margin-top:10px">🔥 أكثر خبر قراءة: <span id="statTop">لا يوجد بعد</span></div></div>
 <div class="owner-box"><b>👑 أنت المالك ورئيس التحرير - تتحكم في كل شيء من هنا بدون مبرمج</b></div>
 
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button onclick="downloadBackup()" style="flex:1;padding:12px;background:#2196F3;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:bold">💾 نسخة احتياطية</button><button onclick="document.getElementById('restoreFile').click()" style="flex:1;padding:12px;background:#FF9800;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:bold">♻️ استعادة</button><input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreBackup(this)"></div>
@@ -444,6 +445,25 @@ try{
     let tv=document.getElementById('todayViews'); if(tv) tv.innerText=allNews.reduce((a,n)=>a+(n.views||0),0).toLocaleString('ar-EG');
   });
 }catch(e){}
+</script>
+<script>
+function loadStatsFirebase(){
+  try{
+    let vEl = document.getElementById('visitors');
+    let tEl = document.getElementById('todayViews');
+    if(vEl) document.getElementById('statViews').textContent = vEl.textContent;
+    if(tEl) document.getElementById('statToday').textContent = tEl.textContent;
+    if(typeof allNews !== 'undefined' && allNews){
+      document.getElementById('statNews').textContent = allNews.length;
+      let likes = 0; allNews.forEach(n=>{ likes += n.likes||0 });
+      document.getElementById('statLikes').textContent = likes;
+      let top = null, max = -1;
+      allNews.forEach(n=>{ let v = n.views||0; if(v>max){max=v; top=n;} });
+      if(top) document.getElementById('statTop').textContent = top.title + ' - ' + max + ' مشاهدة';
+    }
+  }catch(e){}
+}
+setInterval(loadStatsFirebase, 1000);
 </script>
 </body>
 </html>
