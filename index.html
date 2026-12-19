@@ -428,6 +428,7 @@ onValue(ref(db,'news'), (s)=>{
  renderAll(); 
 if(document.getElementById('statNews')) document.getElementById('statNews').textContent=allNews.length;
 let _likes=0,_top=null,_max=-1; allNews.forEach(n=>{ _likes+=n.likes||0; let _v=n.views||0; if(_v>_max){_max=_v;_top=n;} });
+let _totalViews=0; allNews.forEach(n=>{ _totalViews+=n.views||0; }); if(document.getElementById('statViews')) document.getElementById('statViews').textContent=_totalViews;
 if(document.getElementById('statLikes')) document.getElementById('statLikes').textContent=_likes;
 if(_top && _max>0 && document.getElementById('statTop')) document.getElementById('statTop').textContent=_top.title+' - '+_max+' مشاهدة';tryOpenShared(); 
 });
