@@ -87,6 +87,11 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 .font-controls{display:flex;gap:8px;margin:10px 0}
 .font-controls button{flex:1;padding:10px;border:1px solid #ddd;background:#f5f5f5;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold}
 @media print{ .topbar,.bottom,nav,.search-box,.breaking,#topBtn,.font-controls,.share-group-box,.share-row,.wa-cta,.social-box,.footer,button{display:none!important} body{padding:0;background:#fff} .detail{box-shadow:none;margin:0} #dText{font-size:18px!important} }
+/* الدفعة 4: زر متابعة الموقع */
+.follow-box{display:flex;gap:8px;align-items:center;justify-content:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;margin:10px}
+.follow-box button{background:#c00000;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:15px}
+.follow-box button.followed{background:#111}
+.follow-count{font-weight:bold;font-size:15px}
 </style>
 </head>
 <body>
@@ -96,6 +101,7 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <div class="topbar"><div><button class="darkbtn" onclick="toggleDark()">🌙 ليلي</button></div><span>جيشان برس - صحيفة إلكترونية | صوت الجنوب يصل للعالم</span></div>
 <div class="masthead" onclick="mastheadClick()" style="padding:12px 10px 8px;background:#fff"><div style="display:flex;justify-content:center"><img src="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125(2).jpg" alt="جيشان برس" style="width:100%;max-width:380px;height:auto;display:block;border-radius:10px" loading="eager" fetchpriority="high" width="380" height="120"></div><div class="owner-line" style="margin-top:10px">رئيس التحرير والمالك: <b>الصحفي أبوبكر المنصوري</b></div></div>
 <div class="date-bar" id="todayDate">عدن - جيشان برس</div>
+<div class="follow-box"><span>🔔 تابع جيشان برس ليصلك كل جديد</span><button id="followBtn" onclick="toggleFollow()">+ متابعة</button><span class="follow-count">👥 <span id="followCount">1240</span> متابع</span></div>
 <nav id="mainNav"></nav>
 <div id="homePage">
 <div class="search-box"><input id="searchInput" placeholder="ابحث عن خبر... 🔍" oninput="doSearch()"><button onclick="doSearch()">بحث</button></div>
@@ -526,6 +532,42 @@ window.addEventListener('scroll', function(){
 });
 var _tb = document.getElementById('topBtn');
 if(_tb){ _tb.onclick = function(){ window.scrollTo({top:0, behavior:'smooth'}); }; }
+// الدفعة 5: عداد متابعين عالمي Firebase
+var followRef = ref(db, 'site_followers');
+var followCountVal = 1240;
+onValue(followRef, function(snap){
+  var v = snap.val();
+  if(v === null){ set(followRef, 1240); v = 1240; }
+  followCountVal = v;
+  var cnt = document.getElementById('followCount');
+  if(cnt) cnt.textContent = v;
+  updateFollowUI();
+});
+function updateFollowUI(){
+  var btn = document.getElementById('followBtn');
+  var cnt = document.getElementById('followCount');
+  if(!btn || !cnt) return;
+  var followed = localStorage.getItem('jaishan_follow') === '1';
+  if(followed){ btn.textContent = '✓ تمت المتابعة'; btn.classList.add('followed'); }
+  else { btn.textContent = '+ متابعة'; btn.classList.remove('followed'); }
+  cnt.textContent = followCountVal;
+}
+async function toggleFollow(){
+  var followed = localStorage.getItem('jaishan_follow') === '1';
+  try{
+    var snap = await get(followRef);
+    var cur = snap.val();
+    if(cur === null) cur = 1240;
+    if(followed){
+      localStorage.setItem('jaishan_follow','0');
+      await set(followRef, Math.max(0, cur - 1));
+    } else {
+      localStorage.setItem('jaishan_follow','1');
+      await set(followRef, cur + 1);
+    }
+  }catch(e){ alert('حصل خطأ، حاول مرة ثانية'); }
+}
+updateFollowUI();
 </script>
 
 </body>
