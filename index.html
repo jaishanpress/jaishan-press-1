@@ -443,7 +443,7 @@ try{
     onValue(_vRef,(s)=>{}, {onlyOnce:true});
     import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js').then(()=>{}).catch(()=>{});
     // زيادة واحد
-    fetch('https://jaishan-press-1-default-rtdb.firebaseio.com/visitors/'+_today+'.json').then(r=>r.json()).then(v=>{
+fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/visitors/'+_today+'.json').then(r=>r.json()).then(v=>{
       let _n=(typeof v==='number'?v:(v&&v.count?v.count:0))+1;
       fetch('https://jaishan-press-1-default-rtdb.firebaseio.com/visitors/'+_today+'.json',{method:'PUT',body:JSON.stringify({count:_n})});
     }).catch(()=>{});
@@ -485,3 +485,4 @@ if(document.getElementById('statToday')) document.getElementById('statToday').te
 
 </body>
 </html>
+
