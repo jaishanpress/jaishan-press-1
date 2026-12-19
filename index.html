@@ -447,23 +447,36 @@ try{
 }catch(e){}
 </script>
 <script>
-function loadStatsFirebase(){
+function loadStatsFirebase2(){
   try{
-    let vEl = document.getElementById('visitors');
-    let tEl = document.getElementById('todayViews');
-    if(vEl) document.getElementById('statViews').textContent = vEl.textContent;
-    if(tEl) document.getElementById('statToday').textContent = tEl.textContent;
-    if(typeof allNews !== 'undefined' && allNews){
-      document.getElementById('statNews').textContent = allNews.length;
-      let likes = 0; allNews.forEach(n=>{ likes += n.likes||0 });
-      document.getElementById('statLikes').textContent = likes;
-      let top = null, max = -1;
-      allNews.forEach(n=>{ let v = n.views||0; if(v>max){max=v; top=n;} });
-      if(top) document.getElementById('statTop').textContent = top.title + ' - ' + max + ' مشاهدة';
+    if(typeof db !== 'undefined' && typeof ref !== 'undefined'){
+      onValue(ref(db,'stats/visits'), (s)=>{
+        let v = s.val()||0;
+        document.getElementById('statViews').textContent = v;
+      });
+      onValue(ref(db,'news'), (s)=>{
+        let data = s.val()||{};
+        let list = Object.values(data);
+        document.getElementById('statNews').textContent = list.length;
+        let likes = 0, top=null, max=-1;
+        list.forEach(n=>{
+          likes += n.likes||0;
+          let vv = n.views||0;
+          if(vv>max){max=vv; top=n;}
+        });
+        document.getElementById('statLikes').textContent = likes;
+        if(top && max>0) document.getElementById('statTop').textContent = top.title + ' - ' + max + ' مشاهدة';
+      });
     }
   }catch(e){}
+  let tEl = document.getElementById('todayViews');
+  if(tEl) document.getElementById('statToday').textContent = tEl.textContent;
 }
-setInterval(loadStatsFirebase, 1000);
+setTimeout(loadStatsFirebase2, 1000);
+setInterval(()=>{
+  let tEl = document.getElementById('todayViews');
+  if(tEl) document.getElementById('statToday').textContent = tEl.textContent;
+}, 1000);
 </script>
 </body>
 </html>
