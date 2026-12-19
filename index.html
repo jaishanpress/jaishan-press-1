@@ -425,7 +425,11 @@ function renderAll(){
 onValue(ref(db,'news'), (s)=>{
   const d=s.val()||{}; const pairs=Object.entries(d).sort((a,b)=>(b[1].time||0)-(a[1].time||0));
   allKeys=pairs.map(p=>p[0]); allNews=pairs.map(p=>p[1]);
-  renderAll(); tryOpenShared();
+ renderAll(); 
+if(document.getElementById('statNews')) document.getElementById('statNews').textContent=allNews.length;
+let _likes=0,_top=null,_max=-1; allNews.forEach(n=>{ _likes+=n.likes||0; let _v=n.views||0; if(_v>_max){_max=_v;_top=n;} });
+if(document.getElementById('statLikes')) document.getElementById('statLikes').textContent=_likes;
+if(_top && _max>0 && document.getElementById('statTop')) document.getElementById('statTop').textContent=_top.title+' - '+_max+' مشاهدة';tryOpenShared(); 
 });
 onValue(ref(db,'writers'), (s)=>{ const d=s.val()||{}; writerKeys=Object.keys(d); allWriters=Object.values(d); renderWriters(); renderWritersPage(); renderWritersAdminList(); const sel=document.getElementById('authorSelect'); if(sel){ sel.innerHTML='<option value="جيشان برس">جيشان برس (افتراضي)</option>'+allWriters.map(w=>`<option>${esc(w.name)}</option>`).join(''); } });
 onValue(ref(db,'pages'), (s)=>{ const d=s.val()||{}; pageKeys=Object.keys(d); allPages=Object.values(d); });
@@ -442,41 +446,12 @@ try{
   onValue(ref(db,'stats/visits'), (s)=>{
     let v=(visitorBase||0)+(s.val()||0);
     let el=document.getElementById('visitors'); if(el) el.innerText=v.toLocaleString('ar-EG');
+  if(document.getElementById('statViews')) document.getElementById('statViews').textContent=document.getElementById('visitors').textContent;
+if(document.getElementById('statToday')) document.getElementById('statToday').textContent=document.getElementById('todayViews').textContent;  
     let tv=document.getElementById('todayViews'); if(tv) tv.innerText=allNews.reduce((a,n)=>a+(n.views||0),0).toLocaleString('ar-EG');
   });
 }catch(e){}
 </script>
-<script>
-function loadStatsFirebase2(){
-  try{
-    if(typeof db !== 'undefined' && typeof ref !== 'undefined'){
-      onValue(ref(db,'stats/visits'), (s)=>{
-        let v = s.val()||0;
-        document.getElementById('statViews').textContent = v;
-      });
-      onValue(ref(db,'news'), (s)=>{
-        let data = s.val()||{};
-        let list = Object.values(data);
-        document.getElementById('statNews').textContent = list.length;
-        let likes = 0, top=null, max=-1;
-        list.forEach(n=>{
-          likes += n.likes||0;
-          let vv = n.views||0;
-          if(vv>max){max=vv; top=n;}
-        });
-        document.getElementById('statLikes').textContent = likes;
-        if(top && max>0) document.getElementById('statTop').textContent = top.title + ' - ' + max + ' مشاهدة';
-      });
-    }
-  }catch(e){}
-  let tEl = document.getElementById('todayViews');
-  if(tEl) document.getElementById('statToday').textContent = tEl.textContent;
-}
-setTimeout(loadStatsFirebase2, 1000);
-setInterval(()=>{
-  let tEl = document.getElementById('todayViews');
-  if(tEl) document.getElementById('statToday').textContent = tEl.textContent;
-}, 1000);
-</script>
+
 </body>
 </html>
