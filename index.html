@@ -567,7 +567,8 @@ async function toggleFollow(){
     }
   }catch(e){ alert('حصل خطأ، حاول مرة ثانية'); }
 }
-updateFollowUI();
+window.toggleFollow = toggleFollow;
+  updateFollowUI();
 </script>
 
 </body>
