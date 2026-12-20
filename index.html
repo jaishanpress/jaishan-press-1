@@ -432,5 +432,13 @@ async function toggleFollow(){ var followed = localStorage.getItem('jaishan_foll
 window.toggleFollow = toggleFollow;
 updateFollowUI();
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js');
+  });
+}
+</script>
 </body>
 </html>
+
