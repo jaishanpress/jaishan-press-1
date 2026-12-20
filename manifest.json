@@ -1,25 +1,24 @@
 {
-  "name": "Jaishan Press - جيشان برس",
-  "short_name": "جيشان برس",
-  "description": "موقع جيشان برس الإخباري",
+  "name": "جيش حان",
+  "short_name": "جيش حان",
+  "description": "جيش حان - صحيفة يمنية مستقلة",
+  "lang": "ar",
+  "dir": "rtl",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0f172a",
-  "orientation": "portrait",
-  "lang": "ar",
-  "dir": "rtl",
+  "theme_color": "#0f3d2e",
   "icons": [
     {
-      "src": "/logo.jpg",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/logo.jpg",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
