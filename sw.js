@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jaishan-press-v2';
+const CACHE_NAME = 'jaishan-press-v3';
 const urlsToCache = [
   './',
   './index.html',
@@ -28,6 +28,10 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  if (event.request.url.includes('?id=') || event.request.url.includes('index.js')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
   event.respondWith(
     caches.match(event.request)
       .then(response => response || fetch(event.request))
