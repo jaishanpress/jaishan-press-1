@@ -333,7 +333,23 @@ let link=SITE_URL+'/api/og?id='+key;
   let newsLabel=isUrgent?"🚨 عاجل":"أخبار";
   return `${link}\n\n📰 صحيفة جيشان برس\nJAISHAN PRESS\n\n📍 أخبار ${location}\n📅 ${dateStr} | 🕐 ${timeStr}\n\n📰 ${n.title}\n\n📂 ${newsLabel}\n\n💬 أبرز ما جاء في الخبر:\n${teaser}\n\n↗️ شارك الخبر .. لتصل الحقيقة كما هي، بأول بأول\n\n${getSmartHashtags(n)}`;
 }
-window.shareWA=function(){if(currentNews){update(ref(db,'news/'+currentKey),{shares:(currentNews.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(currentNews,currentKey)),'_blank');}};
+window.shareWA=async function(){
+  if(!currentNews) return;
+  update(ref(db,'news/'+currentKey),{shares:(currentNews.shares||0)+1});
+  const text = getShareText(currentNews,currentKey);
+  try{
+    if(navigator.share && currentNews.image && currentNews.image.startsWith('http')){
+      const r = await fetch(currentNews.image);
+      const blob = await r.blob();
+      const file = new File([blob],'jaishan-news.jpg',{type:blob.type||'image/jpeg'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({title:currentNews.title, text:text, files:[file]});
+        return;
+      }
+    }
+  }catch(e){}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+};
 window.shareCard=function(e,key){e.stopPropagation();const idx=allKeys.indexOf(key);const n=allNews[idx];if(!n)return;update(ref(db,'news/'+key),{shares:(n.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(n,key)),'_blank');};
 window.shareFB=function(){ if(currentNews) window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(getShareLink()),'_blank'); };
 window.shareX=function(){ if(currentNews) window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(currentNews.title)+'&url='+encodeURIComponent(getShareLink()),'_blank'); };
