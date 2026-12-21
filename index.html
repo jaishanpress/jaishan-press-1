@@ -208,7 +208,6 @@ let mastheadClicks=0;window.mastheadClick=function(){mastheadClicks++;if(masthea
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, push, onValue, remove, update, set, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const firebaseConfig = { apiKey: "AIzaSyDYoP8XRSQQ2JxGPe9WzGx2kM6faiR4tC6g", authDomain: "jaishan-press-4349a.firebaseapp.com", databaseURL: "https://jaishan-press-4349a-default-rtdb.firebaseio.com", projectId: "jaishan-press-4349a", storageBucket: "jaishan-press-4349a.firebasestorage.app", messagingSenderId: "719471479355", appId: "1:719471479355:web:03cc01c2935836383f6a1e", measurementId: "G-P988SZFFBH" };
 const app = initializeApp(firebaseConfig); const db = getDatabase(app);
 const SITE_URL="https://jaishan-press-1.vercel.app";
 const YT_URL="https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB";
