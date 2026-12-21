@@ -345,7 +345,7 @@ let link=SITE_URL+'/api/og?id='+key;
   if(customTemplate && customTemplate.includes("{excerpt}")){
     return customTemplate.replaceAll("{title}",n.title||"").replaceAll("{author}",n.author||"").replaceAll("{date}",dateStr).replaceAll("{time}",timeStr).replaceAll("{excerpt}",teaser).replaceAll("{link}",link).replaceAll("{location}",location);
   }
-  let footerBase=`\n\n🌐 الموقع:\n${SITE_URL}\n\n📲 تابعنا:\n🟢 واتساب: ${siteSettings.linkWA||WA_URL}\n🔵 فيسبوك: ${siteSettings.linkFB||FB_URL}\n⚫ إكس: ${siteSettings.linkX||X_URL}\n\n`;
+let footerBase=`\n\n🌐 الموقع: جيشان برس\n\n📲 تابعنا: واتساب - فيسبوك - إكس\n\n`;
   if(n.cat==="مقالات"){ return `📰 صحيفة جيشان برس\nJAISHAN PRESS\n\n📍 مقالات وآراء\n📅 ${dateStr}\n\n✍️ ${n.title}\n\n👤 بقلم: ${n.author||""}\n📖 مقال رأي وتحليل\n\n💬 أبرز ما جاء في المقال:\n${teaser}\n\n🔗 اقرأ المقال كاملاً👇:\n${link}${footerBase}↗️ شارك المقال .. ليبقى صوت الجنوب حاضراً\n\nجيشان برس | نبض الحقيقة وعمق التفاصيل\n${getSmartHashtags(n)}`; }
   let newsLabel=isUrgent?"🚨 عاجل":"أخبار";
   return `📰 صحيفة جيشان برس\nJAISHAN PRESS\n\n📍 أخبار ${location}\n📅 ${dateStr} | 🕐 ${timeStr}\n\n📰 ${n.title}\n\n📂 ${newsLabel}\n\n💬 أبرز ما جاء في الخبر:\n${teaser}\n\n🔗 اقرأ الخبر كاملاً👇:\n${link}${footerBase}↗️ شارك الخبر .. لتصل الحقيقة كما هي، أولاً بأول\n\nجيشان برس | نبض الحقيقة وعمق التفاصيل\n${getSmartHashtags(n)}`;
