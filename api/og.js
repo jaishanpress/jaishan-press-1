@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   const SITE = 'https://jaishan-press-1.vercel.app';
   let title = 'جيشان برس | JAISHAN PRESS';
   let desc = 'صوت الجنوب يصل للعالم - أخبار الجنوب واليمن والعالم';
-  let image = 'https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125%282%29.jpg';
+  let image = SITE + '/logo.png';
   let author = 'جيشان برس';
   if (id) {
     try {
