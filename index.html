@@ -8,14 +8,14 @@
 <meta name="description" content="جيشان برس - صحيفة إلكترونية - يومية مستقلة جامعة - أخبار الجنوب واليمن والعالم - رئيس التحرير والمالك الصحفي أبوبكر المنصوري">
 <meta property="og:title" content="جيشان برس | JAISHAN PRESS" id="og-title">
 <meta property="og:description" content="صوت الجنوب يصل للعالم - أخبار الجنوب واليمن والعالم" id="og-desc">
- <meta property="og:type" content="website">
-<meta property="og:url" content="https://jaishan-press-1.vercel.app/">
-<meta property="og:image" content="https://i.postimg.cc/6qCQh90m/IMG-20261221-WA0045.jpg" id="og-image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaishan-press-1.vercel.app/" id="og-url">
+<meta property="og:image" content="https://jaishan-press-1.vercel.app/api/og?id=welcome" id="og-image">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="جيشان برس | JAISHAN PRESS" id="tw-title">
 <meta property="twitter:description" content="جيشان برس - نبض الحقيقة وعمق التفاصيل" id="tw-desc">
-<meta property="twitter:image" content="https://i.postimg.cc/6qCQh90m/IMG-20261221-WA0045.jpg" id="tw-image">
- <link rel="manifest" href="manifest.json">
+<meta property="twitter:image" content="https://jaishan-press-1.vercel.app/api/og?id=welcome" id="tw-image">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#c00000">
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://i.postimg.cc">
@@ -138,7 +138,6 @@ JAISHAN PRESS
 ✍️ {title}
 
 👤 بقلم: {author}
-📖 مقال رأي وتحليل
 
 💬 أبرز ما جاء في المقال:
 {excerpt}
@@ -146,17 +145,7 @@ JAISHAN PRESS
 🔗 اقرأ المقال كاملاً👇:
 {link}
 
-🌐 الموقع:
-https://jaishan-press-1.vercel.app
-
-📲 تابعنا:
-🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
-🔵 فيسبوك: https://www.facebook.com/share/1CLri6Dot2/
-⚫ إكس: https://x.com/JayshanNewsYE
-
-↗️ شارك المقال .. ليبقى صوت الجنوب حاضراً
-
-جيشان برس | نبض الحقيقة وعمق التفاصيل</textarea><label>قالب مشاركة الأخبار</label><textarea id="shareTemplateNews" rows="12">📰 صحيفة جيشان برس
+↗️ شارك المقال .. ليبقى صوت الجنوب حاضراً</textarea><label>قالب مشاركة الأخبار</label><textarea id="shareTemplateNews" rows="12">📰 صحيفة جيشان برس
 JAISHAN PRESS
 
 📍 أخبار {location}
@@ -170,17 +159,7 @@ JAISHAN PRESS
 🔗 اقرأ الخبر كاملاً👇:
 {link}
 
-🌐 الموقع:
-https://jaishan-press-1.vercel.app
-
-📲 تابعنا:
-🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
-🔵 فيسبوك: https://www.facebook.com/share/1CLri6Dot2/
-⚫ إكس: https://x.com/JayshanNewsYE
-
-↗️ شارك الخبر .. لتصل الحقيقة كما هي، أولاً بأول
-
-جيشان برس | نبض الحقيقة وعمق التفاصيل</textarea><button class="publish" onclick="saveShareTemplates()">💾 حفظ قوالب المشاركة</button></div>
+↗️ شارك الخبر .. لتصل الحقيقة كما هي، أولاً بأول</textarea><button class="publish" onclick="saveShareTemplates()">💾 حفظ قوالب المشاركة</button></div>
 <div class="owner-sec"><h4>15 - أضف أي شي براحتك ➕</h4><label>اسم الحقل الجديد</label><input id="customFieldName" placeholder="مثال: رابط تيك توك"><label>نوع الحقل</label><select id="customFieldType"><option value="text">نص قصير</option><option value="textarea">نص طويل</option><option value="link">رابط</option><option value="color">لون</option><option value="number">رقم</option></select><label>القيمة</label><input id="customFieldValue" placeholder="اكتب القيمة هنا"><label>وين يظهر؟</label><select id="customFieldWhere"><option value="owner">في إعدادات المالك فقط</option><option value="publish">في صفحة النشر</option><option value="share">في نص المشاركة</option><option value="home">في الرئيسية</option><option value="all">في كل مكان</option></select><button class="publish" onclick="addCustomField()">➕ إضافة الحقل</button><div id="customFieldsList"></div><button class="publish" onclick="saveAllCustomFields()">💾 حفظ كل الحقول المخصصة</button></div>
 </div>
 <button onclick="closeAdmin()" style="width:100%;margin-top:8px;padding:10px;border:0;background:#eee;border-radius:8px">إغلاق</button><h4 style="margin-top:20px">كل الأخبار - عرض / تعديل / حذف / تثبيت:</h4><div id="adminList"></div></div>
@@ -293,7 +272,7 @@ window.publishNews=async function(){
      alert('❌ فشل رفع الصورة - فشل النشر\n\nالصورة ما انرفعت، والخبر ما اننشر.\nجرب: الصق رابط صورة من postimg في خانة رابط الصورة، واضغط نشر مرة ثانية.\nخبرك محفوظ كمسودة.');
      saveDraftNow();
      return;
-   }
+        }
  }
  if(!image){
    const w=allWriters.find(x=>x.name===author);
@@ -341,13 +320,12 @@ let link=SITE_URL+'/api/og?id='+key;
   let location = rawLocation.replace(/^أخبار\s*/,'').replace(/^اخبار\s*/,'').trim() || "عدن | الجنوب";
   let isUrgent=(n.title||"").includes("عاجل")||n.cat==="عاجل";
   let customTemplate = n.cat==="مقالات" ? (siteSettings.shareTemplateArticle||"") : (siteSettings.shareTemplateNews||"");
-  if(customTemplate && customTemplate.includes("{excerpt}")){
+  if(customTemplate && customTemplate.includes("{excerpt}") && !customTemplate.includes("whatsapp.com") && !customTemplate.includes("facebook.com")){
     return customTemplate.replaceAll("{title}",n.title||"").replaceAll("{author}",n.author||"").replaceAll("{date}",dateStr).replaceAll("{time}",timeStr).replaceAll("{excerpt}",teaser).replaceAll("{link}",link).replaceAll("{location}",location);
   }
-let footerBase=`\n\n🌐 الموقع: جيشان برس\n\n📲 تابعنا: واتساب - فيسبوك - إكس\n\n`;
-  if(n.cat==="مقالات"){ return `📰 صحيفة جيشان برس\nJAISHAN PRESS\n\n📍 مقالات وآراء\n📅 ${dateStr}\n\n✍️ ${n.title}\n\n👤 بقلم: ${n.author||""}\n📖 مقال رأي وتحليل\n\n💬 أبرز ما جاء في المقال:\n${teaser}\n\n🔗 اقرأ المقال كاملاً👇:\n${link}${footerBase}↗️ شارك المقال .. ليبقى صوت الجنوب حاضراً\n\nجيشان برس | نبض الحقيقة وعمق التفاصيل\n${getSmartHashtags(n)}`; }
+  if(n.cat==="مقالات"){ return `📰 صحيفة جيشان برس\nJAISHAN PRESS\n\n📍 مقالات وآراء\n📅 ${dateStr}\n\n✍️ ${n.title}\n\n👤 بقلم: ${n.author||""}\n📖 مقال رأي وتحليل\n\n💬 أبرز ما جاء في المقال:\n${teaser}\n\n🔗 اقرأ المقال كاملاً👇:\n${link}\n\n↗️ شارك المقال .. ليبقى صوت الجنوب حاضراً\n\n${getSmartHashtags(n)}`; }
   let newsLabel=isUrgent?"🚨 عاجل":"أخبار";
-  return `📰 صحيفة جيشان برس\nJAISHAN PRESS\n\n📍 أخبار ${location}\n📅 ${dateStr} | 🕐 ${timeStr}\n\n📰 ${n.title}\n\n📂 ${newsLabel}\n\n💬 أبرز ما جاء في الخبر:\n${teaser}\n\n🔗 اقرأ الخبر كاملاً👇:\n${link}${footerBase}↗️ شارك الخبر .. لتصل الحقيقة كما هي، أولاً بأول\n\nجيشان برس | نبض الحقيقة وعمق التفاصيل\n${getSmartHashtags(n)}`;
+  return `📰 صحيفة جيشان برس\nJAISHAN PRESS\n\n📍 أخبار ${location}\n📅 ${dateStr} | 🕐 ${timeStr}\n\n📰 ${n.title}\n\n📂 ${newsLabel}\n\n💬 أبرز ما جاء في الخبر:\n${teaser}\n\n🔗 اقرأ الخبر كاملاً👇:\n${link}\n\n↗️ شارك الخبر .. لتصل الحقيقة كما هي، بأول بأول\n\n${getSmartHashtags(n)}`;
 }
 window.shareWA=function(){if(currentNews){update(ref(db,'news/'+currentKey),{shares:(currentNews.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(currentNews,currentKey)),'_blank');}};
 window.shareCard=function(e,key){e.stopPropagation();const idx=allKeys.indexOf(key);const n=allNews[idx];if(!n)return;update(ref(db,'news/'+key),{shares:(n.shares||0)+1});window.open('https://wa.me/?text='+encodeURIComponent(getShareText(n,key)),'_blank');};
@@ -457,6 +435,10 @@ function updateOGTags(title, desc, image){
     document.getElementById('og-image').setAttribute('content', image);
     document.getElementById('tw-image').setAttribute('content', image);
   }
+  try{
+    var u = document.getElementById('og-url');
+    if(u && window.currentKey) u.setAttribute('content', 'https://jaishan-press-1.vercel.app/api/og?id=' + window.currentKey);
+  }catch(e){}
 }
 var _oldOpen = window.openNewsByIndex;
 window.openNewsByIndex = function(idx){
