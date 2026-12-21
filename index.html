@@ -443,5 +443,33 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script>
+function updateOGTags(title, desc, image){
+  if(title){
+    document.getElementById('og-title').setAttribute('content', title);
+    document.getElementById('tw-title').setAttribute('content', title);
+    document.title = title + ' | جيشان برس';
+  }
+  if(desc){
+    document.getElementById('og-desc').setAttribute('content', desc);
+    document.getElementById('tw-desc').setAttribute('content', desc);
+  }
+  if(image){
+    document.getElementById('og-image').setAttribute('content', image);
+    document.getElementById('tw-image').setAttribute('content', image);
+  }
+}
+var _oldOpen = window.openNewsByIndex;
+window.openNewsByIndex = function(idx){
+  var r = _oldOpen ? _oldOpen(idx) : null;
+  setTimeout(function(){
+    try{
+      var n = window.currentNews;
+      if(n) updateOGTags(n.title, n.excerpt || n.text, n.image);
+    }catch(e){}
+  }, 100);
+  return r;
+};
+</script>
 </body>
 </html>
