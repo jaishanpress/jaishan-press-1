@@ -8,8 +8,13 @@ export default async function handler(req, res) {
   let author = 'جيشان برس';
   if (id) {
     try {
-      const r = await fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/news/' + id + '.json');
-      const n = await r.json();
+      let n = null;
+      let r = await fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/news/' + id + '.json');
+      n = await r.json();
+      if (!n || !n.title) {
+        let r2 = await fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/articles/' + id + '.json');
+        n = await r2.json();
+      }
       if (n && n.title) {
         title = n.title;
         desc = (n.excerpt || n.text || '').substring(0, 150);
