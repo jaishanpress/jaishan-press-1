@@ -432,7 +432,24 @@ var followRef = ref(db, 'site_followers');
 var followCountVal = 0;
 onValue(followRef, function(snap){ var v = snap.val(); if(v === null){ v = 0; } followCountVal = v; var cnt = document.getElementById('followCount'); if(cnt) cnt.textContent = v; updateFollowUI(); });
 function updateFollowUI(){ var btn = document.getElementById('followBtn'); var cnt = document.getElementById('followCount'); if(!btn || !cnt) return; var followed = localStorage.getItem('jaishan_follow') === '1'; if(followed){ btn.textContent = '✓ تمت المتابعة'; btn.classList.add('followed'); } else { btn.textContent = '+ متابعة'; btn.classList.remove('followed'); } cnt.textContent = followCountVal; }
-async function toggleFollow(){ var followed = localStorage.getItem('jaishan_follow') === '1'; try{ var snap = await get(followRef); var cur = snap.val(); if(cur === null) cur = 0; if(followed){ localStorage.setItem('jaishan_follow','0'); await set(followRef, Math.max(0, cur - 1)); } else { localStorage.setItem('jaishan_follow','1'); await set(followRef, cur + 1); } }catch(e){ alert('حصل خطأ، حاول مرة ثانية'); } }
+async function toggleFollow(){
+  var followed = localStorage.getItem('jaishan_follow') === '1';
+  try{
+    var snap = await get(followRef);
+    var cur = snap.val();
+    if(cur === null) cur = 0;
+    if(followed){
+      localStorage.setItem('jaishan_follow','0');
+      await set(followRef, Math.max(0, cur - 1));
+    } else {
+      localStorage.setItem('jaishan_follow','1');
+      await set(followRef, cur + 1);
+    }
+  }catch(e){
+    alert('حصل خطأ، حاول مرة ثانية');
+  }
+  updateFollowUI();
+}
 window.toggleFollow = toggleFollow;
 updateFollowUI();
 </script>
