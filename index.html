@@ -489,5 +489,32 @@ setInterval(function(){
   });
 },2000);
 </script>
+<script>
+setTimeout(function(){
+  window.shareWA = async function(){
+    var n = null;
+    try{ n = window.currentNews; }catch(e){}
+    if(!n){
+      var t = document.getElementById('dTitle');
+      var img = document.getElementById('dImg');
+      n = { title: t ? t.innerText : 'جيشان برس', image: img ? img.src : '' };
+    }
+    var txt = '';
+    try{ txt = window.buildShareText ? window.buildShareText(n) : (n.title + '\n' + location.href); }catch(e){ txt = n.title + '\n' + location.href; }
+    try{
+      if(navigator.share && n.image){
+        var res = await fetch(n.image);
+        var blob = await res.blob();
+        var file = new File([blob], 'jaishan.jpg', {type: blob.type || 'image/jpeg'});
+        if(navigator.canShare && navigator.canShare({files:[file]})){
+          await navigator.share({ title: n.title, text: txt, files: [file] });
+          return;
+        }
+      }
+    }catch(e){}
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  };
+},3000);
+</script>
 </body>
 </html>
