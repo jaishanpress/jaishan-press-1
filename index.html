@@ -266,7 +266,7 @@ function likesHtml(n){let v=n.likes||0; if(v<20) return ''; return `<span>❤️
 function sharesHtml(n){let v=n.shares||0; if(v<20) return ''; return `<span>✈️ مشاركات <b>${v}</b></span>`;}
 function getAllCats(){let custom=allCats.map(c=>c.name).filter(Boolean);let all=[...BASE_CATS];custom.forEach(c=>{if(!all.includes(c))all.push(c);});return all;}
 function normalizeText(s){ return (s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ي/g,'ى').replace(/[\u064B-\u0652]/g,'').replace(/\s+/g,' ').trim(); }
-function getShareLink(){return currentKey&&currentKey!=='welcome'?SITE_URL+'/api/share?id='+currentKey:SITE_URL+'/';}
+function getShareLink(){return currentKey&&currentKey!=='welcome'?SITE_URL+'/?id='+currentKey:SITE_URL+'/';}
 // === القالب الجديد المعتمد + الهاشتاقات محفوظة ===
 function cleanHashtag(s){ return (s||'').replace(/[\s#_]+/g,'_').replace(/^_+|_+$/g,''); }
 function buildHashtags(n){
