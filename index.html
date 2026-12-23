@@ -481,5 +481,40 @@ updateBellUI();
 #adminBox h3,#adminBox h4{margin:15px 0 8px !important}
 #adminBox button{margin-bottom:8px !important}
 </style>
+<style>
+#jayshanTickerTrack{display:inline-block!important;white-space:nowrap!important;animation:jayshanMove 12s linear infinite!important}
+@keyframes jayshanMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.hero-img img, .hero img, .news-card img, .card img{object-fit:cover!important;object-position:top center!important}
+.hero-img{height:280px!important;overflow:hidden}
+</style>
+<script>
+window.renderTicker = function(){
+  const t = document.getElementById('jayshanTickerTrack');
+  if(!t) return;
+  let list = (window.allNews||[]).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,10);
+  if(!list.length){ t.innerHTML='🔴 عاجل الآن: تابع آخر أخبار الجنوب واليمن والعالم على موقع جيشان برس'; return; }
+  let one = list.map(n=>' 🔴 '+n.title).join(' &nbsp;&nbsp; • &nbsp;&nbsp; ');
+  t.innerHTML = one + ' &nbsp;&nbsp; • &nbsp;&nbsp; ' + one + ' &nbsp;&nbsp; • &nbsp;&nbsp; ' + one;
+  t.style.animationDuration='12s';
+};
+setTimeout(()=>{ if(window.renderTicker) window.renderTicker(); }, 1500);
+setTimeout(()=>{ if(window.renderTicker) window.renderTicker(); }, 4000);
+</script>
+<style>
+main img, article img, .news-card img, .card img, .news-grid img, .hero-img img, .hero img, .img-wrap img, .card-image img, .thumb img{
+  object-fit:contain!important;
+  object-position:center!important;
+  height:auto!important;
+  width:100%!important;
+  aspect-ratio:auto!important;
+  max-height:none!important;
+}
+.news-card .img-wrap, .card-image, .thumb, .hero-img, .news-card, .card{
+  height:auto!important;
+  aspect-ratio:auto!important;
+  overflow:hidden;
+  background:#111;
+}
+</style>
 </body>
 </html>
