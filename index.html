@@ -525,5 +525,46 @@ function fixWhatsAppBtn(){
 }
 setInterval(fixWhatsAppBtn, 1000);
 </script>
+<script>
+window.buildShareText = function(n, id){
+  var link = 'https://jaishan-press-1.vercel.app/api/share?id=' + id;
+  var date = new Date(n.createdAt || Date.now()).toLocaleDateString('ar-YE', {day:'numeric', month:'long', year:'numeric'});
+  var excerpt = (n.excerpt || (n.text || '').slice(0,200)).replace(/^بقلم.*\n/g,'').trim();
+  var authorTag = (n.author || '').replace(/\s/g,'_');
+  if(n.cat === 'مقالات'){
+    return '*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*🖋️ مقالات وآراء*\n📅 ' + date + '\n\n✍️ يكتب: ' + (n.author||'جيشان برس') + '\n*' + (n.title||'') + '*\n\n💬 ' + excerpt + '\n\n🔗 لقراءة المقال كاملاً 👇\n' + link + '\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishan-press-1.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك المقال*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #' + authorTag + ' | #مقالات_وآراء | #الجنوب';
+  } else {
+    return '*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*📰 الأخبار والتقارير*\n📅 ' + date + '\n\n*' + (n.title||'') + '*\n\n💬 ' + excerpt + '\n\n🔗 لقراءة الخبر كاملاً 👇\n' + link + '\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishan-press-1.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك الخبر*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #أخبار | #الجنوب';
+  }
+};
+</script>
+<script>
+function fixOrder(){
+  var front = document.getElementById('frontGrid');
+  var newsTitle = document.getElementById('sectionTitle');
+  var newsList = document.getElementById('newsList');
+  var moreBtn = document.getElementById('loadMoreBtn');
+  var articlesTitle = null;
+  // لاقي عنوان المقالات
+  var sections = document.querySelectorAll('.section');
+  sections.forEach(function(s){
+    if(s.textContent.includes('مقالات')) articlesTitle = s;
+  });
+  var articlesList = document.getElementById('articlesList');
+  if(front && newsTitle && newsList){
+    // انقل الأخبار الجديدة مباشرة بعد المثبت
+    front.after(newsTitle);
+    newsTitle.after(newsList);
+    if(moreBtn) newsList.after(moreBtn);
+    // انقل المقالات بعد الأخبار مباشرة
+    if(articlesTitle && articlesList){
+      moreBtn.after(articlesTitle);
+      articlesTitle.after(articlesList);
+    }
+  }
+}
+setTimeout(fixOrder, 2000);
+setInterval(fixOrder, 5000);
+</script>
 </body>
 </html>
