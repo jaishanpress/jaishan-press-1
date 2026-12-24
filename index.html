@@ -522,6 +522,21 @@ window.showWriter = function(key){
   m.onclick = function(e){ if(e.target===m) m.remove(); };
   document.body.appendChild(m);
 };
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id==='authorSelect'){
+    var name = e.target.value;
+    var w = (window.allWriters||[]).find(function(x){ return x.name===name; });
+    var old = document.getElementById('authorPreview');
+    if(old) old.remove();
+    if(!w) return;
+    var d = document.createElement('div');
+    d.id = 'authorPreview';
+    d.style.cssText = 'display:flex;gap:10px;align-items:center;background:#f5f5f5;border-radius:12px;padding:10px;margin:8px 0;text-align:right';
+    d.innerHTML = '<img src="'+(w.img||'')+'" style="width:60px;height:60px;border-radius:50%;object-fit:cover">'
+      + '<div><b>'+(w.name||'')+'</b><br><small>'+(w.bio||'')+'</small><br><small>التصنيف: '+(w.category||w.type||'كاتب')+'</small><br><small style="word-break:break-all">رابط الصورة: '+(w.img||'')+'</small></div>';
+    e.target.after(d);
+  }
+});
 </script>
 </body>
 </html>
