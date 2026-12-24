@@ -15,9 +15,7 @@ export default async function handler(req, res) {
       }
     }
   } catch(e) {}
+  const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const shareUrl = siteUrl + '/api/share?id=' + id;
   const targetUrl = siteUrl + '/?id=' + id;
-  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${title}</title><meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${image}"><meta property="og:url" content="${shareUrl}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${image}"><meta http-equiv="refresh" content="0; url=${targetUrl}"></head><body><a href="${targetUrl}">فتح الخبر</a></body></html>`;
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.status(200).send(html);
-}
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}
