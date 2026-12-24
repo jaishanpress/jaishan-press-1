@@ -397,7 +397,7 @@ function renderAdminList(){ let box=document.getElementById('adminList'); if(!bo
 window.editNews=function(k){ let idx=allKeys.indexOf(k); if(idx<0) return; let n=allNews[idx]; document.getElementById('title').value=n.title||''; document.getElementById('text').value=n.text||''; document.getElementById('excerpt').value=n.excerpt||''; document.getElementById('author').value=n.author||''; document.getElementById('location').value=n.location||''; document.getElementById('image').value=n.image||''; document.getElementById('cat').value=n.cat||'عاجل'; document.getElementById('editId').value=k; document.getElementById('adminBox').style.display='block'; window.scrollTo(0,0); alert('الآن عدّل واضغط نشر - بيتم التعديل'); };
 window.deleteNews=function(k){ if(confirm('حذف الخبر نهائياً؟')) remove(ref(db,'news/'+k)); };
 onValue(ref(db,'news'),s=>{ let d=s.val()||{}; allKeys=Object.keys(d); allNews=Object.values(d); document.getElementById('statNews').innerText=allNews.length; renderNav(); renderFiltered(); renderAdminList(); tryOpenShared(); });
-onValue(ref(db,'writers'),s=>{ let d=s.val()||{}; writerKeys=Object.keys(d); allWriters=Object.values(d); let sel=document.getElementById('authorSelect'); if(sel){ sel.innerHTML='<option value="جيشان برس">جيشان برس (افتراضي)</option>'+allWriters.map(w=>`<option>${esc(w.name)}</option>`).join(''); } document.getElementById('writersList').innerHTML=allWriters.slice(0,6).map((w,i)=>`<div class="writer-card" onclick="showWriter('${writerKeys[i]}')"><img src="${esc(safeImg(w.img))}"><div><b>${esc(w.name)}</b><br><small>${esc(w.bio||'')}</small></div></div>`).join(''); });
+onValue(ref(db,'writers'),s=>{ let d=s.val()||{}; writerKeys=Object.keys(d); allWriters=Object.values(d); window.writerKeys=writerKeys; window.allWriters=allWriters; let sel=document.getElementById('authorSelect'); if(sel){ sel.innerHTML='<option value="جيشان برس">جيشان برس (افتراضي)</option>'+allWriters.map(w=>`<option>${esc(w.name)}</option>`).join(''); } document.getElementById('writersList').innerHTML=allWriters.slice(0,6).map((w,i)=>`<div class="writer-card" onclick="showWriter('${writerKeys[i]}')"><img src="${esc(safeImg(w.img))}"><div><b>${esc(w.name)}</b><br><small>${esc(w.bio||'')}</small></div></div>`).join(''); });
 onValue(ref(db,'cats'),s=>{ let d=s.val()||{}; allCats=Object.values(d); renderNav(); });
 onValue(ref(db,'settings/siteSettings'),s=>{ if(s.val()){ siteSettings={...siteSettings, ...s.val()}; applySiteSettings(); if(siteSettings.shareTemplateArticle) document.getElementById('shareTemplateArticle').value=siteSettings.shareTemplateArticle; if(siteSettings.shareTemplateNews) document.getElementById('shareTemplateNews').value=siteSettings.shareTemplateNews; renderFiltered(); } });
 onValue(ref(db,'settings/tickerSpeed'),s=>{ if(s.val()){ globalTickerSpeed=s.val(); applyGlobalTickerSpeed(); } });
@@ -518,17 +518,19 @@ var w = (typeof allWriters!=='undefined'?allWriters:[])[idx];
 };
 document.addEventListener('change', function(e){
   if(e.target && e.target.id==='authorSelect'){
-  var name = e.target.value;
-var idx2 = (typeof writerKeys!=='undefined'?writerKeys:[]).indexOf(name);
-var w = (typeof allWriters!=='undefined'?allWriters:[])[idx2];
+    var name = e.target.value;
     var old = document.getElementById('authorPreview');
     if(old) old.remove();
+    if(!name || name==='جيشان برس') return;
+    var list = window.allWriters || [];
+    var w = null;
+    for(var i=0;i<list.length;i++){ if(list[i] && list[i].name===name){ w=list[i]; break; } }
     if(!w) return;
     var d = document.createElement('div');
     d.id = 'authorPreview';
-    d.style.cssText = 'display:flex;gap:10px;align-items:center;background:#f5f5f5;border-radius:12px;padding:10px;margin:8px 0;text-align:right';
-    d.innerHTML = '<img src="'+(w.img||'')+'" style="width:60px;height:60px;border-radius:50%;object-fit:cover">'
-      + '<div><b>'+(w.name||'')+'</b><br><small>'+(w.bio||'')+'</small><br><small>التصنيف: '+(w.category||w.type||'كاتب')+'</small><br><small style="word-break:break-all">رابط الصورة: '+(w.img||'')+'</small></div>';
+    d.style.cssText = 'display:flex;gap:10px;align-items:center;background:#e8f5e9;border:1px solid #2e7d32;border-radius:12px;padding:10px;margin:8px 0;text-align:right';
+    d.innerHTML = '<img src="'+(w.img||'')+'" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #2e7d32" onerror="this.style.display=\'none\'">'
+      + '<div><b>✅ '+(w.name||'')+'</b><br><small>'+(w.bio||'')+'</small><br><small>التصنيف: '+(w.category||w.type||'كاتب')+'</small></div>';
     e.target.after(d);
   }
 });
