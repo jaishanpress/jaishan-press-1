@@ -491,8 +491,8 @@ setInterval(function(){
 </script>
 <script>
 window.showWriter = function(key){
-  var idx = (window.writerKeys||[]).indexOf(key);
-  var w = (window.allWriters||[])[idx];
+var idx = (typeof writerKeys!=='undefined'?writerKeys:[]).indexOf(key);
+var w = (typeof allWriters!=='undefined'?allWriters:[])[idx];
   if(!w) return;
   var old = document.getElementById('writerModal');
   if(old) old.remove();
@@ -525,7 +525,7 @@ window.showWriter = function(key){
 document.addEventListener('change', function(e){
   if(e.target && e.target.id==='authorSelect'){
     var name = e.target.value;
-    var w = (window.allWriters||[]).find(function(x){ return x.name===name; });
+  var w = (typeof allWriters!=='undefined'?allWriters:[]).find(function(x){ return x.name===name; });  
     var old = document.getElementById('authorPreview');
     if(old) old.remove();
     if(!w) return;
