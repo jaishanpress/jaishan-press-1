@@ -453,5 +453,77 @@ let draftTimer; ['title','text','excerpt'].forEach(id=>{ let el=document.getElem
 window.restoreDraft=function(){ let d=JSON.parse(localStorage.getItem('jaishan_draft')||'{}'); if(d.title) document.getElementById('title').value=d.title; if(d.text) document.getElementById('text').value=d.text; if(d.excerpt) document.getElementById('excerpt').value=d.excerpt; };
 window.clearDraft=function(){ localStorage.removeItem('jaishan_draft'); document.getElementById('draftBox').style.display='none'; };
 </script>
+<script>
+setTimeout(function(){
+  var u = document.getElementById('urgentTicker');
+  if(u){ u.style.animationDuration = '60s'; }
+  var m = document.getElementById('mainTicker');
+  if(m){ m.style.animationDuration = '120s'; }
+},1500);
+</script>
+<script>
+(function(){
+  var clicks = 0;
+  var timer = null;
+  function openAdmin(){
+    var pass = prompt('كلمة سر المالك:');
+    var real = localStorage.getItem('jaishan_admin_pass') || 'mansouri2024';
+    if(pass === real){
+      localStorage.setItem('jaishan_admin','1');
+      var box = document.getElementById('adminBox');
+      if(box){ box.style.display = 'block'; box.scrollIntoView(); }
+      document.querySelectorAll('.admin-only').forEach(function(el){ el.style.display = 'block'; });
+      alert('✅ مرحباً بك يا مالك جيشان برس');
+    } else if(pass !== null){
+      alert('❌ كلمة السر غلط');
+    }
+  }
+  function bind(){
+    var mast = document.querySelector('.masthead');
+    if(!mast) return;
+    mast.style.cursor = 'pointer';
+    mast.addEventListener('click', function(){
+      clicks++;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ clicks = 0; }, 2000);
+      if(clicks >= 3){ clicks = 0; openAdmin(); }
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', bind);
+  } else { bind(); }
+  setTimeout(bind, 1000);
+})();
+</script>
+<script>
+function fixWhatsAppBtn(){
+  // 1 - زر في صندوق المشاركة داخل الخبر
+  var box = document.querySelector('.share-group-box');
+  if(box && !document.getElementById('fixWAbtn')){
+    var a = document.createElement('a');
+    a.id = 'fixWAbtn';
+    a.textContent = '💬 مشاركة واتساب';
+    a.style.cssText = 'background:#25D366;display:inline-block;margin:4px;padding:12px 16px;border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:bold';
+    a.href = '#';
+    a.onclick = function(e){
+      e.preventDefault();
+      if(typeof window.shareWA === 'function'){ window.shareWA(); }
+      else if(window.currentId){ window.open('https://wa.me/?text='+encodeURIComponent(location.href),'_blank'); }
+    };
+    box.prepend(a);
+  }
+  // 2 - زر في أسفل الخبر
+  var bottom = document.getElementById('shareBottomBox');
+  if(bottom && !document.getElementById('fixWAbtn2')){
+    var b = document.createElement('button');
+    b.id = 'fixWAbtn2';
+    b.textContent = '💬 واتساب';
+    b.style.cssText = 'background:#25D366;color:#fff';
+    b.onclick = function(){ if(typeof window.shareWA === 'function') window.shareWA(); };
+    bottom.prepend(b);
+  }
+}
+setInterval(fixWhatsAppBtn, 1000);
+</script>
 </body>
 </html>
