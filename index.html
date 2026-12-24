@@ -286,7 +286,7 @@ function buildShareText(n){
     else tmpl = "━━━━━━━━━━━━━━━\n📰 جيشان برس | JAISHAN PRESS\n━━━━━━━━━━━━━━━\n🚨 أخبار {location}\n📅 {date}\n\n{title}\n\n━━━━━━━━━━━━━━━\n💬 أبرز ما جاء في الخبر:\n{excerpt}\n━━━━━━━━━━━━━━━\n\n🔗 اقرأ الخبر كاملاً 👇\n{link}\n\n🌐 الموقع:\nhttps://jaishan-press-1.vercel.app\n\n📲 تابعنا:\n🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n🔵 فيسبوك: https://www.facebook.com/share/1CLri6Dot2/\n⚫ إكس: https://x.com/JayshanNewsYE\n\n━━━━━━━━━━━━━━━\n↗️ شارك الخبر .. لتصل الحقيقة كما هي، أولاً بأول\nجيشان برس | نبض الحقيقة وعمق التفاصيل";
   }
   let dateStr = n.time ? new Date(n.time).toLocaleDateString('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Aden'}) : getYemenDate();
-  let out = tmpl.replace(/{title}/g, n.title||'').replace(/{author}/g, n.author||'جيشان برس').replace(/{date}/g, dateStr).replace(/{excerpt}/g, n.excerpt||n.title||'').replace(/{link}/g, getShareLink()).replace(/{location}/g, n.location||'الجنوب');
+ let out = tmpl.replace(/{title}/g, n.title||'').replace(/{author}/g, n.author||'جيشان برس').replace(/{date}/g, dateStr).replace(/{excerpt}/g, n.excerpt||n.title||'').replace(/{link}/g, getShareLink()).replace(/{location}/g, n.location||'الجنوب'); 
   // الهاشتاقات: لو القالب فيه هاشتاق قديم ما نكرره، لو ما فيه نضيفه
   if(!out.includes('#صحيفة_جيشان_برس')) out += "\n" + buildHashtags(n);
   return out;
@@ -488,6 +488,40 @@ setInterval(function(){
     div.prepend(viewBtn);
   });
 },2000);
+</script>
+<script>
+window.showWriter = function(key){
+  var idx = (window.writerKeys||[]).indexOf(key);
+  var w = (window.allWriters||[])[idx];
+  if(!w) return;
+  var old = document.getElementById('writerModal');
+  if(old) old.remove();
+  var arts = [];
+  try{
+    var all = [];
+    if(window.allNews) all = all.concat(window.allNews);
+    if(window.allArticles) all = all.concat(window.allArticles);
+    arts = all.filter(function(a){
+      return a && (a.author===w.name || a.writer===w.name);
+    });
+  }catch(e){}
+  var list = arts.map(function(a){
+    return '<div style="padding:8px;border-bottom:1px solid #eee"><b>'+(a.title||'')+'</b><br><small>'+(a.category||a.type||'')+'</small></div>';
+  }).join('') || '<p>لا توجد مقالات بعد</p>';
+  var m = document.createElement('div');
+  m.id = 'writerModal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  m.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:90vh;overflow:auto;padding:16px;text-align:center">'
+    + '<img src="'+(w.img||'')+'" style="width:120px;height:120px;border-radius:50%;object-fit:cover">'
+    + '<h2>'+(w.name||'')+'</h2>'
+    + '<p>'+(w.bio||'')+'</p>'
+    + '<p><small>التصنيف: '+(w.category||w.type||'كاتب')+'</small></p>'
+    + '<p style="word-break:break-all"><small>رابط الصورة:<br>'+(w.img||'')+'</small></p>'
+    + '<hr><h3>مقالاته</h3>' + list
+    + '<br><button onclick="document.getElementById(\'writerModal\').remove()" style="padding:10px 20px;border-radius:10px;background:#000;color:#fff">إغلاق</button></div>';
+  m.onclick = function(e){ if(e.target===m) m.remove(); };
+  document.body.appendChild(m);
+};
 </script>
 </body>
 </html>
