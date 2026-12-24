@@ -566,5 +566,15 @@ function fixOrder(){
 setTimeout(fixOrder, 2000);
 setInterval(fixOrder, 5000);
 </script>
+<script>
+setTimeout(function(){
+  var c1 = document.querySelectorAll('#newsList .card').length;
+  var c2 = document.querySelectorAll('#articlesList .card').length;
+  console.log('عدد الأخبار الظاهرة: ' + c1 + ' | عدد المقالات: ' + c2);
+  if(c1 === 0 && c2 === 0){
+    alert('⚠️ قاعدة البيانات فاضية أو النشر ما تم - ادخل لوحة التحكم وانشر خبر تجريبي');
+  }
+}, 4000);
+</script>
 </body>
 </html>
