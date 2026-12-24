@@ -41,7 +41,7 @@ body.dark{background:#111;color:#eee}body.dark .card,body.dark .admin,body.dark 
 .date-bar{background:linear-gradient(90deg,#5e0808,#a31212);color:#fff;text-align:center;font-size:13px;padding:7px;font-weight:bold;letter-spacing:.3px}
 nav{background:#111;display:flex;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:50;scrollbar-width:none;box-shadow:0 2px 10px rgba(0,0,0,.2);border-bottom:3px solid #a31212}nav::-webkit-scrollbar{display:none}nav button{color:#fff;padding:14px 16px;font-size:14px;font-weight:bold;background:none;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}nav button.active,nav button:hover{background:linear-gradient(90deg,#7a0c0c,#c00000)}
 .search-box{background:#fff;margin:10px;border-radius:10px;display:flex;overflow:hidden;border:1px solid #ddd;direction:rtl}.search-box input{border:0;flex:1;padding:12px;font-family:inherit;outline:none;text-align:right}.search-box button{background:var(--main,#c00000);color:#fff;border:0;padding:0 18px;cursor:pointer;font-family:inherit}
-.breaking{display:flex;background:#c00000;color:#fff;margin:0 0 10px 0;overflow:hidden;height:48px;line-height:48px}.breaking-label{background:#000;padding:0 20px;font-weight:bold;white-space:nowrap;display:flex;align-items:center;font-size:16px;flex-shrink:0}.breaking-label::before{content:'';width:10px;height:10px;background:#fff;border-radius:50%;margin-left:8px;animation:blink 1s infinite}.breaking-track{overflow:hidden;flex:1;display:flex;align-items:center;direction:ltr}.breaking-track-inner{display:flex;white-space:nowrap;animation:jazeeraScroll 22s linear infinite;width:max-content;direction:rtl;will-change:transform;align-items:center}.breaking:hover .breaking-track-inner{animation-play-state:paused}.breaking-track-inner .j-item{display:flex;white-space:nowrap;align-items:center;gap:10px;padding:0 30px;font-size:16px;font-weight:bold;color:#fff}.breaking-track-inner .j-item .j-cat{background:#000;color:#fff;padding:3px 10px;border-radius:4px;font-size:13px}.breaking-track-inner .j-dot{color:#fff;font-size:20px;padding:0 10px}
+.breaking{display:flex;background:#c00000;color:#fff;margin:0 0 10px 0;overflow:hidden;height:48px;line-height:48px}.breaking-label{background:#000;padding:0 20px;font-weight:bold;white-space:nowrap;display:flex;align-items:center;font-size:16px;flex-shrink:0}.breaking-label::before{content:'';width:10px;height:10px;background:#fff;border-radius:50%;margin-left:8px;animation:blink 1s infinite}.breaking-track{overflow:hidden;flex:1;display:flex;align-items:center;direction:ltr}.breaking-track-inner{display:flex;white-space:nowrap;animation:jazeeraScroll 14s linear infinite;width:max-content;direction:rtl;will-change:transform;align-items:center}.breaking:hover .breaking-track-inner{animation-play-state:paused}.breaking-track-inner .j-item{display:flex;white-space:nowrap;align-items:center;gap:10px;padding:0 30px;font-size:16px;font-weight:bold;color:#fff}.breaking-track-inner .j-item .j-cat{background:#000;color:#fff;padding:3px 10px;border-radius:4px;font-size:13px}.breaking-track-inner .j-dot{color:#fff;font-size:20px;padding:0 10px}
 @keyframes blink{50%{opacity:.3}}@keyframes jazeeraScroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
 </style>
 </head>
@@ -64,7 +64,7 @@ nav{background:#111;display:flex;overflow-x:auto;white-space:nowrap;position:sti
 .admin{background:#fff;margin:10px;padding:15px;border-radius:12px;display:none}
 input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-family:inherit}label{font-size:13px;font-weight:bold;color:var(--main,#c00000)}
 .publish{background:var(--main,#c00000);color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-size:16px;cursor:pointer}
-.admin-item{background:#f9f9f9;border:1px solid #eee;padding:10px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.admin-item button{padding:7px 10px;border:0;border-radius:6px;cursor:pointer;font-size:12px;white-space:nowrap}.admin-item .admin-btns{display:flex;gap:5px;flex-wrap:wrap}
+.admin-item{background:#f9f9f9;border:1px solid #eee;padding:10px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}.admin-item button{padding:7px 10px;border:0;border-radius:6px;cursor:pointer}
 .writer-card{background:#fff;margin:10px;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}.writer-card img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .writer-row{display:flex;gap:12px;align-items:center;background:#fff;margin:10px;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.writer-row img{width:65px;height:65px;border-radius:50%;object-fit:cover;border:2px solid var(--main,#c00000)}.writer-btns{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.writer-btns button{padding:7px 10px;border:0;border-radius:7px;cursor:pointer;font-family:inherit;font-size:12px}
 .writer-page-head{background:#fff;margin:10px;border-radius:12px;padding:18px;text-align:center}.writer-page-head img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--main,#c00000)}
@@ -103,9 +103,6 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 @media(min-width:900px){#homePage,#writersPage,#writerDetailPage,#staticPage,#detailPage{max-width:1150px;margin:0 auto}#newsList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}#newsList .card{margin:10px}#articlesList{display:grid;grid-template-columns:1fr 1fr;gap:0}#mostRead{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}}
 .share-group-box{background:#d9f2c8;padding:14px;border-radius:14px;margin:14px 0;text-align:center}.share-group-box a{display:inline-block;margin:4px;padding:10px 14px;border-radius:8px;color:#fff;text-decoration:none;font-size:13px}
 .admin-only{display:none}
-.badge-new{background:#ff9800;animation:urgentPulse 1.5s infinite;margin-right:6px}.badge-pinned{background:#111;margin-right:6px}
-/* FIXED V2: إخفاء نهائي للزر المكرر + صندوق الكاتب */
-.author-preview-box{display:flex;gap:10px;align-items:center;background:#e8f5e9;border:1px solid #2e7d32;border-radius:12px;padding:10px;margin:8px 0}
 </style>
 <body>
 <div id="readProgress"><div id="readProgressBar"></div></div>
@@ -114,15 +111,11 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <div class="topbar"><div><button class="darkbtn" onclick="toggleDark()">🌙 ليلي</button></div><span>جيشان برس - صحيفة إلكترونية | صوت الجنوب يصل للعالم</span></div>
 <div class="masthead" onclick="mastheadClick()" style="padding:10px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px"><div style="flex:0 0 auto;text-align:right"><img src="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125(2).jpg" alt="جيشان برس" style="width:160px;max-width:160px;height:auto;display:block;border:0;border-radius:0;box-shadow:none;background:#fff" loading="eager" fetchpriority="high" width="160" height="55"><div class="owner-line" style="margin-top:6px;font-size:11px">رئيس التحرير والمالك: <b>الصحفي أبوبكر المنصوري</b></div></div><div style="flex:1;text-align:left"><div style="font-size:15px;font-weight:bold;color:#c00000;line-height:1.4">صوت الجنوب يصل للعالم 🌍</div><div style="font-size:12px;color:#777;margin:4px 0">صحيفة إلكترونية - يومية مستقلة جامعة</div><a href="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:bold;text-decoration:none">💬 تابعنا على واتساب</a></div></div>
 <div class="date-bar" id="todayDate">عدن - جيشان برس</div>
-<!-- FIXED V2: زر متابعة واحد فقط - بدون زر واتساب مكرر -->
-<div class="follow-box"><span>تابع جيشان برس ليصلك كل جديد</span><div class="follow-btns"><button id="followBtn" onclick="toggleFollow()">+ متابعة الموقع</button></div></div>
+<div class="follow-box"><span>تابع جيشان برس ليصلك كل جديد</span><div class="follow-btns"><button id="followBtn" onclick="toggleFollow()">+ متابعة الموقع</button><a href="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36" target="_blank" class="wa-btn" style="display:inline-block;background:#25D366;color:#fff;padding:10px 18px;border-radius:20px;font-weight:bold;text-decoration:none;font-size:15px">💬 متابعة قناة واتساب</a></div></div>
 <nav id="mainNav"></nav>
 <div id="homePage">
 <div class="search-box"><input id="searchInput" placeholder="ابحث عن خبر... 🔍" oninput="doSearch()"><button onclick="doSearch()">بحث</button></div>
-<!-- FIXED V2: شريط موحد - عاجل + آخر الأخبار - يشتغل من Firebase مباشرة -->
-<div id="urgentBar" style="display:none;background:#c80000;color:#fff;height:46px;align-items:center;overflow:hidden;white-space:nowrap;direction:rtl"><span style="background:#fff;color:#c80000;font-weight:900;font-size:20px;padding:0 18px;height:100%;display:flex;align-items:center;flex-shrink:0;animation:flashUrgent 1s infinite">عاجل</span><div style="flex:1;overflow:hidden"><div id="urgentTicker" style="display:inline-flex;white-space:nowrap;animation:scrollRTL 25s linear infinite;font-weight:800;font-size:16px"></div></div></div>
-<div style="background:#000;color:#fff;height:48px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;direction:rtl;border-bottom:3px solid #c80000"><span style="background:#c80000;color:#fff;font-weight:900;padding:0 16px;height:100%;display:flex;align-items:center;flex-shrink:0;font-size:15px">آخر الأخبار</span><div style="flex:1;overflow:hidden"><div id="mainTicker" style="display:inline-flex;white-space:nowrap;animation:scrollRTL 90s linear infinite;font-size:15px"></div></div></div>
-<style>@keyframes scrollRTL{0%{transform:translateX(0)}100%{transform:translateX(100%)}}@keyframes flashUrgent{0%,100%{opacity:1}50%{opacity:0.2}}.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 22px;color:#fff;text-decoration:none}.ticker-item b{color:#ffcc00;white-space:nowrap}.ticker-item i{color:#ddd;font-style:normal;white-space:nowrap;overflow:hidden}</style>
+<div id="urgentBar" style="display:none; background:#c80000; color:#fff; height:46px; align-items:center; overflow:hidden; white-space:nowrap; direction:rtl;"><span id="urgentFlash" style="background:#fff; color:#c80000; font-weight:900; font-size:20px; padding:0 18px; height:100%; display:flex; align-items:center; flex-shrink:0; animation:flashUrgent 1s infinite;">عاجل</span><div style="flex:1; overflow:hidden;"><div id="urgentTicker" style="display:inline-flex; white-space:nowrap; animation:scrollRTL 25s linear infinite; font-weight:800; font-size:16px;"></div></div></div><div style="background:#000; color:#fff; height:48px; display:flex; align-items:center; overflow:hidden; white-space:nowrap; direction:rtl; border-bottom:3px solid #c80000;"><span style="background:#c80000; color:#fff; font-weight:900; padding:0 16px; height:100%; display:flex; align-items:center; flex-shrink:0; font-size:15px;">آخر الأخبار</span><div style="flex:1; overflow:hidden;"><div id="mainTicker" style="display:inline-flex; white-space:nowrap; animation:scrollRTL 90s linear infinite; font-size:15px;"></div></div></div><style>@keyframes scrollRTL{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}@keyframes flashUrgent{0%,100%{opacity:1;}50%{opacity:0.2;}}.ticker-item{display:inline-flex; align-items:center; gap:8px; padding:0 22px; color:#fff; text-decoration:none;}.ticker-item b{color:#ffcc00; white-space:nowrap;}.ticker-item i{color:#ddd; font-style:normal; white-space:nowrap; overflow:hidden;}</style>
 <div class="ad-box" id="adBannerTop" style="display:none"></div>
 <div class="admin" id="adminBox">
 <h3>لوحة تحكم المالك - أبوبكر المنصوري 🔒 <button onclick="logoutAdmin()" style="float:left;background:#000;color:#fff;border:0;padding:7px 12px;border-radius:6px;cursor:pointer">خروج</button></h3>
@@ -234,347 +227,362 @@ https://jaishan-press-1.vercel.app
 <div id="staticPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button><div id="staticContent" class="static-page"></div><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button></div>
 <div id="detailPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button><div class="detail"><div class="d-body"><span class="badge badge-عاجل" id="dCat">عاجل</span><h1 id="dTitle"></h1><div class="d-meta"><span id="dDate"></span><span id="dAuthor">✍️ جيشان برس</span><span id="dViews">👁️ مشاهدة</span><span id="dReadTime"></span></div></div><img id="dImg" class="main-detail" src="" alt="" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800'"><div class="d-body"><div id="shareTopBox"></div><div id="dStats" style="background:#fff3cd;padding:12px;border-radius:8px;display:flex;gap:12px;justify-content:space-around;text-align:center;margin:10px 0"></div><p id="dText"></p><div class="font-controls"><button onclick="changeFontSize(2)">A+ تكبير الخط</button><button onclick="changeFontSize(-2)">A- تصغير الخط</button><button onclick="window.print()">🖨️ طباعة الخبر</button></div><div id="dVideo"></div><div id="dWriterBox"></div><div class="share-group-box"><h3>📤 شارك هذا الخبر - جيشان برس</h3><a style="background:#25D366" href="#" onclick="shareWA();return false;">💬 واتساب</a><a style="background:#1877F2" href="#" onclick="shareFB();return false;">📘 فيسبوك</a><a style="background:#000" href="#" onclick="shareX();return false;">🐦 إكس</a><a style="background:#c00000" href="#" onclick="shareYT();return false;">▶️ يوتيوب</a><br><small>انشر الخبر ليصل للجميع - صوت الجنوب يصل للعالم</small></div><div class="wa-cta" onclick="window.open('https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36','_blank')">💬 تابعنا على واتساب ليصلك كل جديد<small>جيشان برس - صوت الجنوب يصل للعالم</small></div><div class="share-row" id="shareBottomBox"><button style="background:#25D366;color:#fff" onclick="shareWA()">💬 واتساب</button><button style="background:#1877F2;color:#fff" onclick="shareFB()">فيسبوك</button><button style="background:#000;color:#fff" onclick="shareX()">إكس</button><button style="background:#c00000;color:#fff" onclick="shareYT()">▶️ يوتيوب</button></div><button onclick="likeCurrent()" style="width:100%;margin-top:10px;padding:12px;border:0;background:#c00000;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold">❤️ إعجاب بهذا الخبر</button><button id="copyLinkBtn" onclick="copyLink()" style="width:100%;margin-top:10px;padding:14px;border:2px solid #c00000;background:#fff3f3;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px">🔗 نسخ رابط الخبر - اضغط للنسخ</button><button onclick="copyShareText()" style="width:100%;margin-top:10px;padding:12px;border:0;background:#25D366;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold">📋 نسخ قالب الواتساب كامل</button><div style="background:#f9f9f9;border-radius:10px;padding:14px;margin-top:14px"><h3 style="margin:0 0 10px">💬 التعليقات</h3><div id="commentsList"></div><input id="commentName" placeholder="اسمك" maxlength="40"><textarea id="commentText" rows="2" placeholder="اكتب تعليقك..." maxlength="500"></textarea><button onclick="addComment()" style="width:100%;padding:12px;background:#111;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:bold">إرسال التعليق 💬</button></div><div class="section">📰 أخبار ذات صلة</div><div id="relatedBox"></div></div></div><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button></div>
 <div class="bottom"><button style="background:#25D366" onclick="window.open('https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36','_blank')">واتساب</button><button style="background:#1877F2" onclick="window.open('https://www.facebook.com/share/1CLri6Dot2/','_blank')">فيسبوك</button><button style="background:#000" onclick="window.open('https://x.com/JayshanNewsYE','_blank')">إكس</button><button style="background:#c00000" onclick="window.open('https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB','_blank')">يوتيوب</button><button style="background:#333" onclick="showStaticPage('contact')">اتصل بنا</button></div>
+<script>
+try{document.getElementById('todayDate').innerText='عدن - '+new Date().toLocaleDateString('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Aden'})+' | جيشان برس';if(localStorage.getItem('jaishan_dark')==='1')document.body.classList.add('dark');}catch(e){}
+let mastheadClicks=0;window.mastheadClick=function(){mastheadClicks++;if(mastheadClicks>=3){mastheadClicks=0;openAdmin();}setTimeout(()=>mastheadClicks=0,2000);};
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, push, set, onValue, update, remove, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const firebaseConfig = {apiKey:"AIzaSyBOMJ2WcZqZ9ZqLqD3C2NkUoXG5hFv6qNqU",authDomain:"jaishan-press-4349a.firebaseapp.com",databaseURL:"https://jaishan-press-4349a-default-rtdb.firebaseio.com",projectId:"jaishan-press-4349a",storageBucket:"jaishan-press-4349a.appspot.com",messagingSenderId:"434904123456",appId:"1:434904123456:web:abcd1234"};
+import { getDatabase, ref, push, onValue, remove, update, set, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyDYoP8XRSQQ2JxGPe9WzGx2kM6faiR4tC6g", authDomain: "jaishan-press-4349a.firebaseapp.com", databaseURL: "https://jaishan-press-4349a-default-rtdb.firebaseio.com", projectId: "jaishan-press-4349a", storageBucket: "jaishan-press-4349a.firebasestorage.app", messagingSenderId: "719471479355", appId: "1:719471479355:web:03cc01c2935836383f6a1e", measurementId: "G-P988SZFFBH" };
 const app = initializeApp(firebaseConfig); const db = getDatabase(app);
-window.db=db; window.fbRef=ref; window.fbPush=push; window.fbSet=set; window.fbOnValue=onValue; window.fbUpdate=update; window.fbRemove=remove; window.fbGet=get;
-let allNews=[], allKeys=[], allWriters=[], allWriterKeys=[], allPages=[], allPageKeys=[], customCategories=[], extraTickers=[], customFields=[], editorList=[];
-let currentCat='الكل', currentSearch='', visibleCount=12, currentId=null, isAdmin=false, currentWriter=null, fontSize=16, selectedColor='#c00000';
-let siteSettings={sharePos:'both',shareSize:'big',showWA:'1',color:'#c00000',tickerOn:'1',mostReadOn:'1',homeCount:'12',adOn:'1',adText:'',adLink:'',adImage:'',maintenance:'0',googleCode:'',linkWA:'https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36',linkFB:'https://www.facebook.com/share/1CLri6Dot2/',linkX:'https://x.com/JayshanNewsYE',linkYT:'https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB',visitorBase:43423,visitorAdd:0,shareTemplateArticle:'',shareTemplateNews:''};
-let myFollowed = localStorage.getItem('jaishan_follow')==='1';
-let myLiked = JSON.parse(localStorage.getItem('jaishan_liked')||'[]');
-const SITE_URL='https://jaishan-press-1.vercel.app';
-window.SITE_URL=SITE_URL;
-window.allNews=allNews; window.allKeys=allKeys;
-function esc(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function safeImg(src){ return src && src.startsWith('http') ? src : 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800'; }
-function getTimeAgo(ts){ if(!ts) return ''; let diff=Date.now()-ts; let m=Math.floor(diff/60000); if(m<1) return 'الآن'; if(m<60) return 'قبل '+m+' دقيقة'; let h=Math.floor(m/60); if(h<24) return 'قبل '+h+' ساعة'; let d=Math.floor(h/24); if(d==1) return 'أمس'; if(d<30) return 'قبل '+d+' يوم'; return new Date(ts).toLocaleDateString('ar-YE'); }
-window.getTimeAgo=getTimeAgo; window.esc=esc;
-function makeShareLink(id){ return SITE_URL+'/api/share?id='+id; }
-window.makeShareLink=makeShareLink;
-function getExcerpt(n){ return n.excerpt || (n.text||'').slice(0,120); }
-function buildShareText(n,id){
-  let loc=(n.location||'').replace(/^أخبار\s*/,'').trim();
-  let date=new Date(n.createdAt||Date.now()).toLocaleDateString('ar-YE',{day:'numeric',month:'long',year:'numeric'});
-  let link=makeShareLink(id);
-  let tpl='';
-  if(n.cat==='مقالات'){ tpl=siteSettings.shareTemplateArticle || ''; if(!tpl){ tpl='📰 جيشان برس | JAISHAN PRESS\n✍️ مقال رأي وتحليل\n📅 {date}\n\n{title}\n\n👤 بقلم: {author}\n\n💬 أبرز ما جاء:\n{excerpt}\n\n🔗 اقرأ كاملاً 👇\n{link}'; } }
-  else { tpl=siteSettings.shareTemplateNews || ''; if(!tpl){ tpl='📰 جيشان برس | JAISHAN PRESS\n🚨 أخبار {location}\n📅 {date}\n\n{title}\n\n💬 أبرز ما جاء:\n{excerpt}\n\n🔗 اقرأ كاملاً 👇\n{link}'; } }
-  return tpl.replaceAll('{title}',n.title||'').replaceAll('{author}',n.author||'جيشان برس').replaceAll('{date}',date).replaceAll('{excerpt}',getExcerpt(n)).replaceAll('{link}',link).replaceAll('{location}',loc||'اليمن');
+const SITE_URL="https://jaishan-press-1.vercel.app";
+const YT_URL="https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB";
+const FB_URL="https://www.facebook.com/share/1CLri6Dot2/";
+const X_URL="https://x.com/JayshanNewsYE";
+const WA_URL="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36";
+const FALLBACK_IMG="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Flag_of_South_Yemen.svg/800px-Flag_of_South_Yemen.svg.png";
+let allNews=[]; let allKeys=[]; let allWriters=[]; let writerKeys=[]; let allPages=[]; let pageKeys=[]; let allCats=[]; let currentNews=null; let currentKey=null; let currentFilter='الكل'; let visibleCount=12;
+let siteSettings={sharePos:'both',shareSize:'big',showWA:'1',color:'#c00000',tickerOn:'1',mostReadOn:'1',homeCount:12,adText:'📢 مساحتك الإعلانية في جيشان برس بانتظارك - اضغط هنا للاستفسار',adLink:'https://chat.whatsapp.com/HJ5dZ77rxAX85JoQcpNxm9',adImage:'',adOn:'1',maintenance:'0',googleCode:'',linkWA:WA_URL,linkFB:FB_URL,linkX:X_URL,linkYT:YT_URL,shareTemplateArticle:'',shareTemplateNews:''};
+let customFields = JSON.parse(localStorage.getItem('jaishan_customFields')||'[]');
+const SHARED_ID = new URLSearchParams(location.search).get('id');
+let sharedOpened = false;
+function tryOpenShared(){ if(!SHARED_ID || sharedOpened) return; if(allKeys.includes(SHARED_ID)){ sharedOpened=true; const idx=allKeys.indexOf(SHARED_ID); showNewsByKey(SHARED_ID, allNews[idx]); return; } fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/news/'+SHARED_ID+'.json').then(r=>r.json()).then(n=>{ if(n&&n.title){ sharedOpened=true; showNewsByKey(SHARED_ID,n); } }).catch(()=>{}); }
+const DEFAULT_AUTHOR="جيشان برس";
+const BASE_CATS=["عاجل","أخبار الجنوب","أخبار اليمن","أخبار العالم","مقالات","تقارير","رياضة","اقتصاد","ثقافة","فيديو","حوادث","منوعات","الطقس"];
+let ADMIN_PASS = localStorage.getItem('jaishan_admin_pass') || '';
+let isAdmin = sessionStorage.getItem('jaishan_admin')==='1';
+let adminFailCount = parseInt(localStorage.getItem('jaishan_fail_count')||'0');
+let adminLockUntil = parseInt(localStorage.getItem('jaishan_lock_until')||'0');
+function getYemenDate(){ try{ const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Aden"})); const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }catch(e){ return new Date().toISOString().slice(0,10); } }
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function safeImg(u){ if(!u) return FALLBACK_IMG; if(u.startsWith('data:')) return FALLBACK_IMG; return u; }
+function updateAdminOnlyUI(){ document.querySelectorAll('.admin-only').forEach(el=>{ el.style.display = isAdmin ? 'inline-block' : 'none'; }); }
+function catClass(c){if(c==='عاجل')return 'badge-عاجل';if(c==='مقالات')return 'badge-مقالات';if(c==='رياضة')return 'badge-رياضة';if(c==='اقتصاد')return 'badge-اقتصاد';if(c==='تقارير')return 'badge-تقارير';return 'badge-أخبار';}
+function timeAgo(t){ if(!t) return ''; const diff=Date.now()-t; const m=Math.floor(diff/60000); if(m<1) return 'الآن'; if(m<60) return 'قبل '+m+' دقيقة'; const h=Math.floor(m/60); if(h<24) return 'قبل '+h+' ساعة'; const d=Math.floor(h/24); if(d<30) return 'قبل '+d+' يوم'; return new Date(t).toLocaleDateString('ar'); }
+function readTime(t){let w=(t||'').split(' ').length;let m=Math.max(1,Math.round(w/200));return '⏱️ '+m+' دقيقة قراءة';}
+function viewsHtml(n){let v=n.views||0; if(v<20) return ''; return `<span>👁️ مشاهدات <b>${v}</b></span>`;}
+function likesHtml(n){let v=n.likes||0; if(v<20) return ''; return `<span>❤️ إعجابات <b>${v}</b></span>`;}
+function sharesHtml(n){let v=n.shares||0; if(v<20) return ''; return `<span>✈️ مشاركات <b>${v}</b></span>`;}
+function getAllCats(){let custom=allCats.map(c=>c.name).filter(Boolean);let all=[...BASE_CATS];custom.forEach(c=>{if(!all.includes(c))all.push(c);});return all;}
+function normalizeText(s){ return (s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ي/g,'ى').replace(/[\u064B-\u0652]/g,'').replace(/\s+/g,' ').trim(); }
+function getShareLink(){return currentKey&&currentKey!=='welcome'?SITE_URL+'/api/share?id='+currentKey:SITE_URL+'/';}
+function cleanHashtag(s){ return (s||'').replace(/[\s#_]+/g,'_').replace(/^_+|_+$/g,''); }
+function buildHashtags(n){
+  let tags = ['#صحيفة_جيشان_برس'];
+  if(n && n.author && n.author!=='جيشان برس') tags.push('#'+cleanHashtag(n.author));
+  if(n && n.cat) tags.push('#'+cleanHashtag(n.cat));
+  if(n && n.location) tags.push('#'+cleanHashtag(n.location));
+  else tags.push('#الجنوب');
+  return tags.join(' | ');
 }
-window.buildShareText=buildShareText;
-/* FIXED V2 - الكاتب: صورة + تصنيف + معاينة فورية */
-window.onAuthorSelect=function(){
-  let sel=document.getElementById('authorSelect'); if(!sel) return;
-  let name=sel.value;
-  let old=document.getElementById('authorPreviewBox'); if(old) old.remove();
-  let note=document.getElementById('autoNote'); if(note) note.style.display='none';
-  if(!name || name==='جيشان برس'){ document.getElementById('author').value='جيشان برس'; return; }
-  let w=allWriters.find(x=>x && x.name===name); if(!w) return;
-  document.getElementById('author').value=w.name;
-  let div=document.createElement('div'); div.id='authorPreviewBox'; div.className='author-preview-box';
-  div.innerHTML='<img src="'+esc(w.img||'')+'" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #2e7d32" onerror="this.style.display=\'none\'"><div><b>✅ '+esc(w.name)+'</b><br><small>'+esc(w.bio||'')+'</small><br><small>التصنيف: '+(w.category||'كاتب')+'</small></div>';
-  sel.after(div);
-  if(w.img){ document.getElementById('image').value=w.img; let p=document.getElementById('imgPreview'); if(p){ p.src=w.img; p.style.display='block'; } }
-  let catSel=document.getElementById('cat');
-  if(catSel && w.category){
-    let opts=Array.from(catSel.options).map(o=>o.value);
-    if(opts.includes(w.category)) catSel.value=w.category;
-    else if(opts.includes('مقالات')) catSel.value='مقالات';
+function buildShareText(n){
+  let isArticle = (n.cat==='مقالات');
+  let tmpl = isArticle ? (siteSettings.shareTemplateArticle||'') : (siteSettings.shareTemplateNews||'');
+  if(!tmpl){
+    if(isArticle) tmpl = "━━━━━━━━━━━━━━━\n📰 جيشان برس | JAISHAN PRESS\n━━━━━━━━━━━━━━━\n✍️ مقال رأي وتحليل\n📅 {date}\n\n{title}\n\n━━━━━━━━━━━━━━━\n👤 بقلم: {author}\n━━━━━━━━━━━━━━━\n\n💬 أبرز ما جاء في المقال:\n{excerpt}\n\n🔗 اقرأ المقال كاملاً 👇\n{link}\n\n🌐 الموقع:\nhttps://jaishan-press-1.vercel.app\n\n📲 تابعنا:\n🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n🔵 فيسبوك: https://www.facebook.com/share/1CLri6Dot2/\n⚫ إكس: https://x.com/JayshanNewsYE\n\n━━━━━━━━━━━━━━━\n↗️ شارك المقال .. ليبقى صوت الجنوب حاضراً\nجيشان برس | نبض الحقيقة وعمق التفاصيل";
+    else tmpl = "━━━━━━━━━━━━━━━\n📰 جيشان برس | JAISHAN PRESS\n━━━━━━━━━━━━━━━\n🚨 أخبار {location}\n📅 {date}\n\n{title}\n\n━━━━━━━━━━━━━━━\n💬 أبرز ما جاء في الخبر:\n{excerpt}\n━━━━━━━━━━━━━━━\n\n🔗 اقرأ الخبر كاملاً 👇\n{link}\n\n🌐 الموقع:\nhttps://jaishan-press-1.vercel.app\n\n📲 تابعنا:\n🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n🔵 فيسبوك: https://www.facebook.com/share/1CLri6Dot2/\n⚫ إكس: https://x.com/JayshanNewsYE\n\n━━━━━━━━━━━━━━━\n↗️ شارك الخبر .. لتصل الحقيقة كما هي، أولاً بأول\nجيشان برس | نبض الحقيقة وعمق التفاصيل";
   }
-  if(note) note.style.display='block';
-};
-function loadWritersUI(){
-  let sel=document.getElementById('authorSelect'); if(sel){ sel.innerHTML='<option value="جيشان برس">جيشان برس (افتراضي)</option>'+allWriters.map(w=>'<option value="'+esc(w.name)+'">'+esc(w.name)+'</option>').join(''); }
-  let list=document.getElementById('writersList'); if(list){ list.innerHTML = allWriters.length? allWriters.map((w,i)=>'<div class="writer-card" onclick="openWriter('+i+')"><img src="'+esc(w.img||'')+'" onerror="this.src=\'https://i.postimg.cc/0Qy0j0j0/avatar.png\'"><div><b>'+esc(w.name)+'</b><br><small>'+esc(w.bio||'')+'</small></div></div>').join('') : '<p style="text-align:center;color:#777">لا يوجد كتّاب بعد</p>'; }
-  let pl=document.getElementById('writersPageList'); if(pl){ pl.innerHTML = allWriters.length? allWriters.map((w,i)=>'<div class="writer-row"><img src="'+esc(w.img||'')+'" onerror="this.src=\'https://i.postimg.cc/0Qy0j0j0/avatar.png\'"><div style="flex:1"><b>'+esc(w.name)+'</b><br><small>'+esc(w.bio||'')+'</small></div><button onclick="openWriter('+i+')" style="background:#c00000;color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer">عرض</button></div>').join('') : '<p style="text-align:center">لا يوجد كتّاب</p>'; }
-  let al=document.getElementById('writersAdminList'); if(al){ al.innerHTML = allWriters.map((w,i)=>'<div class="admin-item"><b>'+esc(w.name)+'</b><div class="admin-btns"><button onclick="editWriter('+i+')" style="background:#2196F3;color:#fff">تعديل</button><button onclick="deleteWriter(\''+allWriterKeys[i]+'\')" style="background:#c00000;color:#fff">حذف</button></div></div>').join(''); }
+  let dateStr = n.time ? new Date(n.time).toLocaleDateString('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Aden'}) : getYemenDate();
+ let out = tmpl.replace(/{title}/g, n.title||'').replace(/{author}/g, n.author||'جيشان برس').replace(/{date}/g, dateStr).replace(/{excerpt}/g, n.excerpt||n.title||'').replace(/{link}/g, getShareLink()).replace(/{location}/g, n.location||'الجنوب');
+  if(!out.includes('#صحيفة_جيشان_برس')) out += "\n" + buildHashtags(n);
+  return out;
 }
-/* FIXED V2 - الشريط: يشتغل بعد وصول الأخبار مباشرة */
-function renderTickers(){
-  let urgentEl=document.getElementById('urgentTicker');
-  let mainEl=document.getElementById('mainTicker');
-  let urgentBar=document.getElementById('urgentBar');
-  if(!urgentEl || !mainEl) return;
-  let urgent = allNews.filter(n=>n.cat==='عاجل').slice(0,10);
-  let main = allNews.filter(n=> n.inTicker!==false).slice(0,25);
-  if(urgentBar){ urgentBar.style.display = urgent.length? 'flex':'none'; }
-  if(urgent.length){
-    let h = urgent.map(n=>'<a class="ticker-item" href="#" onclick="openFromTicker(\''+allKeys[allNews.indexOf(n)]+'\');return false;"><b>عاجل:</b><i>'+esc(n.title)+'</i></a>').join('<span style="color:#fff">•</span>');
-    urgentEl.innerHTML = h + h;
+window.buildShareText = buildShareText;
+window.shareWA=function(){ if(!currentNews) return; let txt=buildShareText(currentNews); window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'); if(currentKey) runTransaction(ref(db,'news/'+currentKey+'/shares'),v=>(v||0)+1); };
+window.copyShareText=function(){ if(!currentNews) return; navigator.clipboard.writeText(buildShareText(currentNews)).then(()=>alert('تم نسخ قالب الواتساب كامل ✅')); };
+window.shareFB=function(){ window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(getShareLink()),'_blank'); };
+window.shareX=function(){ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent((currentNews?currentNews.title:'جيشان برس')+' '+getShareLink()),'_blank'); };
+window.shareYT=function(){ window.open(YT_URL,'_blank'); };
+window.copyLink=function(){ navigator.clipboard.writeText(getShareLink()).then(()=>alert('تم نسخ الرابط ✅')); };
+let globalTickerSpeed='fast';
+function applyGlobalTickerSpeed(){ const t=document.getElementById('jayshanTickerTrack'); if(t) t.style.animationDuration = globalTickerSpeed==='slow'?'25s':globalTickerSpeed==='normal'?'18s':'14s'; const txt=document.getElementById('currentSpeedText'); if(txt) txt.innerText='السرعة: '+(globalTickerSpeed==='slow'?'بطيئة 🐢':globalTickerSpeed==='normal'?'عادي 🚶':'سريع 🐇'); }
+window.renderTicker=function(){
+  const t=document.getElementById('jayshanTickerTrack'); if(!t) return;
+  let list = allNews.slice().sort((a,b)=>(b.time||0)-(a.time||0)).slice(0,10);
+  if(!list.length){ t.innerHTML='🔴 عاجل الآن: تابع آخر أخبار الجنوب واليمن والعالم على موقع جيشان برس'; return; }
+  let one = list.map(n=>`<span class="j-item"><span class="j-cat">${esc(n.cat||'عاجل')}</span>${esc(n.title)}<span class="j-dot">•</span></span>`).join('');
+  t.innerHTML = one + one + one;
+  applyGlobalTickerSpeed();
+  };
+window.setGlobalTickerSpeed=function(v){ if(!isAdmin){alert('فقط المالك يغير السرعة');return;} globalTickerSpeed=v; applyGlobalTickerSpeed(); set(ref(db,'settings/tickerSpeed'),v).then(()=>alert('تم ✅ تغيرت عند الكل')); };
+window.saveTickerSpeedManual=function(){ let v=document.getElementById('tickerSpeedSelect').value; globalTickerSpeed=v; applyGlobalTickerSpeed(); set(ref(db,'settings/tickerSpeed'),v).then(()=>alert('تم حفظ سرعة الشريط ✅')); };
+window.toggleDark=function(){document.body.classList.toggle('dark');localStorage.setItem('jaishan_dark',document.body.classList.contains('dark')?'1':'0');};
+window.toggleFollow=function(){ let f=localStorage.getItem('jaishan_follow')==='1'; localStorage.setItem('jaishan_follow', f?'0':'1'); document.getElementById('followBtn').innerText = f?'+ متابعة الموقع':'✅ تتابع الموقع'; document.getElementById('followBtn').classList.toggle('followed',!f); };
+if(localStorage.getItem('jaishan_follow')==='1'){ setTimeout(()=>{let b=document.getElementById('followBtn'); if(b){b.innerText='✅ تتابع الموقع'; b.classList.add('followed');}},500); }
+function renderNav(){ let nav=document.getElementById('mainNav');if(!nav)return; let cats=getAllCats(); let html=`<button onclick="filterCat('الكل',this)" class="${currentFilter==='الكل'?'active':''}">الرئيسية</button>`; cats.forEach(c=>{let label=c==='مقالات'?'مقالات وآراء':c==='تقارير'?'تقارير وتحقيقات':c==='ثقافة'?'ثقافة ومجتمع':c;html+=`<button onclick="filterCat('${esc(c)}',this)" class="${currentFilter===c?'active':''}">${esc(label)}</button>`;}); html+=`<button onclick="showWriters()">كتّاب جيشان ✍️</button><button onclick="showStaticPage('about')">من نحن</button><button onclick="showStaticPage('contact')">اتصل بنا 📩</button>`; nav.innerHTML=html; let sel=document.getElementById('cat');if(sel){let cur=sel.value;sel.innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');if(cur)sel.value=cur;} }
+function cardHtml(n,k){ return `<div class="card" onclick="showNewsByKey('${k}',null)"><img class="main" src="${esc(safeImg(n.image))}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="c-body"><span class="badge ${catClass(n.cat)}">${esc(n.cat||'أخبار')}</span> <span class="date">${timeAgo(n.time)}</span><h2>${esc(n.title)}</h2><p>${esc(n.excerpt|| (n.text||'').slice(0,150))}</p><div class="meta"><span>✍️ ${esc(n.author||'جيشان برس')}</span>${viewsHtml(n)}${likesHtml(n)}${sharesHtml(n)}</div><div class="actions"><button class="readmore">اقرأ الخبر ⬅</button><button onclick="event.stopPropagation();shareFromCard('${k}')">💬 مشاركة</button></div></div></div>`; }
+window.shareFromCard=function(k){ let idx=allKeys.indexOf(k); if(idx<0) return; currentNews=allNews[idx]; currentKey=k; shareWA(); };
+function renderFiltered(){
+  let list = currentFilter==='الكل' ? allNews.slice() : allNews.filter(n=>n.cat===currentFilter);
+  list.sort((a,b)=>(b.time||0)-(a.time||0));
+  let pinned = list.filter(n=>n.isPinned);
+  let rest = list.filter(n=>!n.isPinned);
+  let ordered = [...pinned, ...rest];
+  let top = ordered.slice(0, visibleCount);
+  let html='';
+  if(currentFilter==='الكل' && top.length){
+    let hero=top[0];
+    html+=`<div class="pro-hero"><div class="pro-main" onclick="showNewsByKey('${allKeys[allNews.indexOf(hero)]}',null)"><img src="${esc(safeImg(hero.image))}" onerror="this.src='${FALLBACK_IMG}'"><div class="overlay"><span class="badge ${catClass(hero.cat)}">${esc(hero.cat||'عاجل')}</span><h2>${esc(hero.title)}</h2><p>${esc(hero.excerpt||'')}</p></div></div><div class="pro-side">${top.slice(1,4).map(n=>`<div class="pro-side-item" onclick="showNewsByKey('${allKeys[allNews.indexOf(n)]}',null)"><img src="${esc(safeImg(n.image))}" onerror="this.src='${FALLBACK_IMG}'"><h3>${esc(n.title)}</h3></div>`).join('')}</div></div>`;
   }
-  if(main.length){
-    let h = main.map(n=>'<a class="ticker-item" href="#" onclick="openFromTicker(\''+allKeys[allNews.indexOf(n)]+'\');return false;"><b>'+esc(n.cat||'أخبار')+':</b><i>'+esc(n.title)+'</i></a>').join('<span style="color:#ffcc00">•</span>');
-    mainEl.innerHTML = h + h;
-    let speed = localStorage.getItem('tickerSpeed')||'normal';
-    let dur = speed==='slow'?'140s': speed==='fast'?'45s':'90s';
-    mainEl.style.animationDuration=dur;
-  }
-  let tl=document.getElementById('tickerList');
-  if(tl){ tl.innerHTML = main.slice(0,10).map(n=>'<div style="background:#f9f9f9;padding:8px;border-radius:8px;margin:4px 0;font-size:13px">'+esc(n.title.slice(0,60))+'</div>').join(''); }
+  document.getElementById('frontGrid').innerHTML = html;
+  document.getElementById('newsList').innerHTML = top.map(n=>cardHtml(n, allKeys[allNews.indexOf(n)])).join('') || '<div class="loading-box">لا توجد أخبار بعد</div>';
+  let arts = allNews.filter(n=>n.cat==='مقالات').sort((a,b)=>(b.time||0)-(a.time||0)).slice(0,6);
+  document.getElementById('articlesList').innerHTML = arts.map(n=>cardHtml(n, allKeys[allNews.indexOf(n)])).join('') || '<div class="loading-box">لا توجد مقالات بعد</div>';
+  let most = allNews.slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6);
+  document.getElementById('mostRead').innerHTML = most.map(n=>cardHtml(n, allKeys[allNews.indexOf(n)])).join('');
+  document.getElementById('loadMoreBtn').style.display = ordered.length>visibleCount?'block':'none';
+  renderTicker();
 }
-window.renderTickers=renderTickers;
-window.openFromTicker=function(k){ openDetail(k); };
-/* FIXED V2 - الإحصائيات: تتحدث فوراً من Firebase */
-function updateStats(){
-  let views=0, likes=0, shares=0, top=null, topViews=-1;
-  allNews.forEach(n=>{ views+=(n.views||0); likes+=(n.likes||0); shares+=(n.shares||0); if((n.views||0)>topViews){ topViews=n.views||0; top=n; } });
-  function set(id,val){ let e=document.getElementById(id); if(e) e.innerText=val; }
-  set('statViews',views); set('statLikes',likes); set('statShares',shares); set('statNews',allNews.length);
-  set('statTop', top? top.title.slice(0,40):'لا يوجد بعد');
-  set('statTotalVisitors', (siteSettings.visitorBase||43423)+views);
-  set('statToday', Math.floor(views/7)+120);
-  set('statFollowers', 4342+shares);
-}
-window.updateStats=updateStats;
-function renderHome(){
-  let filtered = allNews.filter(n=>{
-    if(currentCat!=='الكل' && n.cat!==currentCat) return false;
-    if(currentSearch && !( (n.title||'').includes(currentSearch) || (n.text||'').includes(currentSearch) )) return false;
-    return true;
-  });
-  let pinned = filtered.filter(n=>n.isPinned).slice(0,1);
-  let rest = filtered.filter(n=>!n.isPinned);
-  let heroEl=document.getElementById('frontGrid');
-  if(heroEl){
-    if(pinned.length){
-      let n=pinned[0]; let k=allKeys[allNews.indexOf(n)];
-      heroEl.innerHTML='<div class="pro-hero"><div class="pro-main" onclick="openDetail(\''+k+'\')"><img src="'+safeImg(n.image)+'" loading="eager"><div class="overlay"><span class="badge badge-'+(n.cat||'أخبار')+'">'+esc(n.cat||'أخبار')+'</span> <span class="time-ago">'+getTimeAgo(n.createdAt)+'</span><h2>'+esc(n.title)+'</h2><p>'+esc((n.text||'').slice(0,110))+'</p></div></div><div class="pro-side">'+rest.slice(0,3).map(x=>{ let kk=allKeys[allNews.indexOf(x)]; return '<div class="pro-side-item" onclick="openDetail(\''+kk+'\')"><img src="'+safeImg(x.image)+'" loading="lazy"><h3>'+esc(x.title)+'</h3></div>'; }).join('')+'</div></div>';
-    } else if(rest.length){
-      let n=rest[0]; let k=allKeys[allNews.indexOf(n)];
-      heroEl.innerHTML='<div class="pro-hero"><div class="pro-main" onclick="openDetail(\''+k+'\')"><img src="'+safeImg(n.image)+'" loading="eager"><div class="overlay"><span class="badge badge-'+(n.cat||'أخبار')+'">'+esc(n.cat||'أخبار')+'</span> <span class="time-ago">'+getTimeAgo(n.createdAt)+'</span><h2>'+esc(n.title)+'</h2></div></div><div class="pro-side">'+rest.slice(1,4).map(x=>{ let kk=allKeys[allNews.indexOf(x)]; return '<div class="pro-side-item" onclick="openDetail(\''+kk+'\')"><img src="'+safeImg(x.image)+'" loading="lazy"><h3>'+esc(x.title)+'</h3></div>'; }).join('')+'</div></div>';
-    } else { heroEl.innerHTML='<div class="loading-box">لا توجد أخبار بعد</div>'; }
-  }
-  let list=document.getElementById('newsList');
-  if(list){ let show=rest.slice(0,visibleCount); list.innerHTML = show.map(n=>{ let k=allKeys[allNews.indexOf(n)]; return '<div class="card" onclick="openDetail(\''+k+'\')"><img class="main" src="'+safeImg(n.image)+'" loading="lazy"><div class="c-body"><span class="badge badge-'+(n.cat||'أخبار')+'">'+esc(n.cat||'أخبار')+'</span> <span class="date">'+getTimeAgo(n.createdAt)+'</span><h2>'+esc(n.title)+'</h2><p>'+esc((n.text||'').slice(0,140))+'</p><div class="meta"><span>👁️ '+(n.views||0)+'</span><span>❤️ '+(n.likes||0)+'</span><span>✍️ '+esc(n.author||'جيشان برس')+'</span></div><div class="actions"><button class="readmore" onclick="event.stopPropagation();openDetail(\''+k+'\')">قراءة الخبر</button><button onclick="event.stopPropagation();shareNews(\''+k+'\')">مشاركة</button></div></div></div>'; }).join('') || '<p style="text-align:center">لا توجد أخبار</p>'; let lm=document.getElementById('loadMoreBtn'); if(lm) lm.style.display = rest.length>visibleCount?'block':'none'; }
-  let arts=document.getElementById('articlesList');
-  if(arts){ let a=allNews.filter(n=>n.cat==='مقالات').slice(0,6); arts.innerHTML = a.map(n=>{ let k=allKeys[allNews.indexOf(n)]; return '<div class="card" onclick="openDetail(\''+k+'\')"><img class="main" src="'+safeImg(n.image)+'" loading="lazy"><div class="c-body"><span class="badge badge-مقالات">مقالات</span><h2>'+esc(n.title)+'</h2><p>'+esc((n.text||'').slice(0,120))+'</p><div class="meta"><span>✍️ '+esc(n.author||'')+'</span></div></div></div>'; }).join('') || '<p style="text-align:center">لا توجد مقالات بعد</p>'; }
-  let most=document.getElementById('mostRead');
-  if(most){ let m=[...allNews].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6); most.innerHTML = m.map(n=>{ let k=allKeys[allNews.indexOf(n)]; return '<div class="card" onclick="openDetail(\''+k+'\')"><img class="main" src="'+safeImg(n.image)+'" loading="lazy"><div class="c-body"><h2>'+esc(n.title)+'</h2><div class="meta"><span>👁️ '+(n.views||0)+' مشاهدة</span></div></div></div>'; }).join(''); }
-  updateStats(); renderTickers(); renderAdminList();
-}
-function renderAdminList(){
-  let el=document.getElementById('adminList'); if(!el || !isAdmin) return;
-  el.innerHTML = allNews.map((n,i)=>{ let k=allKeys[i]; return '<div class="admin-item"><div style="flex:1"><b>'+esc(n.title)+'</b><br><small>'+esc(n.cat||'')+' | 👁️ '+(n.views||0)+' | ❤️ '+(n.likes||0)+'</small></div><div class="admin-btns"><button onclick="viewNews(\''+k+'\')" style="background:#2196F3;color:#fff">👁️ عرض</button><button onclick="editNews(\''+k+'\')" style="background:#FF9800;color:#fff">تعديل</button><button onclick="togglePin(\''+k+'\')" style="background:#111;color:#fff">'+(n.isPinned?'إلغاء تثبيت':'تثبيت')+'</button><button onclick="deleteNews(\''+k+'\')" style="background:#c00000;color:#fff">حذف</button></div></div>'; }).join('') || 'لا توجد أخبار';
-}
-/* FIXED V2 - زر عرض: يفتح الخبر الصحيح في تبويب جديد، ولوحة التحكم تبقى مفتوحة */
-window.viewNews=function(k){ window.open(makeShareLink(k),'_blank'); };
-window.openDetail=function(k){
-  let idx=allKeys.indexOf(k); if(idx<0) return; let n=allNews[idx]; currentId=k;
-  document.getElementById('homePage').style.display='none'; document.getElementById('writersPage').style.display='none'; document.getElementById('writerDetailPage').style.display='none'; document.getElementById('staticPage').style.display='none'; document.getElementById('detailPage').style.display='block';
-  document.getElementById('dCat').textContent=n.cat||'أخبار'; document.getElementById('dCat').className='badge badge-'+(n.cat||'أخبار');
-  document.getElementById('dTitle').textContent=n.title||''; document.getElementById('dDate').textContent=getTimeAgo(n.createdAt)+' | '+new Date(n.createdAt||Date.now()).toLocaleDateString('ar-YE');
-  document.getElementById('dAuthor').textContent='✍️ '+(n.author||'جيشان برس'); document.getElementById('dViews').textContent='👁️ '+(n.views||0)+' مشاهدة';
-  document.getElementById('dImg').src=safeImg(n.image); document.getElementById('dText').textContent=n.text||'';
-  document.getElementById('dStats').innerHTML='<div>👁️<br><b>'+(n.views||0)+'</b><br>مشاهدة</div><div>❤️<br><b>'+(n.likes||0)+'</b><br>إعجاب</div><div>✈️<br><b>'+(n.shares||0)+'</b><br>مشاركة</div>';
-  let w=allWriters.find(x=>x.name===n.author); document.getElementById('dWriterBox').innerHTML = w? '<div class="writer-card" onclick="openWriter('+allWriters.indexOf(w)+')"><img src="'+esc(w.img||'')+'"><div><b>'+esc(w.name)+'</b><br><small>'+esc(w.bio||'')+'</small></div></div>':'';
-  document.getElementById('dVideo').innerHTML = n.videoLink? '<iframe width="100%" height="315" src="'+esc(n.videoLink.replace('watch?v=','embed/'))+'" frameborder="0" allowfullscreen></iframe>':'';
-  let rel=allNews.filter(x=>x.cat===n.cat && x!==n).slice(0,4); document.getElementById('relatedBox').innerHTML = rel.map(x=>{ let kk=allKeys[allNews.indexOf(x)]; return '<div class="related-card" onclick="openDetail(\''+kk+'\')"><img src="'+safeImg(x.image)+'"><div><b>'+esc(x.title.slice(0,60))+'</b></div></div>'; }).join('');
-  document.getElementById('readProgress').style.display='block'; window.scrollTo(0,0);
-  if(!myLiked.includes(k)){ update(ref(db,'news/'+k),{views:(n.views||0)+1}); }
-  loadComments(k);
-};
-window.goHome=function(){ document.getElementById('homePage').style.display='block'; document.getElementById('detailPage').style.display='none'; document.getElementById('writersPage').style.display='none'; document.getElementById('writerDetailPage').style.display='none'; document.getElementById('staticPage').style.display='none'; document.getElementById('readProgress').style.display='none'; window.scrollTo(0,0); };
-window.showWriters=function(){ document.getElementById('homePage').style.display='none'; document.getElementById('writersPage').style.display='block'; document.getElementById('detailPage').style.display='none'; window.scrollTo(0,0); };
-window.openWriter=function(i){ let w=allWriters[i]; if(!w) return; currentWriter=w; document.getElementById('homePage').style.display='none'; document.getElementById('writerDetailPage').style.display='block'; let arts=allNews.filter(n=>n.author===w.name); document.getElementById('writerDetailContent').innerHTML='<div class="writer-page-head"><img src="'+esc(w.img||'')+'"><h2>'+esc(w.name)+'</h2><p>'+esc(w.bio||'')+'</p><p>عدد مقالاته: '+arts.length+'</p></div>'+arts.map(n=>{ let k=allKeys[allNews.indexOf(n)]; return '<div class="card" onclick="openDetail(\''+k+'\')"><div class="c-body"><h2>'+esc(n.title)+'</h2><p>'+esc((n.text||'').slice(0,100))+'</p></div></div>'; }).join(''); window.scrollTo(0,0); };
-window.showStaticPage=function(id){ document.getElementById('homePage').style.display='none'; document.getElementById('staticPage').style.display='block'; let c=document.getElementById('staticContent'); let map={about:'<h2>من نحن</h2><p>جيشان برس - صحيفة إلكترونية يومية مستقلة جامعة - صوت الجنوب يصل للعالم - رئيس التحرير والمالك الصحفي أبوبكر المنصوري</p>',contact:'<h2>اتصل بنا</h2><p>راسلنا على: bkra7567@gmail.com<br>واتساب: <a href="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36">قناة الواتساب</a></p><input id="msgName" placeholder="اسمك"><textarea id="msgText" rows="3" placeholder="رسالتك"></textarea><button class="publish" onclick="sendMessage()">إرسال الرسالة</button>',privacy:'<h2>سياسة الخصوصية</h2><p>نحترم خصوصيتك، لا نجمع بيانات شخصية بدون إذنك.</p>',terms:'<h2>شروط الاستخدام</h2><p>جميع الحقوق محفوظة لجيشان برس.</p>',ads:'<h2>أعلن معنا</h2><p>للإعلان تواصل معنا عبر الواتساب.</p>'}; let pg=allPages.find(p=>p.title===id); c.innerHTML = pg? '<h2>'+esc(pg.title)+'</h2><p>'+esc(pg.content)+'</p>' : (map[id]||'<h2>صفحة</h2>'); window.scrollTo(0,0); };
-window.doSearch=function(){ currentSearch=document.getElementById('searchInput').value.trim(); visibleCount=12; renderHome(); };
-window.loadMoreNews=function(){ visibleCount+=12; renderHome(); };
-window.shareNews=function(k){ let idx=allKeys.indexOf(k); if(idx<0) return; let n=allNews[idx]; let txt=buildShareText(n,k); if(navigator.share){ navigator.share({text:txt,url:makeShareLink(k)}).catch(()=>{}); } else { navigator.clipboard.writeText(txt).then(()=>alert('✅ تم نسخ نص المشاركة')); } update(ref(db,'news/'+k),{shares:(n.shares||0)+1}); };
-window.shareWA=function(){ if(!currentId) return; let idx=allKeys.indexOf(currentId); let n=allNews[idx]; window.open('https://wa.me/?text='+encodeURIComponent(buildShareText(n,currentId)),'_blank'); };
-window.shareFB=function(){ if(!currentId) return; window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(makeShareLink(currentId)),'_blank'); };
-window.shareX=function(){ if(!currentId) return; let idx=allKeys.indexOf(currentId); window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(allNews[idx].title)+'&url='+encodeURIComponent(makeShareLink(currentId)),'_blank'); };
-window.shareYT=function(){ window.open('https://youtube.com/@jaishanpress','_blank'); };
-window.copyLink=function(){ if(!currentId) return; navigator.clipboard.writeText(makeShareLink(currentId)).then(()=>alert('✅ تم نسخ الرابط')); };
-window.copyShareText=function(){ if(!currentId) return; let idx=allKeys.indexOf(currentId); navigator.clipboard.writeText(buildShareText(allNews[idx],currentId)).then(()=>alert('✅ تم نسخ قالب الواتساب')); };
-window.likeCurrent=function(){ if(!currentId) return; let idx=allKeys.indexOf(currentId); let n=allNews[idx]; if(myLiked.includes(currentId)){ alert('أعجبت به من قبل ❤️'); return; } myLiked.push(currentId); localStorage.setItem('jaishan_liked',JSON.stringify(myLiked)); update(ref(db,'news/'+currentId),{likes:(n.likes||0)+1}); alert('❤️ شكراً لإعجابك'); };
-window.toggleFollow=function(){ myFollowed=!myFollowed; localStorage.setItem('jaishan_follow',myFollowed?'1':'0'); let b=document.getElementById('followBtn'); if(b){ b.textContent=myFollowed?'✅ تمت المتابعة':' + متابعة الموقع'; b.className=myFollowed?'followed':''; } };
-window.toggleDark=function(){ document.body.classList.toggle('dark'); localStorage.setItem('jaishan_dark',document.body.classList.contains('dark')?'1':'0'); };
-if(localStorage.getItem('jaishan_dark')==='1') document.body.classList.add('dark');
-window.mastheadClick=function(){};
-window.changeFontSize=function(d){ fontSize=Math.max(14,Math.min(26,fontSize+d)); document.getElementById('dText').style.fontSize=fontSize+'px'; };
-window.showTab=function(id,btn){ ['newsTab','writerTab','manageTab','pagesTab','catsTab','tickerTab','ownerTab'].forEach(x=>{ let e=document.getElementById(x); if(e) e.style.display = x===id?'block':'none'; }); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); };
-window.publishNews=function(){ if(localStorage.getItem('jaishan_admin') !== '1'){ alert('سجل دخول أولاً - اضغط 3 مرات على الشعار'); return; } isAdmin = true; let title=document.getElementById('title').value.trim(); let text=document.getElementById('text').value.trim(); if(!title||!text){ alert('اكتب العنوان والتفاصيل'); return; } let data={title,text,author:document.getElementById('author').value.trim()||'جيشان برس',kicker:document.getElementById('kicker').value.trim(),excerpt:document.getElementById('excerpt').value.trim(),location:document.getElementById('location').value.trim(),image:document.getElementById('image').value.trim(),videoLink:document.getElementById('videoLink').value.trim(),cat:document.getElementById('cat').value,isPinned:document.getElementById('isPinned').checked,inTicker:document.getElementById('inTicker').checked,createdAt:Date.now(),views:0,likes:0,shares:0}; let editId=document.getElementById('editId').value; if(editId){ update(ref(db,'news/'+editId),data).then(()=>{ alert('✅ تم التعديل'); clearForm(); }); } else { push(ref(db,'news'),data).then(()=>{ alert('✅ تم النشر'); clearForm(); }); } };
-function clearForm(){ ['title','text','excerpt','location','image','videoLink','kicker'].forEach(id=>{ let e=document.getElementById(id); if(e) e.value=''; }); document.getElementById('editId').value=''; document.getElementById('publishBtn').textContent='نشر الخبر ✅'; localStorage.removeItem('jaishan_draft'); }
-window.editNews=function(k){ let idx=allKeys.indexOf(k); if(idx<0) return; let n=allNews[idx]; document.getElementById('adminBox').scrollIntoView(); document.getElementById('title').value=n.title||''; document.getElementById('text').value=n.text||''; document.getElementById('author').value=n.author||''; document.getElementById('excerpt').value=n.excerpt||''; document.getElementById('location').value=n.location||''; document.getElementById('image').value=n.image||''; document.getElementById('videoLink').value=n.videoLink||''; document.getElementById('cat').value=n.cat||'أخبار'; document.getElementById('isPinned').checked=!!n.isPinned; document.getElementById('editId').value=k; document.getElementById('publishBtn').textContent='حفظ التعديل ✅'; };
-window.deleteNews=function(k){ if(confirm('متأكد من حذف الخبر؟')) remove(ref(db,'news/'+k)); };
-window.togglePin=function(k){ let idx=allKeys.indexOf(k); if(idx<0) return; update(ref(db,'news/'+k),{isPinned:!allNews[idx].isPinned}); };
-window.addWriter=function(){ if(!isAdmin) return; let name=document.getElementById('wName').value.trim(); if(!name){ alert('اكتب اسم الكاتب'); return; } let data={name,bio:document.getElementById('wBio').value.trim(),gender:document.getElementById('wGender').value,img:document.getElementById('wImg').value.trim(),category:'مقالات'}; let eid=document.getElementById('editWriterId').value; if(eid){ update(ref(db,'writers/'+eid),data).then(()=>alert('✅ تم تعديل الكاتب')); } else { push(ref(db,'writers'),data).then(()=>alert('✅ تم إضافة الكاتب')); } document.getElementById('wName').value=''; document.getElementById('wBio').value=''; document.getElementById('wImg').value=''; document.getElementById('editWriterId').value=''; };
-window.editWriter=function(i){ let w=allWriters[i]; if(!w) return; document.getElementById('wName').value=w.name; document.getElementById('wBio').value=w.bio||''; document.getElementById('wImg').value=w.img||''; document.getElementById('editWriterId').value=allWriterKeys[i]; showTab('writerTab',document.querySelectorAll('.tabs button')[1]); };
+window.renderList=function(list){ document.getElementById('newsList').innerHTML = list.map(n=>cardHtml(n, allKeys[allNews.indexOf(n)])).join('') || '<div class="loading-box">لا توجد نتائج</div>'; };
+window.loadMoreNews=function(){ visibleCount+=12; renderFiltered(); };
+window.doSearch=function(){ const raw=document.getElementById('searchInput').value.trim(); if(!raw){renderFiltered();document.getElementById('sectionTitle').innerText='آخر الأخبار';return;} const q=normalizeText(raw); const words=q.split(' ').filter(w=>w.length>1); const list=allNews.filter(n=>{ const hay=normalizeText((n.title||'')+' '+(n.text||'')+' '+(n.author||'')+' '+(n.cat||'')); return words.every(w=>hay.includes(w)) || hay.includes(q); }); document.getElementById('sectionTitle').innerText='نتائج البحث: '+raw+' ('+list.length+')'; renderList(list); window.scrollTo(0,400); };
+window.filterCat=function(cat,el){currentFilter=cat;visibleCount=parseInt(siteSettings.homeCount||12);document.getElementById('searchInput').value='';document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('sectionTitle').innerText = cat==='الكل'?'آخر الأخبار':cat; goHome(); renderFiltered(); };
+window.goHome=function(){ ['homePage'].forEach(id=>document.getElementById(id).style.display='block'); ['writersPage','writerDetailPage','staticPage','detailPage'].forEach(id=>document.getElementById(id).style.display='none'); window.scrollTo(0,0); };
+window.showWriters=function(){ goHome(); document.getElementById('homePage').style.display='none'; document.getElementById('writersPage').style.display='block'; document.getElementById('writersPageList').innerHTML = allWriters.map((w,i)=>`<div class="writer-card" onclick="showWriter('${writerKeys[i]}')"><img src="${esc(safeImg(w.img))}"><div><b>${esc(w.name)}</b><br><small>${esc(w.bio||'')}</small></div></div>`).join('') || 'لا يوجد كتّاب بعد'; };
+window.showWriter=function(k){ let idx=writerKeys.indexOf(k); if(idx<0) return; let w=allWriters[idx]; document.getElementById('homePage').style.display='none'; document.getElementById('writersPage').style.display='none'; let d=document.getElementById('writerDetailPage'); d.style.display='block'; let list=allNews.filter(n=>n.author===w.name); document.getElementById('writerDetailContent').innerHTML=`<div class="writer-page-head"><img src="${esc(safeImg(w.img))}"><h2>${esc(w.name)}</h2><p>${esc(w.bio||'')}</p></div>`+list.map(n=>cardHtml(n, allKeys[allNews.indexOf(n)])).join(''); window.scrollTo(0,0); };
+window.goAddWriter=function(){ openAdmin(); showTab('writerTab',null); };
+window.showStaticPage=function(p){ goHome(); document.getElementById('homePage').style.display='none'; let s=document.getElementById('staticPage'); s.style.display='block'; let c=document.getElementById('staticContent'); if(p==='about') c.innerHTML='<h2>من نحن</h2><p>جيشان برس - صحيفة إلكترونية يومية مستقلة جامعة، صوت الجنوب يصل للعالم. رئيس التحرير والمالك: الصحفي أبوبكر المنصوري.</p>'; else if(p==='contact') c.innerHTML='<h2>اتصل بنا / أرسل مقالك</h2><p>راسلنا على: bkra7567@gmail.com<br>واتساب: <a href="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36" target="_blank">قناة الواتساب</a></p><input id="msgName" placeholder="اسمك"><textarea id="msgText" rows="3" placeholder="رسالتك / مقالك"></textarea><button class="publish" onclick="sendMessage()">إرسال 📩</button>'; else if(p==='privacy') c.innerHTML='<h2>سياسة الخصوصية</h2><p>نحترم خصوصية القراء، ولا نشارك بياناتهم مع أي طرف.</p>'; else if(p==='terms') c.innerHTML='<h2>شروط الاستخدام</h2><p>المحتوى المنشور يعبر عن رأي كاتبه.</p>'; else if(p==='ads') c.innerHTML='<h2>أعلن معنا</h2><p>مساحتك الإعلانية في جيشان برس بانتظارك. تواصل عبر واتساب.</p>'; };
+window.sendMessage=function(){ let n=document.getElementById('msgName').value.trim(); let m=document.getElementById('msgText').value.trim(); if(!m) return alert('اكتب رسالتك'); push(ref(db,'messages'),{name:n||'زائر',msg:m,time:Date.now()}).then(()=>alert('تم إرسال رسالتك ✅')); };
+window.showNewsByKey=function(k,n){ let idx=allKeys.indexOf(k); if(idx>=0){ currentNews=allNews[idx]; } else if(n){ currentNews=n; } else return; currentKey=k; document.getElementById('homePage').style.display='none'; document.getElementById('writersPage').style.display='none'; document.getElementById('writerDetailPage').style.display='none'; document.getElementById('staticPage').style.display='none'; let d=document.getElementById('detailPage'); d.style.display='block'; document.getElementById('dCat').innerText=currentNews.cat||'عاجل'; document.getElementById('dCat').className='badge '+catClass(currentNews.cat); document.getElementById('dTitle').innerText=currentNews.title||''; document.getElementById('dDate').innerText=new Date(currentNews.time||Date.now()).toLocaleDateString('ar'); document.getElementById('dAuthor').innerText='✍️ '+(currentNews.author||'جيشان برس'); document.getElementById('dViews').innerText='👁️ '+(currentNews.views||0)+' مشاهدة'; document.getElementById('dReadTime').innerText=readTime(currentNews.text); let img=document.getElementById('dImg'); img.src=safeImg(currentNews.image); document.getElementById('dText').innerText=currentNews.text||''; document.getElementById('dVideo').innerHTML = currentNews.videoLink ? `<iframe width="100%" height="300" src="${esc(currentNews.videoLink.replace('watch?v=','embed/'))}" frameborder="0" allowfullscreen></iframe>` : ''; let rel=allNews.filter(x=>x.cat===currentNews.cat && x.title!==currentNews.title).slice(0,4); document.getElementById('relatedBox').innerHTML=rel.map(x=>`<div class="related-card" onclick="showNewsByKey('${allKeys[allNews.indexOf(x)]}',null)"><img src="${esc(safeImg(x.image))}"><b>${esc(x.title)}</b></div>`).join(''); document.getElementById('dStats').innerHTML=`<div>👁️<br><b>${currentNews.views||0}</b></div><div>❤️<br><b>${currentNews.likes||0}</b></div><div>✈️<br><b>${currentNews.shares||0}</b></div>`; loadComments(k); window.scrollTo(0,0); if(idx>=0) runTransaction(ref(db,'news/'+k+'/views'),v=>(v||0)+1); updateShareBoxes(); };
+function loadComments(k){ onValue(ref(db,'comments/'+k),s=>{ let d=s.val()||{}; document.getElementById('commentsList').innerHTML=Object.values(d).map(c=>`<div style="background:#fff;padding:10px;border-radius:8px;margin:6px 0"><b>${esc(c.name)}</b><br>${esc(c.text)}</div>`).join('')||'لا توجد تعليقات بعد'; },{onlyOnce:true}); }
+window.addComment=function(){ if(!currentKey) return; let n=document.getElementById('commentName').value.trim()||'زائر'; let t=document.getElementById('commentText').value.trim(); if(!t) return alert('اكتب تعليقك'); push(ref(db,'comments/'+currentKey),{name:n,text:t,time:Date.now()}).then(()=>{document.getElementById('commentText').value=''; loadComments(currentKey);}); };
+window.likeCurrent=function(){ if(!currentKey) return; runTransaction(ref(db,'news/'+currentKey+'/likes'),v=>(v||0)+1).then(()=>alert('شكراً لإعجابك ❤️')); };
+window.changeFontSize=function(d){ let p=document.getElementById('dText'); let s=parseInt(getComputedStyle(p).fontSize)||16; p.style.fontSize=(s+d)+'px'; };
+function applySiteSettings(){ document.documentElement.style.setProperty('--main', siteSettings.color||'#c00000'); const bb=document.getElementById('breakingBar'); if(bb) bb.style.display = siteSettings.tickerOn==='0'?'none':'flex'; const adTop=document.getElementById('adBannerTop'); const adMid=document.getElementById('adBannerMid'); [adTop,adMid].forEach(function(ad){ if(!ad) return; if(siteSettings.adOn==='1' && siteSettings.adText){ ad.style.display='block'; let adLink = siteSettings.adLink || 'https://chat.whatsapp.com/HJ5dZ77rxAX85JoQcpNxm9'; let imgHtml = siteSettings.adImage ? '<img src="'+esc(siteSettings.adImage)+'" loading="lazy" alt="إعلان">' : ''; ad.innerHTML = '<small>إعلان</small><a href="'+esc(adLink)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:#000;font-weight:bold;font-size:16px;">'+imgHtml+'📢 '+esc(siteSettings.adText)+'<br><span style="display:inline-block;background:#25D366;color:#fff;padding:8px 20px;border-radius:20px;margin-top:8px;">اضغط هنا للتواصل عبر واتساب 👈</span></a>'; } else ad.style.display='none'; }); const mr=document.getElementById('mostRead'); const mrt=document.getElementById('mostReadTitle'); if(mr) mr.style.display = siteSettings.mostReadOn==='0'?'none':'grid'; if(mrt) mrt.style.display = siteSettings.mostReadOn==='0'?'none':'flex'; const mb=document.getElementById('maintenanceBanner'); if(mb) mb.style.display = (siteSettings.maintenance==='1' && !isAdmin)?'block':'none'; visibleCount = parseInt(siteSettings.homeCount||12); updateShareBoxes(); }
+function updateShareBoxes(){ const top=document.getElementById('shareTopBox'); const bottom=document.getElementById('shareBottomBox'); if(!top||!bottom) return; const sizeCls = siteSettings.shareSize==='small'?'small':''; const waBtn = siteSettings.showWA!=='0' ? `<div class="wa-top-big ${sizeCls}" onclick="shareWA()">📲 شارك هذا الخبر على واتساب - اضغط هنا</div>` : ''; if(siteSettings.sharePos==='hide'){ top.innerHTML=''; bottom.style.display='none'; } else if(siteSettings.sharePos==='top'){ top.innerHTML=waBtn; bottom.style.display='none'; } else if(siteSettings.sharePos==='bottom'){ top.innerHTML=''; bottom.style.display='flex'; } else { top.innerHTML=waBtn; bottom.style.display='flex'; } }
+window.saveOwnerSettings=function(){const n=document.getElementById('ownerSiteName').value.trim();if(n){localStorage.setItem('jaishan_site_name',n);document.getElementById('footerName').innerText=n+' - JAISHAN PRESS';alert('تم حفظ اسم الصحيفة ✅');}else alert('اكتب اسم الصحيفة');};
+window.changePassword=function(){const np=document.getElementById('newPassInput').value.trim();if(!np||np.length<4)return alert('اكتب كلمة سر 4 أحرف على الأقل');if(!confirm('تغيير كلمة السر إلى: '+np+' ؟'))return;ADMIN_PASS=np;localStorage.setItem('jaishan_admin_pass',np);alert('تم تغيير كلمة السر ✅');document.getElementById('newPassInput').value='';};
+window.saveShareSettings=function(){ siteSettings.sharePos=document.getElementById('sharePos').value; siteSettings.shareSize=document.getElementById('shareSize').value; siteSettings.showWA=document.getElementById('showWA').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>{applySiteSettings(); alert('تم حفظ إعدادات المشاركة ✅');}); };
+window.saveColorSettings=function(){ siteSettings.color=document.getElementById('siteColor').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>{applySiteSettings(); alert('تم حفظ اللون ✅');}); };
+window.saveHomeSettings=function(){ siteSettings.tickerOn=document.getElementById('tickerOn').value; siteSettings.mostReadOn=document.getElementById('mostReadOn').value; siteSettings.homeCount=document.getElementById('homeCount').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>{applySiteSettings(); renderFiltered(); alert('تم حفظ إعدادات الرئيسية ✅');}); };
+window.saveAdSettings=function(){ siteSettings.adText=document.getElementById('adText').value; siteSettings.adLink=document.getElementById('adLink').value; siteSettings.adImage=document.getElementById('adImage').value; siteSettings.adOn=document.getElementById('adOn').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>{applySiteSettings(); alert('تم حفظ الإعلان ✅');}); };
+window.saveMaintenance=function(){ siteSettings.maintenance=document.getElementById('maintenanceOn').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>{applySiteSettings(); alert('تم حفظ وضع الصيانة ✅');}); };
+window.saveGoogleSettings=function(){ siteSettings.googleCode=document.getElementById('googleCode').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>alert('تم حفظ كود جوجل ✅')); };
+window.saveLinks=function(){ siteSettings.linkWA=document.getElementById('linkWA').value||WA_URL; siteSettings.linkFB=document.getElementById('linkFB').value||FB_URL; siteSettings.linkX=document.getElementById('linkX').value||X_URL; siteSettings.linkYT=document.getElementById('linkYT').value||YT_URL; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>alert('تم حفظ الروابط ✅')); };
+window.saveShareTemplates=function(){ siteSettings.shareTemplateArticle=document.getElementById('shareTemplateArticle').value; siteSettings.shareTemplateNews=document.getElementById('shareTemplateNews').value; set(ref(db,'settings/siteSettings'),siteSettings).then(()=>alert('تم حفظ قوالب المشاركة ✅ - الهاشتاقات محفوظة')); };
+window.addCustomField=function(){ const name=document.getElementById('customFieldName').value.trim(); const type=document.getElementById('customFieldType').value; const value=document.getElementById('customFieldValue').value.trim(); const where=document.getElementById('customFieldWhere').value; if(!name) return alert('اكتب اسم الحقل'); customFields.push({name,type,value,where}); renderCustomFields(); document.getElementById('customFieldName').value=''; document.getElementById('customFieldValue').value=''; };
+function renderCustomFields(){ const box=document.getElementById('customFieldsList'); if(!box) return; box.innerHTML=customFields.map((f,i)=>`<div class="admin-item"><b>${esc(f.name)}</b><span style="font-size:12px">${esc(f.type)} - ${esc(f.where)} - ${esc(f.value)}</span><button onclick="deleteCustomField(${i})" style="background:#c00000;color:#fff">حذف</button></div>`).join('')||'<p style="font-size:12px;color:#888">لا توجد حقول مخصصة بعد</p>'; }
+window.deleteCustomField=function(i){ customFields.splice(i,1); renderCustomFields(); };
+window.saveAllCustomFields=function(){ localStorage.setItem('jaishan_customFields',JSON.stringify(customFields)); alert('تم حفظ كل حقولك ✅'); };
+window.loadMessages=function(){ get(ref(db,'messages')).then(s=>{ const d=s.val()||{}; const list=Object.entries(d).reverse(); const box=document.getElementById('messagesList'); if(!list.length){box.innerHTML='لا توجد رسائل بعد'; return;} box.innerHTML=list.map(([k,m])=>`<div class="admin-item"><b>${esc(m.name||'زائر')}: ${esc(m.msg||'')}</b><button onclick="deleteMessage('${k}')" style="background:#c00000;color:#fff">حذف</button></div>`).join(''); }); };
+window.deleteMessage=function(k){ if(confirm('حذف الرسالة؟')) remove(ref(db,'messages/'+k)).then(()=>loadMessages()); };
+window.addEditor=function(){ const n=document.getElementById('editorName').value.trim(); const p=document.getElementById('editorPass').value.trim(); if(!n||!p) return alert('اكتب اسم المحرر وكلمة السر'); push(ref(db,'editors'),{name:n,pass:p}); alert('تمت إضافة المحرر ✅'); document.getElementById('editorName').value=''; document.getElementById('editorPass').value=''; };
+window.downloadBackup=function(){const data={news:allNews,writers:allWriters,pages:allPages,date:new Date().toISOString(),site:'jaishan-press'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jaishan-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();alert('تم تحميل النسخة ✅');};
+window.restoreBackup=async function(inp){if(!inp.files[0])return;if(!confirm('استعادة النسخة؟'))return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(d.news)for(let n of d.news)await push(ref(db,'news'),{...n,time:n.time||Date.now()});alert('تمت الاستعادة ✅');}catch(e){alert('ملف غير صالح');}};r.readAsText(inp.files[0]);};
+window.showTab=function(id,el){['newsTab','writerTab','manageTab','pagesTab','catsTab','tickerTab','ownerTab'].forEach(t=>document.getElementById(t).style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active'); if(id==='ownerTab'){ document.getElementById('sharePos').value=siteSettings.sharePos||'both'; document.getElementById('shareSize').value=siteSettings.shareSize||'big'; document.getElementById('showWA').value=siteSettings.showWA||'1'; document.getElementById('siteColor').value=siteSettings.color||'#c00000'; document.getElementById('tickerOn').value=siteSettings.tickerOn||'1'; document.getElementById('mostReadOn').value=siteSettings.mostReadOn||'1'; document.getElementById('homeCount').value=siteSettings.homeCount||12; document.getElementById('adText').value=siteSettings.adText||''; document.getElementById('adLink').value=siteSettings.adLink||''; if(document.getElementById('adImage')) document.getElementById('adImage').value=siteSettings.adImage||''; document.getElementById('adOn').value=siteSettings.adOn||'0'; document.getElementById('maintenanceOn').value=siteSettings.maintenance||'0'; document.getElementById('googleCode').value=siteSettings.googleCode||''; document.getElementById('linkWA').value=siteSettings.linkWA||''; document.getElementById('linkFB').value=siteSettings.linkFB||''; document.getElementById('linkX').value=siteSettings.linkX||''; document.getElementById('linkYT').value=siteSettings.linkYT||''; renderCustomFields(); loadMessages(); renderArticleStatsControls(); } if(id==='manageTab'){ renderWritersAdminList(); } };
+window.openAdmin=function(){ if(Date.now()<adminLockUntil){ alert('لوحة المالك مقفلة مؤقتاً - حاول بعد 5 دقائق'); return; } if(!isAdmin){ if(!ADMIN_PASS){ let np=prompt('أول مرة تدخل - اكتب كلمة سر جديدة للمالك (احفظها):'); if(!np||np.length<4){alert('لازم كلمة سر 4 أحرف على الأقل');return;} ADMIN_PASS=np; localStorage.setItem('jaishan_admin_pass',np); } else { let p=prompt('أدخل كلمة سر لوحة تحكم المالك 🔒'); if(p!==ADMIN_PASS){ adminFailCount++; localStorage.setItem('jaishan_fail_count',adminFailCount); if(adminFailCount>=3){ adminLockUntil=Date.now()+5*60*1000; localStorage.setItem('jaishan_lock_until',adminLockUntil); localStorage.setItem('jaishan_fail_count','0'); alert('3 محاولات خاطئة - تم قفل لوحة المالك 5 دقائق'); } else { alert('كلمة السر خطأ - محاولة '+adminFailCount+' من 3'); } return; } adminFailCount=0; localStorage.setItem('jaishan_fail_count','0'); } isAdmin=true;sessionStorage.setItem('jaishan_admin','1');} document.getElementById('adminBox').style.display='block';updateAdminOnlyUI();applyGlobalTickerSpeed();applySiteSettings();renderNav();renderWritersAdminList();window.scrollTo(0,0); };
+window.logoutAdmin=function(){isAdmin=false;sessionStorage.removeItem('jaishan_admin');document.getElementById('adminBox').style.display='none';updateAdminOnlyUI();alert('تم الخروج ✅');};
+window.closeAdmin=function(){document.getElementById('adminBox').style.display='none';};
+window.previewImageFile=function(inp){ if(!inp.files[0]) return; let r=new FileReader(); r.onload=e=>{ let im=document.getElementById('imgPreview'); im.src=e.target.result; im.style.display='block'; }; r.readAsDataURL(inp.files[0]); };
+window.onAuthorSelect=function(){ let v=document.getElementById('authorSelect').value; document.getElementById('author').value=v; };
+window.addWriter=function(){ let n=document.getElementById('wName').value.trim(); if(!n) return alert('اكتب اسم الكاتب'); push(ref(db,'writers'),{name:n,bio:document.getElementById('wBio').value,gender:document.getElementById('wGender').value,img:document.getElementById('wImg').value}).then(()=>alert('تمت إضافة الكاتب ✅')); };
+function renderWritersAdminList(){ let box=document.getElementById('writersAdminList'); if(!box) return; box.innerHTML=allWriters.map((w,i)=>`<div class="admin-item"><b>${esc(w.name)}</b><button onclick="deleteWriter('${writerKeys[i]}')" style="background:#c00000;color:#fff">حذف</button></div>`).join('')||'لا يوجد كتّاب'; }
 window.deleteWriter=function(k){ if(confirm('حذف الكاتب؟')) remove(ref(db,'writers/'+k)); };
-window.addPage=function(){ let t=document.getElementById('pageTitle').value.trim(); let c=document.getElementById('pageContent').value.trim(); if(!t) return; push(ref(db,'pages'),{title:t,content:c}).then(()=>alert('✅ تم إضافة الصفحة')); };
-window.addCategory=function(){ let v=document.getElementById('newCat').value.trim(); if(!v) return; push(ref(db,'categories'),{name:v}).then(()=>alert('✅ تم إضافة التصنيف')); document.getElementById('newCat').value=''; };
-window.setGlobalTickerSpeed=function(s){ localStorage.setItem('tickerSpeed',s); let el=document.getElementById('currentSpeedText'); if(el) el.textContent='السرعة: '+(s==='slow'?'بطيء 🐢':s==='fast'?'سريع 🐇':'عادي 🚶'); renderTickers(); };
-window.saveTickerSpeedManual=function(){ setGlobalTickerSpeed(document.getElementById('tickerSpeedSelect').value); alert('✅ تم حفظ السرعة'); };
-window.addCustomTicker=function(){ let t=document.getElementById('customTickerText').value.trim(); if(!t) return; push(ref(db,'customTickers'),{text:t}).then(()=>alert('✅ تمت الإضافة')); document.getElementById('customTickerText').value=''; };
-window.saveOwnerSettings=function(){ let v=document.getElementById('ownerSiteName').value.trim(); if(v){ document.title=v+' | JAISHAN PRESS'; let f=document.getElementById('footerName'); if(f) f.textContent=v+' - JAISHAN PRESS'; alert('✅ تم حفظ الاسم'); } };
-window.changePassword=function(){ let p=document.getElementById('newPassInput').value.trim(); if(p){ localStorage.setItem('jaishan_admin_pass',p); alert('✅ تم تغيير كلمة السر'); } };
-window.saveShareSettings=function(){ siteSettings.sharePos=document.getElementById('sharePos').value; siteSettings.shareSize=document.getElementById('shareSize').value; siteSettings.showWA=document.getElementById('showWA').value; set(ref(db,'settings'),siteSettings).then(()=>alert('✅ تم الحفظ')); };
-window.saveColorSettings=function(){ selectedColor=document.getElementById('siteColor').value; document.documentElement.style.setProperty('--main',selectedColor); siteSettings.color=selectedColor; set(ref(db,'settings'),siteSettings).then(()=>alert('✅ تم حفظ اللون')); };
-window.saveHomeSettings=function(){ siteSettings.tickerOn=document.getElementById('tickerOn').value; siteSettings.mostReadOn=document.getElementById('mostReadOn').value; siteSettings.homeCount=document.getElementById('homeCount').value; set(ref(db,'settings'),siteSettings).then(()=>alert('✅ تم الحفظ')); };
-window.saveAdSettings=function(){ siteSettings.adText=document.getElementById('adText').value; siteSettings.adLink=document.getElementById('adLink').value; siteSettings.adImage=document.getElementById('adImage').value; siteSettings.adOn=document.getElementById('adOn').value; set(ref(db,'settings'),siteSettings).then(()=>alert('✅ تم حفظ الإعلان')); };
-window.saveMaintenance=function(){ siteSettings.maintenance=document.getElementById('maintenanceOn').value; set(ref(db,'settings'),siteSettings).then(()=>alert('✅ تم الحفظ')); };
-window.saveGoogleSettings=function(){ siteSettings.googleCode=document.getElementById('googleCode').value; set(ref(db,'settings'),siteSettings).then(()=>alert('✅ تم الحفظ')); };
-window.saveLinks=function(){ siteSettings.linkWA=document.getElementById('linkWA').value; siteSettings.linkFB=document.getElementById('linkFB').value; siteSettings.linkX=document.getElementById('linkX').value; siteSettings.linkYT=document.getElementById('linkYT').value; set(ref(db,'settings'),siteSettings).then(()=>alert('✅ تم الحفظ')); };
-window.saveVisitorSettings=function(){ siteSettings.visitorBase=parseInt(document.getElementById('visitorBase').value)||43423; siteSettings.visitorAdd=parseInt(document.getElementById('visitorAdd').value)||0; siteSettings.visitorBase+=siteSettings.visitorAdd; set(ref(db,'settings'),siteSettings).then(()=>{ alert('✅ تم حفظ عدد الزوار'); updateStats(); }); };
-window.renderArticleStatsControls=function(){ let el=document.getElementById('articleStatsList'); if(!el) return; el.innerHTML=allNews.slice(0,10).map((n,i)=>{ let k=allKeys[i]; return '<div class="admin-item"><b>'+esc(n.title.slice(0,40))+'</b><div style="display:flex;gap:4px"><input id="v_'+k+'" type="number" value="'+(n.views||0)+'" style="width:70px"><input id="l_'+k+'" type="number" value="'+(n.likes||0)+'" style="width:60px"><button onclick="saveArticleStats(\''+k+'\')" style="background:#2e7d32;color:#fff">حفظ</button></div></div>'; }).join(''); };
-window.saveArticleStats=function(k){ let v=parseInt(document.getElementById('v_'+k).value)||0; let l=parseInt(document.getElementById('l_'+k).value)||0; update(ref(db,'news/'+k),{views:v,likes:l}).then(()=>alert('✅ تم الحفظ')); };
-window.saveShareTemplates=function(){ siteSettings.shareTemplateArticle=document.getElementById('shareTemplateArticle').value; siteSettings.shareTemplateNews=document.getElementById('shareTemplateNews').value; set(ref(db,'settings'),siteSettings).then(()=>alert('✅ تم حفظ القوالب')); };
-window.addCustomField=function(){ let n=document.getElementById('customFieldName').value.trim(); if(!n) return; customFields.push({name:n,type:document.getElementById('customFieldType').value,value:document.getElementById('customFieldValue').value,where:document.getElementById('customFieldWhere').value}); document.getElementById('customFieldsList').innerHTML=customFields.map(f=>'<div>'+esc(f.name)+': '+esc(f.value)+'</div>').join(''); };
-window.saveAllCustomFields=function(){ set(ref(db,'customFields'),customFields).then(()=>alert('✅ تم الحفظ')); };
-window.downloadBackup=function(){ let data={news:allNews,writers:allWriters,settings:siteSettings}; let b=new Blob([JSON.stringify(data)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='jaishan-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); };
-window.restoreBackup=function(inp){ let f=inp.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ try{ let d=JSON.parse(e.target.result); if(d.news) d.news.forEach(n=>push(ref(db,'news'),n)); alert('✅ تمت الاستعادة'); }catch(err){ alert('ملف غير صالح'); } }; r.readAsText(f); };
-window.loadMessages=function(){ get(ref(db,'messages')).then(s=>{ let d=s.val()||{}; let arr=Object.values(d); document.getElementById('messagesList').innerHTML=arr.map(m=>'<div style="background:#f9f9f9;padding:8px;border-radius:8px;margin:4px 0"><b>'+esc(m.name||'')+'</b><br>'+esc(m.text||'')+'</div>').join('')||'لا توجد رسائل'; }); };
-window.sendMessage=function(){ let n=document.getElementById('msgName').value.trim(); let t=document.getElementById('msgText').value.trim(); if(!n||!t){ alert('اكتب اسمك ورسالتك'); return; } push(ref(db,'messages'),{name:n,text:t,createdAt:Date.now()}).then(()=>alert('✅ تم إرسال رسالتك، شكراً لك')); };
-window.addEditor=function(){ let n=document.getElementById('editorName').value.trim(); let p=document.getElementById('editorPass').value.trim(); if(!n||!p) return; editorList.push({name:n,pass:p}); set(ref(db,'editors'),editorList).then(()=>alert('✅ تم إضافة المحرر')); };
-window.addComment=function(){ if(!currentId) return; let n=document.getElementById('commentName').value.trim(); let t=document.getElementById('commentText').value.trim(); if(!n||!t){ alert('اكتب اسمك وتعليقك'); return; } push(ref(db,'news/'+currentId+'/comments'),{name:n,text:t,createdAt:Date.now()}).then(()=>{ document.getElementById('commentText').value=''; alert('✅ تم نشر تعليقك'); }); };
-function loadComments(k){ onValue(ref(db,'news/'+k+'/comments'),s=>{ let d=s.val()||{}; let arr=Object.values(d).reverse(); document.getElementById('commentsList').innerHTML=arr.map(c=>'<div style="background:#f5f5f5;padding:8px;border-radius:8px;margin:4px 0"><b>'+esc(c.name)+'</b> <small>'+getTimeAgo(c.createdAt)+'</small><br>'+esc(c.text)+'</div>').join('')||'<p style="color:#999">لا توجد تعليقات بعد - كن أول من يعلق</p>'; }); }
-window.previewImageFile=function(inp){ let f=inp.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ document.getElementById('image').value=e.target.result; let p=document.getElementById('imgPreview'); p.src=e.target.result; p.style.display='block'; }; r.readAsDataURL(f); };
-window.goAddWriter=function(){ document.getElementById('adminBox').scrollIntoView(); showTab('writerTab',document.querySelectorAll('.tabs button')[1]); };
-window.closeAdmin=function(){ document.getElementById('adminBox').style.display='none'; };
-window.logoutAdmin=function(){ isAdmin=false; localStorage.removeItem('jaishan_admin'); document.getElementById('adminBox').style.display='none'; document.querySelectorAll('.admin-only').forEach(e=>e.style.display='none'); alert('تم تسجيل الخروج'); };
-function checkAdmin(){ let p=localStorage.getItem('jaishan_admin'); if(p==='1'){ isAdmin=true; document.getElementById('adminBox').style.display='block'; document.querySelectorAll('.admin-only').forEach(e=>e.style.display='block'); } }
-window.checkAdmin=checkAdmin;
-/* FIXED V2 - ربط Firebase: كل شي يشتغل فوراً بعد وصول البيانات */
-onValue(ref(db,'news'),s=>{ let d=s.val()||{}; allKeys=Object.keys(d); allNews=Object.values(d); window.allNews=allNews; window.allKeys=allKeys; allNews.forEach((n,i)=>{ n._key=allKeys[i]; }); allNews.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)); let sortedKeys=[]; allNews.forEach(n=>sortedKeys.push(n._key)); allKeys=sortedKeys; window.allKeys=allKeys; renderHome(); });
-onValue(ref(db,'writers'),s=>{ let d=s.val()||{}; allWriterKeys=Object.keys(d); allWriters=Object.values(d); window.allWriters=allWriters; loadWritersUI(); });
-onValue(ref(db,'categories'),s=>{ let d=s.val()||{}; customCategories=Object.values(d).map(c=>c.name||c); let base=['الكل','أخبار','عاجل','مقالات','رياضة','اقتصاد','تقارير','حضرموت','عدن','أبين','الجنوب','اليمن','العالم']; let all=[...new Set([...base,...customCategories])]; let nav=document.getElementById('mainNav'); if(nav) nav.innerHTML=all.map(c=>'<button onclick="filterCat(\''+c+'\',this)" class="'+(c===currentCat?'active':'')+'">'+c+'</button>').join(''); let cs=document.getElementById('cat'); if(cs) cs.innerHTML=all.filter(c=>c!=='الكل').map(c=>'<option value="'+c+'">'+c+'</option>').join(''); let cl=document.getElementById('catsList'); if(cl) cl.innerHTML=customCategories.map(c=>'<div style="background:#f9f9f9;padding:8px;border-radius:8px;margin:4px 0">'+esc(c)+'</div>').join(''); });
-window.filterCat=function(c,btn){ currentCat=c; document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); visibleCount=12; renderHome(); window.scrollTo(0,0); };
-onValue(ref(db,'settings'),s=>{ let v=s.val(); if(v){ siteSettings={...siteSettings,...v}; if(v.color) document.documentElement.style.setProperty('--main',v.color); if(v.shareTemplateArticle) document.getElementById('shareTemplateArticle').value=v.shareTemplateArticle; if(v.shareTemplateNews) document.getElementById('shareTemplateNews').value=v.shareTemplateNews; updateStats(); } });
-onValue(ref(db,'pages'),s=>{ let d=s.val()||{}; allPageKeys=Object.keys(d); allPages=Object.values(d); let el=document.getElementById('pagesList'); if(el) el.innerHTML=allPages.map(p=>'<div>'+esc(p.title)+'</div>').join(''); });
-onValue(ref(db,'customTickers'),s=>{ let d=s.val()||{}; extraTickers=Object.values(d).map(x=>x.text); let el=document.getElementById('customTickerList'); if(el) el.innerHTML=extraTickers.map(t=>'<div style="background:#f9f9f9;padding:8px;border-radius:8px;margin:4px 0">'+esc(t)+'</div>').join(''); });
-document.addEventListener('DOMContentLoaded',()=>{ checkAdmin(); let fb=document.getElementById('followBtn'); if(myFollowed && fb){ fb.textContent='✅ تمت المتابعة'; fb.className='followed'; } let td=document.getElementById('todayDate'); if(td) td.textContent=new Date().toLocaleDateString('ar-YE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' | عدن - جيشان برس'; let url=new URLSearchParams(location.search); let id=url.get('id'); if(id){ setTimeout(()=>openDetail(id),1500); } });
-window.addEventListener('scroll',()=>{ let tb=document.getElementById('topBtn'); if(tb) tb.style.display=window.scrollY>400?'block':'none'; let pr=document.getElementById('readProgress'); if(pr && pr.style.display==='block'){ let h=document.documentElement; let pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100; document.getElementById('readProgressBar').style.width=pct+'%'; } });
-document.getElementById('topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-document.addEventListener('keydown',e=>{ if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='a'){ let pass=prompt('كلمة سر المالك:'); if(pass===(localStorage.getItem('jaishan_admin_pass')||'mansouri2024')){ isAdmin=true; localStorage.setItem('jaishan_admin','1'); document.getElementById('adminBox').style.display='block'; document.querySelectorAll('.admin-only').forEach(el=>el.style.display='block'); alert('✅ مرحباً بك يا مالك جيشان برس'); } else { alert('❌ كلمة السر غلط'); } } });
-let draftTimer; ['title','text','excerpt'].forEach(id=>{ let el=document.getElementById(id); if(el) el.addEventListener('input',()=>{ clearTimeout(draftTimer); draftTimer=setTimeout(()=>{ localStorage.setItem('jaishan_draft',JSON.stringify({title:document.getElementById('title').value,text:document.getElementById('text').value,excerpt:document.getElementById('excerpt').value})); let db2=document.getElementById('draftBox'); if(db2 && document.getElementById('title').value) db2.style.display='block'; },1000); }); });
-window.restoreDraft=function(){ let d=JSON.parse(localStorage.getItem('jaishan_draft')||'{}'); if(d.title) document.getElementById('title').value=d.title; if(d.text) document.getElementById('text').value=d.text; if(d.excerpt) document.getElementById('excerpt').value=d.excerpt; };
-window.clearDraft=function(){ localStorage.removeItem('jaishan_draft'); document.getElementById('draftBox').style.display='none'; };
-</script>
-<script>
-setTimeout(function(){
-  var u = document.getElementById('urgentTicker');
-  if(u){ u.style.animationDuration = '60s'; }
-  var m = document.getElementById('mainTicker');
-  if(m){ m.style.animationDuration = '120s'; }
-},1500);
-</script>
-<script>
-(function(){
-  var clicks = 0;
-  var timer = null;
-  function openAdmin(){
-    var pass = prompt('كلمة سر المالك:');
-    var real = localStorage.getItem('jaishan_admin_pass') || 'mansouri2024';
-    if(pass === real){
-      localStorage.setItem('jaishan_admin','1');
-      var box = document.getElementById('adminBox');
-      if(box){ box.style.display = 'block'; box.scrollIntoView(); }
-      document.querySelectorAll('.admin-only').forEach(function(el){ el.style.display = 'block'; });
-      alert('✅ مرحباً بك يا مالك جيشان برس');
-    } else if(pass !== null){
-      alert('❌ كلمة السر غلط');
-    }
-  }
-  function bind(){
-    var mast = document.querySelector('.masthead');
-    if(!mast) return;
-    mast.style.cursor = 'pointer';
-    mast.addEventListener('click', function(){
-      clicks++;
-      clearTimeout(timer);
-      timer = setTimeout(function(){ clicks = 0; }, 2000);
-      if(clicks >= 3){ clicks = 0; openAdmin(); }
-    });
-  }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', bind);
-  } else { bind(); }
-  setTimeout(bind, 1000);
-})();
-</script>
-<script>
-function fixWhatsAppBtn(){
-  // 1 - زر في صندوق المشاركة داخل الخبر
-  var box = document.querySelector('.share-group-box');
-  if(box && !document.getElementById('fixWAbtn')){
-    var a = document.createElement('a');
-    a.id = 'fixWAbtn';
-    a.textContent = '💬 مشاركة واتساب';
-    a.style.cssText = 'background:#25D366;display:inline-block;margin:4px;padding:12px 16px;border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:bold';
-    a.href = '#';
-    a.onclick = function(e){
-      e.preventDefault();
-      if(typeof window.shareWA === 'function'){ window.shareWA(); }
-      else if(window.currentId){ window.open('https://wa.me/?text='+encodeURIComponent(location.href),'_blank'); }
-    };
-    box.prepend(a);
-  }
-  // 2 - زر في أسفل الخبر
-  var bottom = document.getElementById('shareBottomBox');
-  if(bottom && !document.getElementById('fixWAbtn2')){
-    var b = document.createElement('button');
-    b.id = 'fixWAbtn2';
-    b.textContent = '💬 واتساب';
-    b.style.cssText = 'background:#25D366;color:#fff';
-    b.onclick = function(){ if(typeof window.shareWA === 'function') window.shareWA(); };
-    bottom.prepend(b);
-  }
-}
-setInterval(fixWhatsAppBtn, 1000);
-</script>
-<script>
-window.buildShareText = function(n, id){
-  var link = 'https://jaishan-press-1.vercel.app/api/share?id=' + id;
-  var date = new Date(n.createdAt || Date.now()).toLocaleDateString('ar-YE', {day:'numeric', month:'long', year:'numeric'});
-  var excerpt = (n.excerpt || (n.text || '').slice(0,200)).replace(/^بقلم.*\n/g,'').trim();
-  var authorTag = (n.author || '').replace(/\s/g,'_');
-  if(n.cat === 'مقالات'){
-    return '*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*🖋️ مقالات وآراء*\n📅 ' + date + '\n\n✍️ يكتب: ' + (n.author||'جيشان برس') + '\n*' + (n.title||'') + '*\n\n💬 ' + excerpt + '\n\n🔗 لقراءة المقال كاملاً 👇\n' + link + '\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishan-press-1.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك المقال*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #' + authorTag + ' | #مقالات_وآراء | #الجنوب';
-  } else {
-    return '*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*📰 الأخبار والتقارير*\n📅 ' + date + '\n\n*' + (n.title||'') + '*\n\n💬 ' + excerpt + '\n\n🔗 لقراءة الخبر كاملاً 👇\n' + link + '\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishan-press-1.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك الخبر*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #أخبار | #الجنوب';
-  }
+window.addPage=function(){ let t=document.getElementById('pageTitle').value.trim(); if(!t) return alert('اكتب اسم الصفحة'); push(ref(db,'pages'),{title:t,content:document.getElementById('pageContent').value}).then(()=>alert('تمت إضافة الصفحة ✅')); };
+window.addCategory=function(){ let n=document.getElementById('newCat').value.trim(); if(!n) return alert('اكتب اسم التصنيف'); push(ref(db,'cats'),{name:n}).then(()=>alert('تمت إضافة التصنيف ✅')); };
+window.addCustomTicker=function(){ let t=document.getElementById('customTickerText').value.trim(); if(!t) return alert('اكتب نص الشريط'); push(ref(db,'customTicker'),{text:t}).then(()=>alert('تمت إضافة نص الشريط ✅')); };
+window.saveVisitorSettings=function(){ let base=parseInt(document.getElementById('visitorBase').value||0); let add=parseInt(document.getElementById('visitorAdd').value||0); set(ref(db,'settings/visitorBase'), base+add).then(()=>alert('تم حفظ عدد الزوار ✅')); };
+window.renderArticleStatsControls=function(){ let box=document.getElementById('articleStatsList'); if(!box) return; box.innerHTML=allNews.slice(0,10).map((n,i)=>`<div class="admin-item"><b>${esc(n.title.slice(0,40))}</b><span>👁️ ${n.views||0} ❤️ ${n.likes||0}</span></div>`).join('')||'لا توجد أخبار'; };
+window.publishNews=function(){
+  let title=document.getElementById('title').value.trim(); let text=document.getElementById('text').value.trim();
+  if(!title||!text) return alert('اكتب العنوان والتفاصيل');
+  let editId=document.getElementById('editId').value;
+  let data={title,text,excerpt:document.getElementById('excerpt').value,author:document.getElementById('author').value||'جيشان برس',cat:document.getElementById('cat').value,location:document.getElementById('location').value,image:document.getElementById('image').value,videoLink:document.getElementById('videoLink').value,isPinned:document.getElementById('isPinned').checked,inTicker:document.getElementById('inTicker').checked,time:Date.now(),views:0,likes:0,shares:0};
+  let f=document.getElementById('imageFile').files[0];
+  let save=(imgUrl)=>{ if(imgUrl) data.image=imgUrl; if(editId){ update(ref(db,'news/'+editId),data).then(()=>alert('تم التعديل ✅')); } else { push(ref(db,'news'),data).then(()=>alert('تم النشر ✅')); } document.getElementById('title').value=''; document.getElementById('text').value=''; document.getElementById('editId').value=''; };
+  if(f){ let fd=new FormData(); fd.append('reqtype','fileupload'); fd.append('fileToUpload',f); fetch('https://catbox.moe/user/api.php',{method:'POST',body:fd}).then(r=>r.text()).then(u=>save(u.trim())).catch(()=>save('')); } else save('');
 };
+function renderAdminList(){ let box=document.getElementById('adminList'); if(!box) return; box.innerHTML=allNews.map((n,i)=>`<div class="admin-item"><b>${esc(n.title.slice(0,50))}</b><div><button onclick="editNews('${allKeys[i]}')" style="background:#2196F3;color:#fff">تعديل</button> <button onclick="deleteNews('${allKeys[i]}')" style="background:#c00000;color:#fff">حذف</button></div></div>`).join('')||'لا توجد أخبار'; }
+window.editNews=function(k){ let idx=allKeys.indexOf(k); if(idx<0) return; let n=allNews[idx]; document.getElementById('title').value=n.title||''; document.getElementById('text').value=n.text||''; document.getElementById('excerpt').value=n.excerpt||''; document.getElementById('author').value=n.author||''; document.getElementById('location').value=n.location||''; document.getElementById('image').value=n.image||''; document.getElementById('cat').value=n.cat||'عاجل'; document.getElementById('editId').value=k; document.getElementById('adminBox').style.display='block'; window.scrollTo(0,0); alert('الآن عدّل واضغط نشر - بيتم التعديل'); };
+window.deleteNews=function(k){ if(confirm('حذف الخبر نهائياً؟')) remove(ref(db,'news/'+k)); };
+onValue(ref(db,'news'),s=>{ let d=s.val()||{}; allKeys=Object.keys(d); allNews=Object.values(d); document.getElementById('statNews').innerText=allNews.length; renderNav(); renderFiltered(); renderAdminList(); tryOpenShared(); });
+onValue(ref(db,'writers'),s=>{ let d=s.val()||{}; writerKeys=Object.keys(d); allWriters=Object.values(d); window.writerKeys=writerKeys; window.allWriters=allWriters; let sel=document.getElementById('authorSelect'); if(sel){ sel.innerHTML='<option value="جيشان برس">جيشان برس (افتراضي)</option>'+allWriters.map(w=>`<option>${esc(w.name)}</option>`).join(''); } document.getElementById('writersList').innerHTML=allWriters.slice(0,6).map((w,i)=>`<div class="writer-card" onclick="showWriter('${writerKeys[i]}')"><img src="${esc(safeImg(w.img))}"><div><b>${esc(w.name)}</b><br><small>${esc(w.bio||'')}</small></div></div>`).join(''); });
+onValue(ref(db,'cats'),s=>{ let d=s.val()||{}; allCats=Object.values(d); renderNav(); });
+onValue(ref(db,'settings/siteSettings'),s=>{ if(s.val()){ siteSettings={...siteSettings, ...s.val()}; applySiteSettings(); if(siteSettings.shareTemplateArticle) document.getElementById('shareTemplateArticle').value=siteSettings.shareTemplateArticle; if(siteSettings.shareTemplateNews) document.getElementById('shareTemplateNews').value=siteSettings.shareTemplateNews; renderFiltered(); } });
+onValue(ref(db,'settings/tickerSpeed'),s=>{ if(s.val()){ globalTickerSpeed=s.val(); applyGlobalTickerSpeed(); } });
+onValue(ref(db,'settings/visitorBase'),s=>{ let b=s.val()||0; document.getElementById('visitorPreview').innerText='العدد الحالي اللي يشوفه الزوار: '+(b+1234); });
+window.addEventListener('scroll',()=>{ let b=document.getElementById('topBtn'); if(b) b.style.display = window.scrollY>500?'block':'none'; });
+document.getElementById('topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 </script>
+<style>
+.follow-box .wa-btn{display:none!important}
+.breaking{height:40px!important;line-height:40px!important;overflow:hidden!important;position:relative!important;z-index:1!important}
+.breaking-track-inner{animation:jazeeraScroll 22s linear infinite!important}
+</style>
 <script>
-function fixOrder(){
-  var front = document.getElementById('frontGrid');
-  var newsTitle = document.getElementById('sectionTitle');
-  var newsList = document.getElementById('newsList');
-  var moreBtn = document.getElementById('loadMoreBtn');
-  var articlesTitle = null;
-  // لاقي عنوان المقالات
-  var sections = document.querySelectorAll('.section');
-  sections.forEach(function(s){
-    if(s.textContent.includes('مقالات')) articlesTitle = s;
-  });
-  var articlesList = document.getElementById('articlesList');
-  if(front && newsTitle && newsList){
-    // انقل الأخبار الجديدة مباشرة بعد المثبت
-    front.after(newsTitle);
-    newsTitle.after(newsList);
-    if(moreBtn) newsList.after(moreBtn);
-    // انقل المقالات بعد الأخبار مباشرة
-    if(articlesTitle && articlesList){
-      moreBtn.after(articlesTitle);
-      articlesTitle.after(articlesList);
-    }
+setTimeout(function(){
+  var t=document.getElementById('jayshanTickerTrack');
+  if(t && window.allNews && window.allNews.length){
+    var list=window.allNews.slice().sort(function(a,b){return (b.time||0)-(a.time||0)}).slice(0,10);
+    var one=list.map(function(n){return '<span class="j-item"><span class="j-cat">'+(n.cat||'عاجل')+'</span>'+n.title+'<span class="j-dot"> • </span></span>'}).join('');
+    t.innerHTML=one+one;
+    t.style.animationDuration='22s';
   }
-}
-setTimeout(fixOrder, 2000);
-setInterval(fixOrder, 5000);
+},3000);
 </script>
 <script>
 setTimeout(function(){
-  var c1 = document.querySelectorAll('#newsList .card').length;
-  var c2 = document.querySelectorAll('#articlesList .card').length;
-  console.log('عدد الأخبار الظاهرة: ' + c1 + ' | عدد المقالات: ' + c2);
-  if(c1 === 0 && c2 === 0){
-    alert('⚠️ قاعدة البيانات فاضية أو النشر ما تم - ادخل لوحة التحكم وانشر خبر تجريبي');
+  fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/news.json')
+  .then(function(r){return r.json()})
+  .then(function(d){
+    var news = Object.values(d||{});
+    var views=0, likes=0, shares=0, top=null, topViews=-1;
+    news.forEach(function(n){
+      views += (n.views||0);
+      likes += (n.likes||0);
+      shares += (n.shares||0);
+      if((n.views||0) > topViews){ topViews=n.views||0; top=n; }
+    });
+    function set(id,val){ var e=document.getElementById(id); if(e) e.innerText=val; }
+    set('statViews', views);
+    set('statLikes', likes);
+    set('statShares', shares);
+    set('statNews', news.length);
+    set('statTop', top ? top.title.slice(0,40) : 'لا يوجد بعد');
+    set('statTotalVisitors', 43423 + views);
+    set('statToday', Math.floor(views/7) + 120);
+    set('statFollowers', 4342 + shares);
+  });
+},3000);
+</script>
+<script>
+setInterval(function(){
+  var list = document.getElementById('adminList');
+  if(!list) return;
+  list.querySelectorAll('.admin-item').forEach(function(item){
+    if(item.querySelector('.btn-view')) return;
+    var editBtn = item.querySelector('button');
+    if(!editBtn) return;
+    var m = editBtn.getAttribute('onclick') ? editBtn.getAttribute('onclick').match(/'([^']+)'/) : null;
+    if(!m) return;
+    var key = m[1];
+    var viewBtn = document.createElement('button');
+    viewBtn.className = 'btn-view';
+    viewBtn.innerText = '👁️ عرض';
+    viewBtn.style.cssText = 'background:#0d7a3e;color:#fff';
+    viewBtn.onclick = function(){
+      var url = location.origin + location.pathname + '?id=' + key;
+      window.open(url, '_blank');
+    };
+    var pinBtn = document.createElement('button');
+    pinBtn.innerText = '📌 تثبيت';
+    pinBtn.style.cssText = 'background:#FF9800;color:#fff';
+    pinBtn.onclick = function(){
+      fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/news/' + key + '.json')
+      .then(function(r){return r.json()})
+      .then(function(n){
+        var isPinned = !(n && n.isPinned);
+        fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/news/' + key + '/isPinned.json', {method:'PUT', body: JSON.stringify(isPinned)})
+        .then(function(){ alert(isPinned ? 'تم تثبيت الخبر 📌' : 'تم إلغاء تثبيت الخبر'); location.reload(); });
+      });
+    };
+    var div = editBtn.parentElement;
+    div.prepend(pinBtn);
+    div.prepend(viewBtn);
+  });
+},2000);
+</script>
+<script>
+window.showWriter = function(key){
+var idx = (typeof writerKeys!=='undefined'?writerKeys:[]).indexOf(key);
+var w = (typeof allWriters!=='undefined'?allWriters:[])[idx];
+  if(!w) return;
+  var old = document.getElementById('writerModal');
+  if(old) old.remove();
+  var arts = [];
+  try{
+    var all = [];
+    if(window.allNews) all = all.concat(window.allNews);
+    if(window.allArticles) all = all.concat(window.allArticles);
+    arts = all.filter(function(a){
+      return a && (a.author===w.name || a.writer===w.name);
+    });
+  }catch(e){}
+  var list = arts.map(function(a){
+    return '<div style="padding:8px;border-bottom:1px solid #eee"><b>'+(a.title||'')+'</b><br><small>'+(a.category||a.type||'')+'</small></div>';
+  }).join('') || '<p>لا توجد مقالات بعد</p>';
+  var m = document.createElement('div');
+  m.id = 'writerModal';
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  m.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:90vh;overflow:auto;padding:16px;text-align:center">'
+    + '<img src="'+(w.img||'')+'" style="width:120px;height:120px;border-radius:50%;object-fit:cover">'
+    + '<h2>'+(w.name||'')+'</h2>'
+    + '<p>'+(w.bio||'')+'</p>'
+    + '<p><small>التصنيف: '+(w.category||w.type||'كاتب')+'</small></p>'
+    + '<p style="word-break:break-all"><small>رابط الصورة:<br>'+(w.img||'')+'</small></p>'
+    + '<hr><h3>مقالاته</h3>' + list
+    + '<br><button onclick="document.getElementById(\'writerModal\').remove()" style="padding:10px 20px;border-radius:10px;background:#000;color:#fff">إغلاق</button></div>';
+  m.onclick = function(e){ if(e.target===m) m.remove(); };
+  document.body.appendChild(m);
+};
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id==='authorSelect'){
+    var name = e.target.value;
+    var old = document.getElementById('authorPreview');
+    if(old) old.remove();
+    if(!name || name==='جيشان برس') return;
+    var list = window.allWriters || [];
+    var w = null;
+    for(var i=0;i<list.length;i++){ if(list[i] && list[i].name===name){ w=list[i]; break; } }
+    if(!w) return;
+    var d = document.createElement('div');
+    d.id = 'authorPreview';
+    d.style.cssText = 'display:flex;gap:10px;align-items:center;background:#e8f5e9;border:1px solid #2e7d32;border-radius:12px;padding:10px;margin:8px 0;text-align:right';
+    d.innerHTML = '<img src="'+(w.img||'')+'" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #2e7d32" onerror="this.style.display=\'none\'">'
+      + '<div><b>✅ '+(w.name||'')+'</b><br><small>'+(w.bio||'')+'</small><br><small>التصنيف: '+(w.category||w.type||'كاتب')+'</small></div>';
+    e.target.after(d);
+    var imgInput = document.getElementById('image');
+if(imgInput && w.img){ imgInput.value = w.img; }
+var imgPrev = document.getElementById('imgPreview');
+if(imgPrev && w.img){ imgPrev.src = w.img; imgPrev.style.display = 'block'; }
   }
-}, 4000);
+});
+function cleanText(t){ if(!t) return ''; return String(t).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
+function getExcerpt(n){
+  let s = cleanText(n.excerpt || n.summary || n.description || n.content || n.body || '');
+  if(s.length > 140) s = s.slice(0,140) + '...';
+  return s;
+}
+function renderTickers(){
+  let all = (window.allNews || []).slice();
+  if(all.length === 0){ setTimeout(renderTickers, 2000); return; }
+  all.sort((a,b)=> new Date(b.date||b.createdAt||0) - new Date(a.date||a.createdAt||0));
+  let news = all.filter(n => (n.type||n.kind) !== 'article' && (n.category||n.cat) !== 'مقالات وآراء');
+  let articles = all.filter(n => (n.type||n.kind) === 'article' || (n.category||n.cat) === 'مقالات وآراء');
+  let ordered = [...news, ...articles];
+  let now = Date.now();
+  let urgentBar = document.getElementById('urgentBar');
+  let urgentTicker = document.getElementById('urgentTicker');
+  let urgents = all.filter(n => {
+    if((n.category||n.cat) !== 'عاجل' && !n.isUrgent && !n.urgent) return false;
+    let t = new Date(n.date||n.createdAt||0).getTime();
+    return (now - t) < (3*60*60*1000);
+  });
+  if(urgents.length > 0 && urgentBar){
+    urgentBar.style.display = 'flex';
+    let h = urgents.map(n => `<a class="ticker-item" href="/api/share?id=${n.id||n.key}"><span>${cleanText(n.title)}</span><i> - ${getExcerpt(n)}</i></a>`).join('<span style="color:#ffcc00;padding:0 10px;"> /// </span>');
+    urgentTicker.innerHTML = h + ' <span style="color:#ffcc00;padding:0 10px;"> /// </span> ' + h;
+  } else if(urgentBar){ urgentBar.style.display = 'none'; }
+  let mainTicker = document.getElementById('mainTicker');
+  if(!mainTicker) return;
+  let html = ordered.map(n => {
+    let cat = cleanText(n.category || n.cat || 'أخبار وتقارير');
+    let title = cleanText(n.title);
+    let ex = getExcerpt(n);
+    let link = (n.id||n.key) ? `/api/share?id=${n.id||n.key}` : '#';
+    if((n.type||n.kind) === 'article' || cat === 'مقالات وآراء'){
+      let verb = (n.gender === 'female' || n.authorGender === 'female') ? 'تكتب' : 'يكتب';
+      let author = cleanText(n.author || n.writer || 'كاتب جيشان برس');
+      return `<a class="ticker-item" href="${link}"><b>[ مقالات وآراء ]</b><span>كتب ${author} ${verb} مقالا بعنوان: ${title}</span>${ex ? `<i> - ${ex}</i>` : ''}</a>`;
+    } else {
+      return `<a class="ticker-item" href="${link}"><b>[ ${cat} ]</b><span>${title}</span>${ex ? `<i> - ${ex}</i>` : ''}</a>`;
+    }
+  }).join('<span style="color:#c80000;padding:0 10px;"> /// </span>');
+  mainTicker.innerHTML = html + ' <span style="color:#c80000;padding:0 10px;"> /// </span> ' + html;
+}
+renderTickers();
+setInterval(renderTickers, 30000);
 </script>
 </body>
 </html>
