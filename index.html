@@ -532,6 +532,10 @@ document.addEventListener('change', function(e){
     d.innerHTML = '<img src="'+(w.img||'')+'" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #2e7d32" onerror="this.style.display=\'none\'">'
       + '<div><b>✅ '+(w.name||'')+'</b><br><small>'+(w.bio||'')+'</small><br><small>التصنيف: '+(w.category||w.type||'كاتب')+'</small></div>';
     e.target.after(d);
+    var imgInput = document.getElementById('image');
+if(imgInput && w.img){ imgInput.value = w.img; }
+var imgPrev = document.getElementById('imgPreview');
+if(imgPrev && w.img){ imgPrev.src = w.img; imgPrev.style.display = 'block'; }
   }
 });
 </script>
