@@ -266,7 +266,7 @@ function likesHtml(n){let v=n.likes||0; if(v<20) return ''; return `<span>❤️
 function sharesHtml(n){let v=n.shares||0; if(v<20) return ''; return `<span>✈️ مشاركات <b>${v}</b></span>`;}
 function getAllCats(){let custom=allCats.map(c=>c.name).filter(Boolean);let all=[...BASE_CATS];custom.forEach(c=>{if(!all.includes(c))all.push(c);});return all;}
 function normalizeText(s){ return (s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ي/g,'ى').replace(/[\u064B-\u0652]/g,'').replace(/\s+/g,' ').trim(); }
-function getShareLink(){return currentKey&&currentKey!=='welcome'?SITE_URL+'/?id='+currentKey:SITE_URL+'/';}
+function getShareLink(){return currentKey&&currentKey!=='welcome'?SITE_URL+'/api/share?id='+currentKey:SITE_URL+'/';}
 // === القالب الجديد المعتمد + الهاشتاقات محفوظة ===
 function cleanHashtag(s){ return (s||'').replace(/[\s#_]+/g,'_').replace(/^_+|_+$/g,''); }
 function buildHashtags(n){
@@ -488,33 +488,6 @@ setInterval(function(){
     div.prepend(viewBtn);
   });
 },2000);
-</script>
-<script>
-setTimeout(function(){
-  window.shareWA = async function(){
-    var n = null;
-    try{ n = window.currentNews; }catch(e){}
-    if(!n){
-      var t = document.getElementById('dTitle');
-      var img = document.getElementById('dImg');
-      n = { title: t ? t.innerText : 'جيشان برس', image: img ? img.src : '' };
-    }
-    var txt = '';
-    try{ txt = window.buildShareText ? window.buildShareText(n) : (n.title + '\n' + location.href); }catch(e){ txt = n.title + '\n' + location.href; }
-    try{
-      if(navigator.share && n.image){
-        var res = await fetch(n.image);
-        var blob = await res.blob();
-        var file = new File([blob], 'jaishan.jpg', {type: blob.type || 'image/jpeg'});
-        if(navigator.canShare && navigator.canShare({files:[file]})){
-          await navigator.share({ title: n.title, text: txt, files: [file] });
-          return;
-        }
-      }
-    }catch(e){}
-    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
-  };
-},3000);
 </script>
 </body>
 </html>
