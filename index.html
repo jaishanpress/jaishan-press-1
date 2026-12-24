@@ -524,8 +524,9 @@ var w = (typeof allWriters!=='undefined'?allWriters:[])[idx];
 };
 document.addEventListener('change', function(e){
   if(e.target && e.target.id==='authorSelect'){
-    var name = e.target.value;
-  var w = (typeof allWriters!=='undefined'?allWriters:[]).find(function(x){ return x.name===name; });  
+  var name = e.target.value;
+var idx2 = (typeof writerKeys!=='undefined'?writerKeys:[]).indexOf(name);
+var w = (typeof allWriters!=='undefined'?allWriters:[])[idx2];   
     var old = document.getElementById('authorPreview');
     if(old) old.remove();
     if(!w) return;
