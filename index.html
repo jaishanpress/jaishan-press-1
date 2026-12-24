@@ -115,7 +115,7 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 <nav id="mainNav"></nav>
 <div id="homePage">
 <div class="search-box"><input id="searchInput" placeholder="ابحث عن خبر... 🔍" oninput="doSearch()"><button onclick="doSearch()">بحث</button></div>
-<div id="urgentBar" style="display:none; background:#b00000; color:#fff; height:44px; align-items:center; overflow:hidden; white-space:nowrap; direction:rtl;"><span style="background:#fff; color:#b00000; font-weight:900; padding:0 16px; height:100%; display:flex; align-items:center; flex-shrink:0;">🔴 عاجل الآن</span><div id="urgentTicker" style="display:inline-block; white-space:nowrap; animation:scrollTicker 30s linear infinite; font-weight:800; padding-right:20px;"></div></div><div style="background:#111; color:#fff; height:46px; display:flex; align-items:center; overflow:hidden; white-space:nowrap; direction:rtl; border-bottom:2px solid #c9a23c;"><span style="background:#c9a23c; color:#000; font-weight:900; padding:0 16px; height:100%; display:flex; align-items:center; flex-shrink:0;">آخر الأخبار</span><div style="flex:1; overflow:hidden; position:relative; height:100%; display:flex; align-items:center;"><div id="mainTicker" style="display:inline-flex; white-space:nowrap; animation:scrollTicker 60s linear infinite; font-weight:700;"></div></div></div><style>@keyframes scrollTicker{0%{transform:translateX(100%);}100%{transform:translateX(-100%);}}.ticker-item{display:inline-flex; align-items:center; gap:8px; padding:0 18px; color:#fff; text-decoration:none; cursor:pointer;}.ticker-item:hover{color:#ffde6b;}.ticker-item b{color:#ffde6b;}</style>
+<div id="urgentBar" style="display:none; background:#c80000; color:#fff; height:46px; align-items:center; overflow:hidden; white-space:nowrap; direction:rtl;"><span id="urgentFlash" style="background:#fff; color:#c80000; font-weight:900; font-size:20px; padding:0 18px; height:100%; display:flex; align-items:center; flex-shrink:0; animation:flashUrgent 1s infinite;">عاجل</span><div style="flex:1; overflow:hidden;"><div id="urgentTicker" style="display:inline-flex; white-space:nowrap; animation:scrollRTL 25s linear infinite; font-weight:800; font-size:16px;"></div></div></div><div style="background:#000; color:#fff; height:48px; display:flex; align-items:center; overflow:hidden; white-space:nowrap; direction:rtl; border-bottom:3px solid #c80000;"><span style="background:#c80000; color:#fff; font-weight:900; padding:0 16px; height:100%; display:flex; align-items:center; flex-shrink:0; font-size:15px;">آخر الأخبار</span><div style="flex:1; overflow:hidden;"><div id="mainTicker" style="display:inline-flex; white-space:nowrap; animation:scrollRTL 90s linear infinite; font-size:15px;"></div></div></div><style>@keyframes scrollRTL{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}@keyframes flashUrgent{0%,100%{opacity:1;}50%{opacity:0.2;}}.ticker-item{display:inline-flex; align-items:center; gap:8px; padding:0 22px; color:#fff; text-decoration:none;}.ticker-item b{color:#ffcc00; white-space:nowrap;}.ticker-item i{color:#ddd; font-style:normal; white-space:nowrap; overflow:hidden;}</style>
 <div class="ad-box" id="adBannerTop" style="display:none"></div>
 <div class="admin" id="adminBox">
 <h3>لوحة تحكم المالك - أبوبكر المنصوري 🔒 <button onclick="logoutAdmin()" style="float:left;background:#000;color:#fff;border:0;padding:7px 12px;border-radius:6px;cursor:pointer">خروج</button></h3>
@@ -538,8 +538,16 @@ var imgPrev = document.getElementById('imgPreview');
 if(imgPrev && w.img){ imgPrev.src = w.img; imgPrev.style.display = 'block'; }
   }
 });
+function cleanText(t){ if(!t) return ''; return String(t).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
+function getExcerpt(n){
+  let s = cleanText(n.excerpt || n.summary || n.description || n.content || n.body || '');
+  if(s.length > 140) s = s.slice(0,140) + '...';
+  return s;
+}
 function renderTickers(){
-  let all = (window.allNews || []).slice().sort((a,b)=> new Date(b.date||b.createdAt||0) - new Date(a.date||a.createdAt||0));
+  let all = (window.allNews || []).slice();
+  if(all.length === 0){ setTimeout(renderTickers, 2000); return; }
+  all.sort((a,b)=> new Date(b.date||b.createdAt||0) - new Date(a.date||a.createdAt||0));
   let news = all.filter(n => (n.type||n.kind) !== 'article' && (n.category||n.cat) !== 'مقالات وآراء');
   let articles = all.filter(n => (n.type||n.kind) === 'article' || (n.category||n.cat) === 'مقالات وآراء');
   let ordered = [...news, ...articles];
@@ -553,26 +561,28 @@ function renderTickers(){
   });
   if(urgents.length > 0 && urgentBar){
     urgentBar.style.display = 'flex';
-    let h = urgents.map(n => `<a class="ticker-item" href="/api/share?id=${n.id||n.key}" style="color:#fff;"><b style="background:#fff;color:#b00000;padding:2px 8px;border-radius:6px;">عاجل</b> ${n.title}</a>`).join('<span> ••• </span>');
-    urgentTicker.innerHTML = h + ' ••• ' + h;
+    let h = urgents.map(n => `<a class="ticker-item" href="/api/share?id=${n.id||n.key}"><span>${cleanText(n.title)}</span><i> - ${getExcerpt(n)}</i></a>`).join('<span style="color:#ffcc00;padding:0 10px;"> /// </span>');
+    urgentTicker.innerHTML = h + ' <span style="color:#ffcc00;padding:0 10px;"> /// </span> ' + h;
   } else if(urgentBar){ urgentBar.style.display = 'none'; }
   let mainTicker = document.getElementById('mainTicker');
   if(!mainTicker) return;
-  if(ordered.length === 0){ mainTicker.innerHTML = '<span class="ticker-item">تابع جيشان برس ليصلك كل جديد</span>'; return; }
   let html = ordered.map(n => {
-    let cat = n.category || n.cat || 'أخبار وتقارير';
+    let cat = cleanText(n.category || n.cat || 'أخبار وتقارير');
+    let title = cleanText(n.title);
+    let ex = getExcerpt(n);
     let link = (n.id||n.key) ? `/api/share?id=${n.id||n.key}` : '#';
     if((n.type||n.kind) === 'article' || cat === 'مقالات وآراء'){
       let verb = (n.gender === 'female' || n.authorGender === 'female') ? 'تكتب' : 'يكتب';
-      let author = n.author || n.writer || 'كاتب جيشان برس';
-      return `<a class="ticker-item" href="${link}">🖋️ <b>[مقالات - ${cat}]</b> كتب ${author} ${verb} مقالا بعنوان: ${n.title}</a>`;
+      let author = cleanText(n.author || n.writer || 'كاتب جيشان برس');
+      return `<a class="ticker-item" href="${link}"><b>[ مقالات وآراء ]</b><span>كتب ${author} ${verb} مقالا بعنوان: ${title}</span>${ex ? `<i> - ${ex}</i>` : ''}</a>`;
     } else {
-      return `<a class="ticker-item" href="${link}">📰 <b>[أخبار - ${cat}]</b> ${n.title}</a>`;
+      return `<a class="ticker-item" href="${link}"><b>[ ${cat} ]</b><span>${title}</span>${ex ? `<i> - ${ex}</i>` : ''}</a>`;
     }
-  }).join('<span style="color:#c9a23c;"> ••• </span>');
-  mainTicker.innerHTML = html + ' ••• ' + html;
+  }).join('<span style="color:#c80000;padding:0 10px;"> /// </span>');
+  mainTicker.innerHTML = html + ' <span style="color:#c80000;padding:0 10px;"> /// </span> ' + html;
 }
 renderTickers();
+setInterval(renderTickers, 30000);
 </script>
 </body>
 </html>
