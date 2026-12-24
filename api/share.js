@@ -1,21 +1,50 @@
 export default async function handler(req, res) {
-  const { id = '' } = req.query;
+  const q = req.query || {};
+  const id = q.id || '';
   const siteUrl = 'https://jaishan-press-1.vercel.app';
   let title = 'جيشان برس';
   let desc = 'صوت الجنوب يصل للعالم';
   let image = 'https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125(2).jpg';
   try {
     if (id) {
-      const r = await fetch('https://jaishan-press-4349a-default-rtdb.firebaseio.com/news/' + id + '.json');
-      const n = await r.json();
+      let n = null;
+      const u1 = 'https://jaishan-press-4349a-default-rtdb.firebaseio.com/news/' + id + '.json';
+      const r1 = await fetch(u1);
+      n = await r1.json();
+      if (!n || !n.title) {
+        const u2 = 'https://jaishan-press-4349a-default-rtdb.firebaseio.com/articles/' + id + '.json';
+        const r2 = await fetch(u2);
+        n = await r2.json();
+      }
       if (n && n.title) {
         title = n.title;
-        desc = (n.excerpt || n.text || '').toString().replace(/\s+/g,' ').trim().slice(0,200) || desc;
+        const t = (n.excerpt || n.text || '').toString();
+        desc = t.replace(/\s+/g, ' ').trim().slice(0, 200) || desc;
         if (n.image) image = n.image;
       }
     }
-  } catch(e) {}
-  const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  } catch (e) {}
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const shareUrl = siteUrl + '/api/share?id=' + id;
   const targetUrl = siteUrl + '/?id=' + id;
-  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}
+  let h = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">';
+  h += '<title>' + esc(title) + '</title>';
+  h += '<meta property="og:type" content="article">';
+  h += '<meta property="og:title" content="' + esc(title) + '">';
+  h += '<meta property="og:description" content="' + esc(desc) + '">';
+  h += '<meta property="og:image" content="' + image + '">';
+  h += '<meta property="og:image:width" content="1200">';
+  h += '<meta property="og:image:height" content="630">';
+  h += '<meta property="og:url" content="' + shareUrl + '">';
+  h += '<meta name="twitter:card" content="summary_large_image">';
+  h += '<meta name="twitter:title" content="' + esc(title) + '">';
+  h += '<meta name="twitter:description" content="' + esc(desc) + '">';
+  h += '<meta name="twitter:image" content="' + image + '">';
+  h += '</head><body>';
+  h += '<script>window.location.href="' + targetUrl + '";</script>';
+  h += '<p style="text-align:center"><a href="' + targetUrl + '">فتح الخبر</a></p>';
+  h += '</body></html>';
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.status(200).send(h);
+}
