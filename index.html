@@ -505,7 +505,7 @@ document.addEventListener('click', function(e){
     const type = item.category || item.type || 'أخبار وتقارير';
     const date = item.date || ''; const place = item.location || item.place || '';
     const excerpt = item.excerpt || item.summary || ''; const author = item.author || item.writer || '';
-    const link = window.location.href; const hashtag = item.hashtag || item.tag || 'جيشان_برس';
+const _id = new URLSearchParams(window.location.search).get('id') || item.key || item.id || ''; const link = _id ? SITE_URL + '/api/share?id=' + encodeURIComponent(_id) : window.location.href; const hashtag = item.hashtag || item.tag || 'جيشان_برس';
     const isArticle = String(type).includes('مقال') || String(type).includes('رأي');
     if(shareBtn){
       let text = "";
