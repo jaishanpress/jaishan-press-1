@@ -516,8 +516,12 @@ document.addEventListener('click', function(e){
     if(copyBtn){
 let fullText = '';
 let paras = [];
-document.querySelectorAll('p').forEach(function(p){
+let container = document.querySelector('.modal.show, .modal.open, dialog[open], #articleModal, #newsModal, .article-modal');
+let scope = container || document;
+scope.querySelectorAll('p').forEach(function(p){
   const t = (p.innerText||'').trim();
+  if(p.offsetParent === null) return;
+if(p.closest('#adminPanel, .admin-panel, .dashboard, footer')) return;
   if(t.length > 60 && !t.includes('مشاركة القالب') && !t.includes('نسخ النسخة') && !t.includes('تابعنا')){
     paras.push(t);
   }
