@@ -20,9 +20,10 @@ export default async function handler(req, res) {
       }
       if (n && n.title) {
         title = n.title;
-        const t = (n.excerpt || n.text || '').toString();
+        const t = (n.excerpt || n.details || n.text || '').toString();
         desc = t.replace(/\s+/g, ' ').trim().slice(0, 200) || desc;
-        if (n.image && /^https?:\/\//i.test(n.image)) image = n.image;
+        const img = n.image || n.authorImage || n.author_image || n.photo || n.cover || n.imageUrl || n.authorImg;
+        if (img && /^https?:\/\//i.test(img)) image = img;
       }
     }
   } catch (e) {}
