@@ -3,7 +3,7 @@ export default async function handler(req, res) {
   let id = String(q.id || '').trim();
   // تنظيف الـ id: حروف وأرقام و - و _ فقط
   if (!/^[A-Za-z0-9_-]+$/.test(id)) id = '';
-  const siteUrl = 'https://jaishan-press-1.vercel.app';
+  const siteUrl = 'https://jaishanpress.vercel.app';
   let title = 'جيشان برس';
   let desc = 'صوت الجنوب يصل للعالم';
   let image = 'https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125(2).jpg';
