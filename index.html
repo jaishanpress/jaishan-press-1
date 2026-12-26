@@ -514,6 +514,7 @@ document.addEventListener('click', function(e){
       window.open("https://wa.me/?text="+encodeURIComponent(text),'_blank');
     }
     if(copyBtn){
+alert('مفاتيح الخبر: ' + Object.keys(item).join(' | ') + '\n طول النص في الصفحة: ' + document.body.innerText.length);
 let fullText = '';
 let raw = item.body || item.content || item.text || item.details || item.description || '';
 if(Array.isArray(raw)) raw = raw.join('\n\n');
