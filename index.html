@@ -535,7 +535,7 @@ if(!fullText || fullText.length < 100){
   }).join('\n');
   fullText = bodyText;
 }
-      const text2 = "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*"+title+"*\n\n━━━━━━━━━━━━━━━\n\n"+fullText+"\n\n━━━━━━━━━━━━━━━\n\n*📌 قرأت الخبر كاملاً في قناة جيشان برس على واتساب*\n\n📲 تابعنا:\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishan-press-1.vercel.app";
+const text2 = "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*"+title+"*\n\n━━━━━━━━━━━━━━━\n\n"+fullText+"\n\n━━━━━━━━━━━━━━━\n\n*📌 قرأت الخبر كاملاً في قناة جيشان برس على واتساب*\n\n📲 تابعنا:\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 لقراءة الخبر كاملاً:\n"+link;
       const ta = document.createElement('textarea'); ta.value = text2; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(err){} document.body.removeChild(ta); if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text2).catch(()=>{}); } alert('تم النسخ ✅ الآن افتح قناة الواتساب والصق');
     }
   }catch(err){ alert('خطأ: '+err.message); }
