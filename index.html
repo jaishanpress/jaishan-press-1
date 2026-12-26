@@ -514,9 +514,25 @@ document.addEventListener('click', function(e){
       window.open("https://wa.me/?text="+encodeURIComponent(text),'_blank');
     }
     if(copyBtn){
-      let fullText = item.body || item.content || item.text || '';
-      if(Array.isArray(fullText)) fullText = fullText.join('\n\n');
-      if(!fullText){ const el = document.querySelector('.article-content') || document.querySelector('.article-body') || document.querySelector('article') || document.querySelector('main'); if(el) fullText = el.innerText || ''; }
+let fullText = '';
+let raw = item.body || item.content || item.text || item.details || item.description || '';
+if(Array.isArray(raw)) raw = raw.join('\n\n');
+if(raw && raw.length > 100) fullText = raw;
+if(!fullText){
+  const candidates = document.querySelectorAll('#articleView, #newsDetail, #articleModal, .modal-content, .article-view, .news-detail, article, main');
+  let best = '';
+  candidates.forEach(function(el){
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('button, .share-box, [onclick*="shareTemplateBtn"], [onclick*="copyFullVersionBtn"]').forEach(function(b){ b.remove(); });
+    const t = (clone.innerText||'').trim();
+    if(t.length > best.length) best = t;
+  });
+  fullText = best;
+  fullText = fullText.replace(title,'').replace(date,'').replace(place,'').trim();
+  fullText = fullText.split('\n').filter(function(line){
+    return !line.includes('مشاركة القالب') && !line.includes('نسخ النسخة');
+  }).join('\n').trim();
+}
       const text2 = "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*"+title+"*\n\n━━━━━━━━━━━━━━━\n\n"+fullText+"\n\n━━━━━━━━━━━━━━━\n\n*📌 قرأت الخبر كاملاً في قناة جيشان برس على واتساب*\n\n📲 تابعنا:\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishan-press-1.vercel.app";
       const ta = document.createElement('textarea'); ta.value = text2; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(err){} document.body.removeChild(ta); if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text2).catch(()=>{}); } alert('تم النسخ ✅ الآن افتح قناة الواتساب والصق');
     }
