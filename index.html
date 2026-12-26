@@ -18,7 +18,7 @@
 <meta property="og:title" content="جيشان برس | JAISHAN PRESS">
 <meta property="og:description" content="صوت الجنوب يصل للعالم - أخبار الجنوب واليمن والعالم">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jaishan-press-1.vercel.app/">
+<meta property="og:url" content="https://jaishanpress.vercel.app/" />
 <meta property="og:image" content="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125(2).jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -170,7 +170,7 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd
 {link}
 
 🌐 الموقع:
-https://jaishan-press-1.vercel.app
+https://jaishanpress.vercel.app
 
 📲 تابعنا:
 🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
@@ -196,7 +196,7 @@ https://jaishan-press-1.vercel.app
 {link}
 
 🌐 الموقع:
-https://jaishan-press-1.vercel.app
+https://jaishanpress.vercel.app
 
 📲 تابعنا:
 🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
@@ -238,7 +238,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getDatabase, ref, push, onValue, remove, update, set, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const firebaseConfig = { apiKey: "AIzaSyDYoP8XRSQQ2JxGPe9WzGx2kM6faiR4tC6g", authDomain: "jaishan-press-4349a.firebaseapp.com", databaseURL: "https://jaishan-press-4349a-default-rtdb.firebaseio.com", projectId: "jaishan-press-4349a", storageBucket: "jaishan-press-4349a.firebasestorage.app", messagingSenderId: "719471479355", appId: "1:719471479355:web:03cc01c2935836383f6a1e", measurementId: "G-P988SZFFBH" };
 const app = initializeApp(firebaseConfig); const db = getDatabase(app);
-const SITE_URL="https://jaishan-press-1.vercel.app";
+const SITE_URL="https://jaishanpress.vercel.app";
 const YT_URL="https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB";
 const FB_URL="https://www.facebook.com/share/1CLri6Dot2/";
 const X_URL="https://x.com/JayshanNewsYE";
@@ -509,8 +509,8 @@ const _id = new URLSearchParams(window.location.search).get('id') || item.key ||
     const isArticle = String(type).includes('مقال') || String(type).includes('رأي');
     if(shareBtn){
       let text = "";
-      if(isArticle){ text = "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*🖋️ مقالات وآراء*\n📅 "+date+"\n📍 "+place+"\n\n*"+title+"*\n\n✍️ بقلم: "+author+"\n\n💬 "+excerpt+"\n\n🔗 لقراءة المقال كاملاً 👇\n"+link+"\n\n📌 لمتابعة المقال كاملاً ستجدون النسخة الكاملة في قناة الواتساب وفي الموقع الرسمي.\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishan-press-1.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك المقال*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #مقالات_وآراء"; }
-      else { text = "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*📰 "+type+"*\n📅 "+date+"\n📍 "+place+"\n\n*"+title+"*\n\n💬 "+excerpt+"\n\n🔗 لقراءة الخبر كاملاً 👇\n"+link+"\n\n📌 لمتابعة الخبر كاملاً ستجدون النسخة الكاملة في قناة الواتساب وفي الموقع الرسمي.\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishan-press-1.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك الخبر*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #"+hashtag; }
+if(isArticle){ text = "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*🖋️ مقالات وآراء*\n📅 "+date+"\n📍 "+place+"\n\n*"+title+"*\n\n✍️ بقلم: "+author+"\n\n💬 "+excerpt+"\n\n🔗 لقراءة المقال كاملاً 👇\n"+link+"\n\n📌 لمتابعة المقال كاملاً ستجدون النسخة الكاملة في قناة الواتساب وفي الموقع الرسمي.\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishanpress.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك المقال*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #مقالات_وآراء"; }
+else { text = "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*📰 "+type+"*\n📅 "+date+"\n📍 "+place+"\n\n*"+title+"*\n\n💬 "+excerpt+"\n\n🔗 لقراءة الخبر كاملاً 👇\n"+link+"\n\n📌 لمتابعة الخبر كاملاً ستجدون النسخة الكاملة في قناة الواتساب وفي الموقع الرسمي.\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishanpress.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك الخبر*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #"+hashtag; }
       window.open("https://wa.me/?text="+encodeURIComponent(text),'_blank');
     }
     if(copyBtn){
