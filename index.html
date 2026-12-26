@@ -502,13 +502,19 @@ document.addEventListener('click', function(e){
     const _id = (typeof currentKey !== 'undefined' && currentKey) ? currentKey : (new URLSearchParams(window.location.search).get('id') || '');
     const title = item.title || document.title || '';
     const type = item.cat || item.category || item.type || 'أخبار وتقارير';
-    const date = item.time ? new Date(item.time).toLocaleDateString('ar-YE',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Aden'}) : '';
-    const place = item.location || item.place || 'عدن | الجنوب';
-    const excerpt = item.excerpt || item.summary || '';
-    const author = item.author || item.writer || 'جيشان برس';
-    const link = _id ? window.location.origin + '/api/share?id=' + encodeURIComponent(_id) : window.location.origin + '/';
-    const hashtag = item.hashtag || item.tag || 'جيشان_برس';
-    const isArticle = String(type).includes('مقال') || String(type).includes('رأي');
+  let rawTitle = document.getElementById('dTitle') ? document.getElementById('dTitle').innerText.trim() : document.title;
+let title = rawTitle.replace(' | جيشان برس','').trim();
+let fullText2 = document.getElementById('dText') ? document.getElementById('dText').innerText.trim() : '';
+let excerpt = fullText2.split(/[!.؟]/).map(s=>s.trim()).filter(s=>s.length>10).slice(0,2).join('. ');
+if(excerpt) excerpt += '.';
+let author = document.getElementById('dAuthor') ? document.getElementById('dAuthor').innerText.replace('✍️','').trim() : 'جيشان برس';
+let type = document.getElementById('dCat') ? document.getElementById('dCat').innerText.trim() : 'أخبار وتقارير';
+let date = document.getElementById('dDate') ? document.getElementById('dDate').innerText.trim() : '';
+let place = 'عدن | الجنوب';
+let _id = new URLSearchParams(window.location.search).get('id') || '';
+let link = _id ? window.location.origin + '/api/share?id=' + encodeURIComponent(_id) : window.location.origin + '/';
+let hashtag = 'جيشان_برس';
+let isArticle = String(type).includes('مقال');  
     if(shareBtn){
       let text = "";
       if(isArticle){ text = "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*🖋️ مقالات وآراء*\n📅 "+date+"\n📍 "+place+"\n\n*"+title+"*\n\n✍️ بقلم: "+author+"\n\n💬 "+excerpt+"\n\n🔗 لقراءة المقال كاملاً 👇\n"+link+"\n\n📌 لمتابعة المقال كاملاً ستجدون النسخة الكاملة في قناة الواتساب وفي الموقع الرسمي.\n\n━━━━━━━━━━━━━━━\n\n📲 تابعنا:\n\n🟢 قناة واتساب:\nhttps://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36\n\n🌐 الموقع الرسمي:\nhttps://jaishanpress.vercel.app\n\n🔵 صفحتنا فيسبوك:\nhttps://www.facebook.com/share/1CLri6Dot2/\n\n⚫ صفحتنا إكس:\nhttps://x.com/JayshanNewsYE\n\n🟢 جروب جيشان برس على واتساب:\nhttps://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2\n\n*↗️ كن صوت الحقيقة شارك المقال*\n\n*جيشان برس | نبض الحقيقة وعمق التفاصيل*\n#صحيفة_جيشان_برس | #مقالات_وآراء"; }
