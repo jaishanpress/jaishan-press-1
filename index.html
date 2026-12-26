@@ -593,8 +593,8 @@ window.shareTemplateBtn = function(){
   let author = document.getElementById('dAuthor') ? document.getElementById('dAuthor').innerText.replace('✍️','').trim() : 'جيشان برس';
   let type2 = document.getElementById('dCat') ? document.getElementById('dCat').innerText.trim() : 'أخبار وتقارير';
   let date = document.getElementById('dDate') ? document.getElementById('dDate').innerText.trim() : '';
-  let _id = new URLSearchParams(window.location.search).get('id') || '';
-  let link = _id ? window.location.origin + '/api/share?id=' + encodeURIComponent(_id) : window.location.origin + '/';
+let _id = new URLSearchParams(window.location.search).get('id') || (window.location.hash.match(/id=([^&]+)/)||[])[1] || '';
+let link = _id ? window.location.origin + '/api/share?id=' + encodeURIComponent(_id) : window.location.href;
   let isArt = String(type2).includes('مقال');
   let text = isArt ? "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*🖋️ مقالات وآراء*\n📅 "+date+"\n📍 عدن | الجنوب\n\n*"+title+"*\n\n✍️ بقلم: "+author+"\n\n💬 "+excerpt+"\n\n🔗 لقراءة المقال كاملاً 👇\n"+link : "*صحيفة جيشان برس*\n*JAISHAN PRESS*\n━━━━━━━━━━━━━━━\n\n*📰 "+type2+"*\n📅 "+date+"\n📍 عدن | الجنوب\n\n*"+title+"*\n\n💬 "+excerpt+"\n\n🔗 لقراءة الخبر كاملاً 👇\n"+link;
   window.open("https://wa.me/?text="+encodeURIComponent(text),'_blank');
