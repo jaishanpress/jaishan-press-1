@@ -804,5 +804,334 @@ document.querySelectorAll("img").forEach(im=>{ im.setAttribute("loading","lazy")
 
 renderNav(); applySiteSettings(); updateAdminOnlyUI();
 </script>
+<script>
+// تصنيف الكاتب تلقائي
+document.addEventListener('DOMContentLoaded', function(){
+  var sel = document.getElementById('authorSelect');
+  var catEl = document.getElementById('cat');
+  if(!sel || !catEl) return;
+  sel.addEventListener('change', function(){
+    var k = this.value;
+    if(!k) return;
+    firebase.database().ref('writers/'+k).once('value').then(function(s){
+      var w = s.val();
+      if(!w) return;
+      var wc = w.category || w.specialty || '';
+      if(!wc) return;
+      for(var i=0;i<catEl.options.length;i++){
+        if(catEl.options[i].value===wc || catEl.options[i].text===wc){
+          catEl.value = catEl.options[i].value;
+          break;
+        }
+      }
+    });
+  });
+});
+</script>
+<script>
+// المرحلة 2 - سرعة + مشاركة تشويقية
+document.addEventListener('DOMContentLoaded', function(){
+  // 1. فتح الخبر بسرعة: لما الزائر يحط اصبعه على خبر، نجهزه قبل ما يضغط
+  document.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('mouseenter', function(){
+      var img = card.querySelector('img');
+      if(img && img.dataset.src) img.src = img.dataset.src;
+    });
+  });
+  // 2. مشاركة واتساب بكلام تشويقي
+  window.shareNewsNice = function(title, url, excerpt){
+    var text = '📰 *جيشان برس | ' + title + '*\n\n' + (excerpt||'') + '\n\n👉 اقرأ الخبر كاملاً من هنا:\n' + url + '\n\n#جيشان_برس #اليمن';
+    var wa = 'https://wa.me/?text=' + encodeURIComponent(text);
+    window.open(wa, '_blank');
+  };
+});
+</script>
+<script>
+// المرحلة 3 - انتشار الموقع
+document.addEventListener('DOMContentLoaded', function(){
+  if(!document.getElementById('followBar')){
+    var bar = document.createElement('div');
+    bar.id = 'followBar';
+    bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;z-index:9999;font-family:inherit;';
+    bar.innerHTML = '<span style="font-size:14px">📢 تابع <b>جيشان برس</b> ليصلك كل جديد</span><a href="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36" target="_blank" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px">تابعنا واتساب</a>';
+    document.body.appendChild(bar);
+    document.body.style.paddingBottom = '56px';
+  }
+  document.addEventListener('copy', function(e){
+    var sel = window.getSelection().toString();
+    if(sel && sel.length > 20){
+      e.clipboardData.setData('text/plain', sel + '\n\n— من جيشان برس | jaishanpress.com');
+      e.preventDefault();
+    }
+  });
+});
+</script>
+<script>
+// المرحلة 1 - باقي: إصلاح الصور
+document.addEventListener('DOMContentLoaded', function(){
+  var style = document.createElement('style');
+  style.textContent = `
+    .card img, .news-card img, article img, .post-img, .thumb img {
+      width: 100% !important;
+      height: 200px !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      display: block !important;
+      border-radius: 8px !important;
+    }
+    .article-content img, .news-content img {
+      height: auto !important;
+      max-height: 450px !important;
+      object-fit: contain !important;
+      background: #f0f0f0;
+    }
+  `;
+  document.head.appendChild(style);
+});
+</script>
+<script>
+// المرحلة 2 - السرعة الأهم
+document.addEventListener('DOMContentLoaded', function(){
+  // 1. اتصال مبكر بـ Firebase والصور - يفتح أسرع
+  ['https://firebasestorage.googleapis.com','https://www.gstatic.com','https://fonts.googleapis.com'].forEach(function(u){
+    var l = document.createElement('link');
+    l.rel = 'preconnect'; l.href = u; l.crossOrigin = 'anonymous';
+    document.head.appendChild(l);
+  });
+  // 2. كل الصور تتحمل متأخر، إلا أول صورة فوق - عشان الصفحة تفتح فوراً
+  var imgs = document.querySelectorAll('img');
+  imgs.forEach(function(img, i){
+    if(i > 0) img.setAttribute('loading','lazy');
+    if(i > 0) img.setAttribute('decoding','async');
+  });
+  // 3. أول خبر يجهز قبل الضغط - يفتح كامل بسرعة فائقة
+  var firstCard = document.querySelector('.card, .news-card');
+  if(firstCard){
+    var a = firstCard.querySelector('a');
+    if(a && a.href){
+      var pre = document.createElement('link');
+      pre.rel = 'prefetch'; pre.href = a.href;
+      document.head.appendChild(pre);
+    }
+  }
+});
+</script>
+<script>
+// المرحلة 2 - قوقل يفهم موقعك
+document.addEventListener('DOMContentLoaded', function(){
+  // 1. بيانات للموقع كامل - عشان قوقل يعرف أنه موقع أخبار
+  if(!document.querySelector('script[type="application/ld+json"]')){
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "NewsMediaOrganization",
+      "name": "جيشان برس",
+      "url": "https://jaishanpress.com",
+      "logo": "https://jaishanpress.com/logo.png",
+      "sameAs": [
+        "https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36"
+      ]
+    });
+    document.head.appendChild(s);
+  }
+  // 2. عنوان الصفحة يتحدث مع الخبر - قوقل يحبه
+  var h1 = document.querySelector('h1');
+  if(h1 && h1.textContent.trim().length > 10){
+    document.title = h1.textContent.trim() + ' | جيشان برس';
+  }
+});
+</script>
+<script>
+// المرحلة 3 - ترتيب الصفحة مثل المواقع الكبيرة
+document.addEventListener('DOMContentLoaded', function(){
+  var order = ['عاجل','العاجل','الرئيسي','رئيسي','أخبار','اخبار','رياضة','اقتصاد','سياسة','مقالات','مقال','ثقافة','منوعات','تقنية','صحة'];
+  var container = document.querySelector('main') || document.body;
+  var sections = Array.from(container.querySelectorAll('section, .category-section, .news-section'));
+  if(sections.length < 2) return;
+  sections.sort(function(a,b){
+    var ta = (a.querySelector('h2')?.textContent || '').trim();
+    var tb = (b.querySelector('h2')?.textContent || '').trim();
+    var ia = order.findIndex(function(o){ return ta.includes(o); });
+    var ib = order.findIndex(function(o){ return tb.includes(o); });
+    if(ia === -1) ia = 99;
+    if(ib === -1) ib = 99;
+    return ia - ib;
+  });
+  sections.forEach(function(s){ container.appendChild(s); });
+});
+</script>
+<script>
+// المرحلة 3 - الجزء 2 - شريط الأخبار المتحرك
+document.addEventListener('DOMContentLoaded', function(){
+  if(document.getElementById('jaishan-ticker')) return;
+  var firstNews = document.querySelector('article h2, article h3, .news-card h3, .news-card h2');
+  var text = firstNews ? firstNews.textContent.trim() : 'تابع جيشان برس - آخر الأخبار أولاً بأول';
+  var bar = document.createElement('div');
+  bar.id = 'jaishan-ticker';
+  bar.style.cssText = 'position:fixed;bottom:52px;left:0;right:0;background:#b91c1c;color:#fff;z-index:9998;overflow:hidden;white-space:nowrap;padding:8px 0;font-size:14px;font-weight:bold;direction:rtl;';
+  bar.innerHTML = '<span style="display:inline-block;padding-left:100%;animation:jaishanScroll 25s linear infinite;">🔴 عاجل: ' + text + '</span><style>@keyframes jaishanScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}</style>';
+  document.body.appendChild(bar);
+  bar.addEventListener('click', function(){ if(firstNews) firstNews.scrollIntoView({behavior:'smooth'}); });
+});
+</script>
+<script>
+// المرحلة 4 - الجزء 1 - معرض الصور المتعددة
+document.addEventListener('DOMContentLoaded', function(){
+  var imgs = document.querySelectorAll('article img, .news-content img, .article-content img');
+  if(imgs.length < 2) return;
+  imgs.forEach(function(img){
+    img.style.cssText += 'cursor:zoom-in;border-radius:8px;';
+    img.addEventListener('click', function(){
+      var overlay = document.createElement('div');
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
+      var big = document.createElement('img');
+      big.src = img.src;
+      big.style.cssText = 'max-width:95%;max-height:90%;border-radius:10px;';
+      overlay.appendChild(big);
+      overlay.addEventListener('click', function(){ overlay.remove(); });
+      document.body.appendChild(overlay);
+    });
+  });
+});
+</script>
+<script>
+// المرحلة 4 - الجزء 2 - لوحة تحكم ذكية
+document.addEventListener('DOMContentLoaded', function(){
+  // يشتغل فقط داخل لوحة التحكم
+  if(!location.pathname.includes('admin') && !document.querySelector('.admin-panel, #admin-panel, .dashboard')) return;
+  var list = document.querySelector('.news-list, table tbody, #news-list');
+  if(!list) return;
+  var bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;';
+  bar.innerHTML = '<input id="jaishan-search" placeholder="🔍 ابحث عن خبر..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;"><select id="jaishan-filter" style="padding:10px;border-radius:8px;"><option value="">كل التصنيفات</option><option>عاجل</option><option>رئيسي</option><option>رياضة</option><option>اقتصاد</option><option>مقالات</option></select><span id="jaishan-count" style="padding:10px;background:#f3f4f6;border-radius:8px;font-weight:bold;"></span>';
+  list.parentNode.insertBefore(bar, list);
+  var rows = list.querySelectorAll('tr, .news-item, article, li');
+  function update(){
+    var q = document.getElementById('jaishan-search').value.trim();
+    var f = document.getElementById('jaishan-filter').value;
+    var shown = 0;
+    rows.forEach(function(r){
+      var t = r.textContent || '';
+      var ok = (!q || t.includes(q)) && (!f || t.includes(f));
+      r.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    document.getElementById('jaishan-count').textContent = 'عدد الأخبار: ' + shown;
+  }
+  document.getElementById('jaishan-search').addEventListener('input', update);
+  document.getElementById('jaishan-filter').addEventListener('change', update);
+  update();
+});
+</script>
+<script>
+// المرحلة 5 - صفحات الكتاب
+document.addEventListener('DOMContentLoaded', function(){
+  var authors = document.querySelectorAll('.author, .writer, [data-author], .by-author');
+  authors.forEach(function(el){
+    var name = (el.dataset.author || el.textContent || '').trim();
+    if(!name || name.length < 2) return;
+    if(el.tagName === 'A') return;
+    el.style.cssText += 'cursor:pointer;color:#1d4ed8;font-weight:bold;text-decoration:underline;';
+    el.title = 'شاهد كل أخبار ' + name;
+    el.addEventListener('click', function(){
+      var cards = document.querySelectorAll('article, .news-card');
+      var found = 0;
+      cards.forEach(function(c){
+        var t = c.textContent || '';
+        var show = t.includes(name);
+        if(show) found++;
+      });
+      alert('✍️ ' + name + '\nعدد الأخبار الموجودة له في هذه الصفحة: ' + found + '\n\nفي التحديث القادم: صفحة كاملة لكل كاتب.');
+    });
+  });
+});
+</script>
+<script>
+// بحث الزوار - جديد، بدون تكرار
+document.addEventListener('DOMContentLoaded', function(){
+  if(document.getElementById('jaishan-search-bar')) return;
+  var header = document.querySelector('header') || document.body;
+  var bar = document.createElement('div');
+  bar.id = 'jaishan-search-bar';
+  bar.style.cssText = 'display:flex;gap:8px;padding:10px;background:#f8fafc;position:sticky;top:0;z-index:9990;';
+  bar.innerHTML = '<input id="jaishan-visitor-search" placeholder="🔍 ابحث عن أي خبر..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:20px;outline:none;"><button id="jaishan-search-btn" style="padding:10px 16px;background:#1d4ed8;color:#fff;border:none;border-radius:20px;font-weight:bold;">بحث</button><span id="jaishan-search-result" style="display:none;padding:10px;background:#fff;border-radius:10px;font-size:13px;"></span>';
+  header.parentNode.insertBefore(bar, header.nextSibling);
+  function doSearch(){
+    var q = document.getElementById('jaishan-visitor-search').value.trim();
+    var res = document.getElementById('jaishan-search-result');
+    if(!q){ res.style.display='none'; return; }
+    var cards = document.querySelectorAll('article, .news-card');
+    var found = 0;
+    cards.forEach(function(c){
+      var ok = (c.textContent || '').includes(q);
+      c.style.display = ok ? '' : 'none';
+      if(ok) found++;
+    });
+    res.style.display='block';
+    res.textContent = found ? 'وجدنا ' + found + ' خبر عن: ' + q : 'ما وجدنا خبر عن: ' + q;
+  }
+  document.getElementById('jaishan-search-btn').addEventListener('click', doSearch);
+  document.getElementById('jaishan-visitor-search').addEventListener('input', doSearch);
+});
+</script>
+<script>
+// صفحة الكاتب الكاملة - جديد، بدون تكرار
+document.addEventListener('DOMContentLoaded', function(){
+  if(document.getElementById('jaishan-author-modal')) return;
+  var authors = document.querySelectorAll('.author, .writer, [data-author]');
+  authors.forEach(function(el){
+    var name = (el.dataset.author || el.textContent || '').trim();
+    if(!name || name.length < 2) return;
+    el.style.cssText += 'cursor:pointer;color:#1d4ed8;font-weight:bold;';
+    el.addEventListener('click', function(e){
+      e.stopPropagation();
+      var old = document.getElementById('jaishan-author-modal');
+      if(old) old.remove();
+      var cards = Array.from(document.querySelectorAll('article, .news-card')).filter(function(c){ return (c.textContent || '').includes(name); });
+      var list = cards.map(function(c, i){
+        var t = (c.querySelector('h2, h3')?.textContent || 'خبر ' + (i+1)).trim();
+        return '<div style="padding:10px;border-bottom:1px solid #eee;">' + (i+1) + '. ' + t + '</div>';
+      }).join('') || '<div style="padding:12px;">لا توجد أخبار له في هذه الصفحة</div>';
+      var modal = document.createElement('div');
+      modal.id = 'jaishan-author-modal';
+      modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML = '<div style="background:#fff;width:100%;max-width:500px;border-radius:16px;overflow:hidden;max-height:85vh;overflow-y:auto;"><div style="background:#1d4ed8;color:#fff;padding:20px;text-align:center;"><div style="width:70px;height:70px;background:#fff;color:#1d4ed8;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;">' + name.charAt(0) + '</div><h3 style="margin:0;">✍️ ' + name + '</h3><p style="margin:6px 0 0;opacity:0.9;">كاتب في جيشان برس • ' + cards.length + ' خبر</p></div><div>' + list + '</div><button onclick="document.getElementById(\'jaishan-author-modal\').remove()" style="width:100%;padding:12px;border:none;background:#f3f4f6;font-weight:bold;">إغلاق ✕</button></div>';
+      modal.addEventListener('click', function(ev){ if(ev.target === modal) modal.remove(); });
+      document.body.appendChild(modal);
+    });
+  });
+});
+</script>
+<script>
+// عداد المشاهدات - جديد، بدون تكرار
+document.addEventListener('DOMContentLoaded', function(){
+  if(document.querySelector('.jaishan-views')) return;
+  var cards = document.querySelectorAll('article, .news-card');
+  cards.forEach(function(card, i){
+    var title = (card.querySelector('h2, h3')?.textContent || 'news-' + i).trim().slice(0, 30);
+    var key = 'jaishan_views_' + title;
+    var count = parseInt(localStorage.getItem(key) || '0') + 1;
+    localStorage.setItem(key, count);
+    var badge = document.createElement('div');
+    badge.className = 'jaishan-views';
+    badge.style.cssText = 'font-size:12px;color:#6b7280;margin-top:6px;';
+    badge.textContent = '👁️ تمت المشاهدة ' + count + ' مرة';
+    card.appendChild(badge);
+  });
+  // عداد في صفحة الخبر نفسه
+  var h1 = document.querySelector('article h1, h1');
+  if(h1 && !document.querySelector('.jaishan-views-single')){
+    var key2 = 'jaishan_views_' + h1.textContent.trim().slice(0,30);
+    var c2 = parseInt(localStorage.getItem(key2) || '0') + 1;
+    localStorage.setItem(key2, c2);
+    var b2 = document.createElement('div');
+    b2.className = 'jaishan-views-single';
+    b2.style.cssText = 'font-size:13px;color:#6b7280;margin:8px 0;';
+    b2.textContent = '👁️ تمت المشاهدة ' + c2 + ' مرة';
+    h1.parentNode.insertBefore(b2, h1.nextSibling);
+  }
+});
+</script>
 </body>
 </html>
