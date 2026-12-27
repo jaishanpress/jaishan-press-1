@@ -805,7 +805,7 @@ function updateFollowCount(){
 function loadNews(){
   db.ref('news').orderByChild('time').once('value').then(s=>{
     allNews = [];
-    s.forEach(ch=>{ let n = ch.val(); n.id = ch.key; allNews.unshift(n); });
+s.forEach(ch=>{ let n = ch.val(); n.id = ch.key; n.category = n.cat || n.category || 'أخبار'; n.cat = n.category; n.location = n.location || n.place || ''; n.text = n.text || n.content || n.fullText || ''; n.excerpt = n.excerpt || n.teaser || ''; allNews.unshift(n); });
     renderHome(); renderTicker(); renderStats(); renderNewsList(); renderArticles(); renderWritersHome();
     const id = new URLSearchParams(location.search).get('id');
     if(id){ const f = allNews.find(x=>x.id==id); if(f) openDetail(f.id); }
