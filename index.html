@@ -385,7 +385,7 @@ try{
   db = firebase.database();
 }catch(e){ console.log("Firebase error", e); }
 
-function ref(p){ return db.ref(p); }
+function ref(a,b){ if(b) return db.ref(b); if(typeof a==="string") return db.ref(a); return a; }
 function onValue(r, cb){ return r.on("value", s=>cb(s)); }
 function get(r){ return r.once("value"); }
 function set(r, v){ return r.set(v); }
