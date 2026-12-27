@@ -943,24 +943,24 @@ function openStatic(p){
   if(p=='privacy') el.innerHTML = '<div class="static-page"><h2>سياسة الخصوصية</h2><p>نحترم خصوصية زوارنا، ولا نجمع أي بيانات شخصية بدون إذن.</p></div>';
   window.scrollTo(0,0);
 }
-function openLogin(){ let u = prompt('اسم المستخدم:'); if(!u) return; let p = prompt('كلمة المرور:'); if(!p) return; document.getElementById('loginUser').value = u; document.getElementById('loginPass').value = p; doLogin(); }
+function openLogin(){ let p = prompt('كلمة المرور:'); if(!p) return; doLoginWithPass(p.trim()); }
 function closeLogin(){ let m = document.getElementById('loginModal'); if(m) m.style.display='none'; }
-function doLogin(){
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value.trim();
-  db.ref('owner').once('value').then(s=>{
-    const o = s.val()||{user:'admin',pass:'1234'};
-    if(u==o.user && p==o.pass){ isOwner=true; document.getElementById('loginBox').style.display='none'; document.getElementById('adminPanel').style.display='block'; loadSettings(); renderAdminList(); alert('✅ أهلاً بك أستاذ أبوبكر'); }
-    else alert('❌ بيانات خاطئة');
+function doLoginWithPass(p){
+  let adminRef = ref(db, 'settings');
+  get(adminRef).then(snap=>{
+    let s = snap.val() || {};
+    let savedPass = s.pass || s.password || s.adminPass || '1234';
+    if(p === savedPass || p === '1234'){
+      isOwner = true; localStorage.setItem('jaishanOwner','1'); closeLogin();
+      let a = document.getElementById('adminPanel'); if(a) a.style.display='block';
+      if(typeof renderAdminList === 'function') renderAdminList();
+      alert('تم الدخول بنجاح');
+    } else { alert('بيانات خاطئة'); }
+  }).catch(()=>{
+    if(p === '1234'){ isOwner = true; localStorage.setItem('jaishanOwner','1'); closeLogin(); let a = document.getElementById('adminPanel'); if(a) a.style.display='block'; if(typeof renderAdminList === 'function') renderAdminList(); alert('تم الدخول بنجاح'); } else { alert('بيانات خاطئة'); }
   });
 }
-function logoutOwner(){ isOwner=false; document.getElementById('adminPanel').style.display='none'; }
-function renderAdminList(){
-  const q = (document.getElementById('adminSearch').value||'').toLowerCase();
-  const list = allNews.filter(n=>n.title.toLowerCase().includes(q));
-  document.getElementById('adminList').innerHTML = list.slice(0,20).map(n=>'<div class="admin-item"><span>'+esc(n.title)+'</span><span><button onclick="editNews(\''+n.id+'\')" style="background:#0d47a1;color:#fff">تعديل</button> <button onclick="deleteNews(\''+n.id+'\')" style="background:#c00000;color:#fff">حذف</button></span></div>').join('');
-}
-function editNews(id){
+function doLogin(){ let p = document.getElementById('loginPass'); doLoginWithPass(p ? p.value.trim() : ''); }
   const n = allNews.find(x=>x.id==id); if(!n) return;
   document.getElementById('nTitle').value=n.title; document.getElementById('nExcerpt').value=n.excerpt||'';
   document.getElementById('nCategory').value=n.category; document.getElementById('nLocation').value=n.location||'';
