@@ -943,8 +943,8 @@ function openStatic(p){
   if(p=='privacy') el.innerHTML = '<div class="static-page"><h2>سياسة الخصوصية</h2><p>نحترم خصوصية زوارنا، ولا نجمع أي بيانات شخصية بدون إذن.</p></div>';
   window.scrollTo(0,0);
 }
-function openLogin(){ document.getElementById('loginBox').style.display='block'; window.scrollTo(0,0); }
-function closeLogin(){ document.getElementById('loginBox').style.display='none'; }
+function openLogin(){ let u = prompt('اسم المستخدم:'); if(!u) return; let p = prompt('كلمة المرور:'); if(!p) return; document.getElementById('loginUser').value = u; document.getElementById('loginPass').value = p; doLogin(); }
+function closeLogin(){ let m = document.getElementById('loginModal'); if(m) m.style.display='none'; }
 function doLogin(){
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value.trim();
