@@ -39,7 +39,6 @@ body.dark input,body.dark textarea,body.dark select{background:#2a2a2a;color:#ff
 body.dark .card p{color:#ccc}
 body.dark .meta{background:#2a2a2a}
 body.dark .detail p{color:#ddd}
-/* ===== الهيدر الجديد - مميز ===== */
 .topbar{background:linear-gradient(90deg,#5e0808,#a31212);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:12px;gap:8px;flex-wrap:wrap}
 .topbar button{background:#fff;color:#7a0c0c;border:0;padding:7px 14px;border-radius:20px;cursor:pointer;font-family:inherit;font-weight:700}
 .topbar .darkbtn{background:#111!important;color:#fff!important}
@@ -182,33 +181,22 @@ label{font-size:13px;font-weight:bold;color:var(--main)}
 <div id="readProgress"><div id="readProgressBar"></div></div>
 <button id="topBtn">↑</button>
 <div id="maintenanceBanner" style="display:none;background:#000;color:#fff;text-align:center;padding:20px;font-size:18px">الموقع متوقف مؤقتاً للصيانة - نعود قريباً - جيشان برس</div>
-
-<!-- ===== الهيدر - مميز ===== -->
 <div class="topbar"><span>جيشان برس - صحيفة إلكترونية | صوت الجنوب يصل للعالم</span><div><button onclick="toggleSearchBox()">🔍 بحث</button><button class="darkbtn" onclick="toggleDark()">🌙 ليلي</button></div></div>
-
 <div class="masthead" onclick="mastheadClick()">
   <div class="logo-box"><img src="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125%282%29.jpg" alt="جيشان برس" loading="eager" fetchpriority="high" width="160" height="51"><div class="owner-line">رئيس التحرير والمالك: <b>الصحفي أبوبكر المنصوري</b></div></div>
   <div class="live-box"><div class="live-badge">🔴 مباشر - عدن</div><div class="live-date" id="todayDate2">عدن - جيشان برس</div></div>
 </div>
-
 <div class="date-bar" id="todayDate">عدن - جيشان برس</div>
 <nav id="mainNav"></nav>
-
 <div id="homePage">
 <div class="search-box" id="searchBoxWrap" style="display:none"><input id="searchInput" placeholder="ابحث عن خبر... 🔍" oninput="doSearch()"><button onclick="doSearch()">بحث</button></div>
-
-<!-- الشريط - واحد فقط، مو مكرر -->
 <div class="ticker-wrap">
   <div class="ticker-row red"><div class="ticker-label">عاجل 🔴</div><div class="ticker-track"><div class="ticker-inner" id="jayshanTickerTrack" style="animation:tickerSlow 180s linear infinite"><span>⏳ جاري تحميل العاجل...</span></div></div></div>
   <div class="ticker-row black"><div class="ticker-label red2" style="font-size:14px">آخر الأخبار</div><div class="ticker-track"><div class="ticker-inner" id="jayshanNewsTrack" style="animation:tickerSlow 200s linear infinite;font-size:13px"><span>⏳ جاري تحميل الأخبار...</span></div></div><div style="background:#111;color:#ffeb00;font-weight:bold;padding:0 12px;height:32px;line-height:32px;white-space:nowrap;font-size:13px">جيشان برس</div></div>
 </div>
-
 <div class="ad-box" id="adBannerTop" style="display:none"></div>
-
-<!-- ===== لوحة المالك - مرتبة ===== -->
 <div class="admin" id="adminBox">
 <h3>لوحة تحكم المالك - أبوبكر المنصوري 🔒 <button onclick="logoutAdmin()" style="float:left;background:#000;color:#fff;border:0;padding:7px 12px;border-radius:6px;cursor:pointer">خروج</button></h3>
-
 <div style="background:#fff;padding:12px;border-radius:12px;margin:10px 0"><b>📊 إحصائيات الموقع - خاصة بك فقط</b>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
 <div style="background:#eef2ff;padding:10px;border-radius:10px;text-align:center">👥 إجمالي الزوار<br><b id="statTotalVisitors">0</b><br><small>كل الأوقات</small></div>
@@ -220,12 +208,9 @@ label{font-size:13px;font-weight:bold;color:var(--main)}
 <div style="background:#f0fdfa;padding:10px;border-radius:10px;text-align:center">مشاركات<br><b id="statShares">0</b></div>
 <div style="background:#fff1f2;padding:10px;border-radius:10px;text-align:center">أكثر خبر قراءة<br><span id="statTop">لا يوجد بعد</span></div>
 </div></div>
-
 <div class="owner-box"><b>👑 أنت المالك ورئيس التحرير - تتحكم في كل شيء من هنا بدون مبرمج</b></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button onclick="downloadBackup()" style="flex:1;padding:12px;background:#2196F3;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:bold">💾 نسخة احتياطية</button><button onclick="document.getElementById('restoreFile').click()" style="flex:1;padding:12px;background:#FF9800;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:bold">♻️ استعادة</button><input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreBackup(this)"></div>
-
 <div class="tabs"><button onclick="showTab('newsTab',this)" class="active">خبر / مقال</button><button onclick="showTab('writerTab',this)">كاتب جديد</button><button onclick="showTab('manageTab',this)">إدارة الكتّاب</button><button onclick="showTab('pagesTab',this)">إدارة الصفحات</button><button onclick="showTab('catsTab',this)">إدارة التصنيفات</button><button onclick="showTab('tickerTab',this)">إدارة الشريط</button><button onclick="showTab('ownerTab',this)">⚙️ إعدادات المالك</button></div>
-
 <div id="newsTab">
 <input id="title" placeholder="عنوان الخبر - اكتب عنوان كامل وواضح" maxlength="150">
 <label>الكلمة قبل العنوان (اختياري):</label><input id="kicker" placeholder="مثال: خاص ، عاجل ، تحليل ، انفراد" maxlength="30">
@@ -244,13 +229,11 @@ label{font-size:13px;font-weight:bold;color:var(--main)}
 <div id="draftBox" style="background:#fff3cd;padding:10px;border-radius:8px;font-size:13px;margin:8px 0;display:none">💾 تم حفظ مسودة الخبر تلقائياً - <button onclick="restoreDraft()" style="background:#2196F3;color:#fff;border:0;padding:6px 12px;border-radius:6px;cursor:pointer">استرجاع المسودة</button> <button onclick="clearDraft()" style="background:#999;color:#fff;border:0;padding:6px 12px;border-radius:6px;cursor:pointer">مسح</button></div>
 <button class="publish" onclick="publishNews()" id="publishBtn">نشر الخبر ✅</button>
 </div>
-
 <div id="writerTab" style="display:none"><input id="wName" placeholder="اسم الكاتب" maxlength="60"><input id="wBio" placeholder="نبذة عن الكاتب" maxlength="120"><label>جنس الكاتب:</label><select id="wGender"><option value="male">ذكر - يكتب</option><option value="female">أنثى - تكتب</option></select><label>صورة الكاتب:</label><input type="file" id="wImgFile" accept="image/*"><input id="wImg" placeholder="أو رابط صورة الكاتب"><button class="publish" onclick="addWriter()" id="writerBtn">إضافة كاتب + إنشاء صفحته ✅</button></div>
 <div id="manageTab" style="display:none"><p style="font-size:13px;color:#555">هنا تقدر تعدل أو تحذف أي كاتب.</p><div id="writersAdminList"></div></div>
 <div id="pagesTab" style="display:none"><input id="pageTitle" placeholder="اسم الصفحة الجديدة"><textarea id="pageContent" rows="3" placeholder="محتوى الصفحة"></textarea><button class="publish" onclick="addPage()">إضافة صفحة ✅</button><div id="pagesList"></div></div>
 <div id="catsTab" style="display:none"><input id="newCat" placeholder="اسم تصنيف جديد - مثلاً: حضرموت"><button class="publish" onclick="addCategory()">إضافة تصنيف ✅</button><div id="catsList"></div></div>
 <div id="tickerTab" style="display:none"><p style="font-size:13px">شريط الجزيرة - السرعة الحالية:</p><p id="currentSpeedText" style="background:#fff3cd;padding:10px;border-radius:8px;font-size:13px;color:#000">السرعة: بطيئة مثل الجزيرة 🐢</p><div class="speed-btns"><button onclick="setGlobalTickerSpeed('slow')">🐢 بطيء جداً</button><button onclick="setGlobalTickerSpeed('normal')">🚶 عادي</button><button onclick="setGlobalTickerSpeed('fast')">🐇 سريع</button></div><div id="tickerList"></div></div>
-
 <div id="ownerTab" style="display:none">
 <h4>⚙️ إعدادات المالك - تحكم كامل</h4>
 <div class="owner-sec"><h4>1 - اسم الصحيفة وكلمة السر</h4><label>اسم الصحيفة:</label><input id="ownerSiteName" placeholder="جيشان برس"><button class="publish" onclick="saveOwnerSettings()">حفظ اسم الصحيفة ✅</button><label style="margin-top:12px;display:block">كلمة سر جديدة:</label><input id="newPassInput" placeholder="اكتب كلمة سر جديدة"><button class="publish" onclick="changePassword()">تغيير كلمة السر 🔒</button></div>
@@ -266,33 +249,51 @@ label{font-size:13px;font-weight:bold;color:var(--main)}
 <div class="owner-sec"><h4>11 - عدد الزوار 👁️</h4><input id="visitorBase" type="number" placeholder="الرقم الأساسي - مثال: 43423"><input id="visitorAdd" type="number" placeholder="إضافة زوار الآن - مثال: 1000"><button class="publish" onclick="saveVisitorSettings()">حفظ عدد الزوار ✅</button><p id="visitorPreview" style="font-size:13px;background:#e8f5e9;padding:8px;border-radius:6px">العدد الحالي اللي يشوفه الزوار: ...</p></div>
 <div class="owner-sec"><h4>12 - المشاهدات والتفاعل لكل خبر</h4><div id="articleStatsList"></div><button class="publish" onclick="renderArticleStatsControls()">تحديث القائمة 🔄</button></div>
 <div class="owner-sec"><h4>13 - الشريط المتحرك</h4><input id="customTickerText" placeholder="نص جديد للشريط"><button class="publish" onclick="addCustomTicker()">إضافة للشريط ✅</button><select id="tickerSpeedSelect"><option value="slow">بطيء جداً 🐢</option><option value="normal">عادي 🚶</option><option value="fast">سريع 🐇</option></select><button class="publish" onclick="saveTickerSpeedManual()">حفظ سرعة الشريط ✅</button><div id="customTickerList"></div></div>
-
 <div class="owner-sec"><h4>14 - قالب المشاركة - تحكم كامل 👑</h4>
 <p style="font-size:13px">🟢 للقروب = مختصر | ⬛ للقناة = كامل | {title}=العنوان {author}=الكاتب {date}=التاريخ {excerpt}=المقتطف {link}=الرابط {location}=المكان {content}=النص الكامل</p>
 <label>🟢 قالب القروب - الأخبار - مختصر</label><textarea id="shareTemplateNews" rows="10">*صحيفة جيشان برس*
 *JAISHAN PRESS*
 ━━━━━━━━━━━━━━━
 
-*📰 {location}*
+*📰 أخبار وتقارير*
+📍 *{location}*
 📅 {date}
 
 *{title}*
 
 💬 {excerpt}
 
-🔗 لقراءة الخبر كاملاً 👇
+🔗 التفاصيل الكاملة في قناة جيشان برس على واتساب، وعلى موقعنا الرسمي 👇
 {link}
 
-📌 لمتابعة الخبر كاملاً ستجدون النسخة الكاملة في قناة الواتساب وفي الموقع الرسمي.
+━━━━━━━━━━━━━━━
 
 📲 تابعنا:
-🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
-🌐 الموقع: https://jaishanpress.vercel.app</textarea>
+
+🟢 قناة واتساب:
+https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
+
+🌐 الموقع الرسمي:
+https://jaishanpress.vercel.app
+
+🔵 صفحتنا فيسبوك:
+https://www.facebook.com/share/1CLri6Dot2/
+
+⚫ صفحتنا إكس:
+https://x.com/JayshanNewsYE
+
+🟢 جروب جيشان برس على واتساب:
+https://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2
+
+*↗️ كن صوت الحقيقة شارك الخبر*
+
+*جيشان برس | نبض الحقيقة وعمق التفاصيل*
+#صحيفة_جيشان_برس | #جيشان_برس</textarea>
 <label>🟢 قالب القروب - المقالات - مختصر</label><textarea id="shareTemplateArticle" rows="10">*صحيفة جيشان برس*
 *JAISHAN PRESS*
 ━━━━━━━━━━━━━━━
 
-*🖋️ مقالات وآراء*
+*✍️ مقالات وآراء*
 📅 {date}
 📍 {location}
 
@@ -302,17 +303,43 @@ label{font-size:13px;font-weight:bold;color:var(--main)}
 
 💬 {excerpt}
 
-🔗 لقراءة المقال كاملاً 👇
+🔗 لقراءة المقال كاملاً في القناة وعلى الموقع 👇
 {link}
 
+━━━━━━━━━━━━━━━
+
 📲 تابعنا:
-🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
-🌐 الموقع: https://jaishanpress.vercel.app</textarea>
+
+🟢 قناة واتساب:
+https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
+
+🌐 الموقع الرسمي:
+https://jaishanpress.vercel.app
+
+🔵 صفحتنا فيسبوك:
+https://www.facebook.com/share/1CLri6Dot2/
+
+⚫ صفحتنا إكس:
+https://x.com/JayshanNewsYE
+
+🟢 جروب جيشان برس على واتساب:
+https://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2
+
+*↗️ كن صوت الحقيقة شارك المقال*
+
+*جيشان برس | نبض الحقيقة وعمق التفاصيل*
+#صحيفة_جيشان_برس | #جيشان_برس</textarea>
 <label>⬛ قالب القناة - كامل - زر النسخ الأسود</label><textarea id="copyTemplateFull" rows="10">*صحيفة جيشان برس*
 *JAISHAN PRESS*
 ━━━━━━━━━━━━━━━
 
+*📰 أخبار وتقارير*
+📅 {date}
+📍 {location}
+
 *{title}*
+
+💬 {excerpt}
 
 ━━━━━━━━━━━━━━━
 
@@ -320,22 +347,31 @@ label{font-size:13px;font-weight:bold;color:var(--main)}
 
 ━━━━━━━━━━━━━━━
 
-*📌 قرأت الخبر كاملاً في قناة جيشان برس على واتساب*
-
-🌐 لقراءة الخبر كاملاً:
+🌐 لقراءة الخبر على الموقع:
 {link}
 
 📲 تابعنا:
-🟢 قناة واتساب:
-https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36</textarea>
-<button class="publish" onclick="saveShareTemplates()">💾 حفظ قوالب المشاركة</button></div>
+🌐 الموقع الرسمي:
+https://jaishanpress.vercel.app
 
+🟢 جروب جيشان برس على واتساب:
+https://chat.whatsapp.com/GiE9s2anKwaCD5dxcw2FYv?s=cl&p=a&iam=2
+
+🔵 صفحتنا فيسبوك:
+https://www.facebook.com/share/1CLri6Dot2/
+
+⚫ صفحتنا إكس:
+https://x.com/JayshanNewsYE
+
+*↗️ كن صوت الحقيقة شارك الخبر*
+*جيشان برس | نبض الحقيقة وعمق التفاصيل*
+#صحيفة_جيشان_برس | #جيشان_برس</textarea>
+</div>
 <div class="owner-sec"><h4>15 - أضف أي شي براحتك ➕</h4><input id="customFieldName" placeholder="اسم الحقل الجديد"><select id="customFieldType"><option value="text">نص قصير</option><option value="textarea">نص طويل</option><option value="link">رابط</option><option value="color">لون</option><option value="number">رقم</option></select><input id="customFieldValue" placeholder="القيمة"><select id="customFieldWhere"><option value="owner">في إعدادات المالك فقط</option><option value="publish">في صفحة النشر</option><option value="share">في نص المشاركة</option><option value="home">في الرئيسية</option><option value="all">في كل مكان</option></select><button class="publish" onclick="addCustomField()">➕ إضافة الحقل</button><div id="customFieldsList"></div><button class="publish" onclick="saveAllCustomFields()">💾 حفظ كل الحقول</button></div>
 </div>
 <button onclick="closeAdmin()" style="width:100%;margin-top:8px;padding:10px;border:0;background:#eee;border-radius:8px">إغلاق</button>
 <h4 style="margin-top:20px">كل الأخبار - عرض / تعديل / حذف / تثبيت:</h4><div id="adminList"></div>
 </div>
-
 <div id="frontGrid"><div class="loading-box">⏳ جاري تحميل الأخبار...</div></div>
 <div id="proSections"></div>
 <div class="section" id="mostReadTitle">🔥 الأكثر قراءة</div><div id="mostRead"></div>
@@ -349,18 +385,15 @@ https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36</textarea>
 <div class="social-box"><h3>تابع جيشان برس</h3><a style="background:#25D366" href="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36" target="_blank" rel="noopener">💬 قناة الواتساب</a><a style="background:#1877F2" href="https://www.facebook.com/share/1CLri6Dot2/" target="_blank" rel="noopener">📘 فيسبوك</a><a style="background:#000" href="https://x.com/JayshanNewsYE" target="_blank" rel="noopener">🐦 إكس</a><a style="background:#c00000" href="https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB" target="_blank" rel="noopener">▶️ يوتيوب</a><a style="background:#555" href="mailto:bkra7567@gmail.com">📧 راسلنا</a><p style="font-size:12px;color:#777">رئيس التحرير والمالك: الصحفي أبوبكر المنصوري | bkra7567@gmail.com</p></div>
 <div class="follow-box"><span>تابع جيشان برس ليصلك كل جديد</span><div class="follow-btns"><button id="followBtn" onclick="toggleFollow()">+ متابعة الموقع</button><a href="https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36" target="_blank" class="wa-btn">💬 متابعة قناة واتساب</a></div><span id="followCount" class="follow-count"></span></div>
 <div class="footer"><b id="footerName">جيشان برس - JAISHAN PRESS</b><br>صحيفة إلكترونية - صوت الجنوب يصل للعالم<br>يومية مستقلة جامعة - أخبار - مقالات - تقارير - تحقيقات<br><a href="#" onclick="showStaticPage('about');return false;">من نحن</a> | <a href="#" onclick="showStaticPage('contact');return false;">اتصل بنا</a> | <a href="#" onclick="showStaticPage('privacy');return false;">سياسة الخصوصية</a> | <a href="#" onclick="showStaticPage('terms');return false;">شروط الاستخدام</a> | <a href="#" onclick="showStaticPage('ads');return false;">أعلن معنا</a> | <a href="#" onclick="showWriters();return false;">فريق التحرير</a><br>رئيس التحرير والمالك: الصحفي أبوبكر المنصوري | bkra7567@gmail.com<br>© 2026 جيشان برس - جميع الحقوق محفوظة</div></div>
-
 <div id="writersPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع</button><div style="margin:10px;background:#fff;border-radius:12px;padding:14px;text-align:center"><h3>✍️ كتّاب جيشان برس</h3><button class="publish admin-only" onclick="goAddWriter()" style="width:auto;padding:12px 22px">➕ إضافة كاتب جديد</button></div><div class="section">كل الكتّاب</div><div id="writersPageList"></div></div>
 <div id="writerDetailPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع</button><div id="writerDetailContent"></div></div>
 <div id="staticPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button><div id="staticContent" class="static-page"></div><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button></div>
-
 <div id="detailPage" style="display:none"><button class="back" onclick="goHome()">⬅ رجوع للرئيسية</button><div class="detail"><div class="d-body"><span class="badge badge-عاجل" id="dCat">عاجل</span><h1 id="dTitle"></h1><div class="d-meta"><span id="dDate"></span><span id="dAuthor">✍️ جيشان برس</span><span id="dViews">👁️ مشاهدة</span><span id="dReadTime"></span></div></div><img id="dImg" class="main-detail" src="" alt="" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800'"><div class="d-body"><div id="shareTopBox"></div><div id="dStats" style="background:#fff3cd;padding:12px;border-radius:8px;display:flex;gap:12px;justify-content:space-around;text-align:center;margin:10px 0"></div><p id="dText"></p><div class="font-controls"><button onclick="changeFontSize(2)">A+ تكبير الخط</button><button onclick="changeFontSize(-2)">A- تصغير الخط</button><button onclick="window.print()">🖨️ طباعة الخبر</button></div><div id="dVideo"></div><div id="dWriterBox"></div>
 <div class="share-group-box"><h3>📤 شارك هذا الخبر - جيشان برس</h3><a style="background:#25D366" href="#" onclick="shareWA();return false;">💬 واتساب</a><a style="background:#1877F2" href="#" onclick="shareFB();return false;">📘 فيسبوك</a><a style="background:#000" href="#" onclick="shareX();return false;">🐦 إكس</a><a style="background:#c00000" href="#" onclick="shareYT();return false;">▶️ يوتيوب</a><br><small>انشر الخبر ليصل للجميع</small></div>
 <div class="wa-cta" onclick="window.open('https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36','_blank')">💬 تابعنا على واتساب ليصلك كل جديد<small>جيشان برس - صوت الجنوب يصل للعالم</small></div>
 <div class="share-row" id="shareBottomBox"><button style="background:#25D366;color:#fff" onclick="shareWA()">💬 واتساب</button><button style="background:#1877F2;color:#fff" onclick="shareFB()">فيسبوك</button><button style="background:#000;color:#fff" onclick="shareX()">إكس</button><button style="background:#c00000;color:#fff" onclick="shareYT()">▶️ يوتيوب</button></div>
 <button onclick="likeCurrent()" style="width:100%;margin-top:10px;padding:12px;border:0;background:#c00000;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold">❤️ إعجاب بهذا الخبر</button>
 <button id="copyLinkBtn" onclick="copyLink()" style="width:100%;margin-top:10px;padding:14px;border:2px solid #c00000;background:#fff3f3;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px">🔗 نسخ رابط الخبر - اضغط للنسخ</button>
-<!-- الزرين الموحدين - واحد لكل واحد -->
 <button onclick="shareTemplateBtn()" style="width:100%;margin-top:10px;padding:14px;border:0;background:#25D366;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px">🟢 مشاركة القالب - للقروب</button>
 <button onclick="copyFullVersionBtn()" style="width:100%;margin-top:10px;padding:14px;border:0;background:#111;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold;font-size:15px">⬛ نسخ النسخة الكاملة - للقناة</button>
 <button onclick="copyShareText()" style="width:100%;margin-top:10px;padding:12px;border:0;background:#25D366;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold">📋 نسخ قالب الواتساب كامل</button>
@@ -369,7 +402,6 @@ https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36</textarea>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-/* ===== الجزء 3 - الربط الأصلي + الأساسيات ===== */
 const SITE_URL = "https://jaishanpress.vercel.app";
 const WA_URL = "https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36";
 const FB_URL = "https://www.facebook.com/share/1CLri6Dot2/";
@@ -377,14 +409,12 @@ const X_URL = "https://x.com/JayshanNewsYE";
 const YT_URL = "https://youtube.com/@jaishanpress?si=2K-4JCPkH06GyzZB";
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800";
 const DEFAULT_AUTHOR = "جيشان برس";
-
 const firebaseConfig = { apiKey: "AIzaSyDYoP8XRSQQ2JxGPe9WzGx2kM6faiR4tC6g", authDomain: "jaishan-press-4349a.firebaseapp.com", databaseURL: "https://jaishan-press-4349a-default-rtdb.firebaseio.com", projectId: "jaishan-press-4349a", storageBucket: "jaishan-press-4349a.firebasestorage.app", messagingSenderId: "719471479355", appId: "1:719471479355:web:03cc01c2935836383f6a1e", measurementId: "G-P988SZFFBH" };
 let db = null;
 try{
   if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   db = firebase.database();
 }catch(e){ console.log("Firebase error", e); }
-
 function ref(a,b){ if(b) return db.ref(b); if(typeof a==="string") return db.ref(a); return a; }
 function onValue(r, cb){ return r.on("value", s=>cb(s)); }
 function get(r){ return r.once("value"); }
