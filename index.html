@@ -991,5 +991,6 @@ function updateClock(){ const d=new Date(); document.getElementById('topClock').
 updateClock(); setInterval(updateClock, 60000);
 loadSettings(); updateFollowCount(); loadNews();
 </script>
+<div id="loginModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;padding:20px;border-radius:12px;width:90%;max-width:320px;text-align:center"><h3>دخول المالك</h3><input id="loginUser" placeholder="اسم المستخدم" style="width:100%;padding:10px;margin:8px 0"><input id="loginPass" type="password" placeholder="كلمة السر" style="width:100%;padding:10px;margin:8px 0"><button onclick="doLogin()" style="width:100%;padding:10px;background:#b71c1c;color:#fff;border:none;border-radius:8px">دخول</button><button onclick="closeLogin()" style="margin-top:8px;background:none;border:none">إغلاق</button></div></div>
 </body>
 </html>
