@@ -778,3 +778,15 @@ loadSettings(); updateFollowCount(); loadNews();
 </script>
 </body>
 </html>
+<script>
+function openLogin(){ var b=document.getElementById('loginBox'); if(b){ b.style.display='block'; b.scrollIntoView(); } else { alert('نافذة الدخول غير موجودة'); } window.scrollTo(0,0); }
+function closeLogin(){ var b=document.getElementById('loginBox'); if(b) b.style.display='none'; }
+function doLogin(){
+  var p=document.getElementById('loginPass').value.trim();
+  if(p==='abobkerabo@@'){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    alert('✅ أهلاً بك أستاذ أبوبكر');
+  } else { alert('❌ كلمة المرور خاطئة'); }
+}
+</script>
