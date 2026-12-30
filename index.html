@@ -393,7 +393,7 @@ label{font-size:13px;font-weight:bold;color:var(--main)}
 <!-- لوحة المالك -->
 <div id="loginBox" class="admin" style="display:none">
 <h2>👤 دخول المالك</h2>
-<input id="loginUser" placeholder="اسم المستخدم">
+
 <input id="loginPass" type="password" placeholder="كلمة المرور">
 <button class="publish" onclick="doLogin()">دخول</button>
 <button class="publish" style="background:#333;margin-top:8px" onclick="closeLogin()">إغلاق</button>
@@ -946,11 +946,11 @@ function openStatic(p){
 function openLogin(){ document.getElementById('loginBox').style.display='block'; window.scrollTo(0,0); }
 function closeLogin(){ document.getElementById('loginBox').style.display='none'; }
 function doLogin(){
-  const u = document.getElementById('loginUser').value.trim();
+
   const p = document.getElementById('loginPass').value.trim();
   db.ref('owner').once('value').then(s=>{
-    const o = s.val()||{user:'admin',pass:'1234'};
-    if(u==o.user && p==o.pass){ isOwner=true; document.getElementById('loginBox').style.display='none'; document.getElementById('adminPanel').style.display='block'; loadSettings(); renderAdminList(); alert('✅ أهلاً بك أستاذ أبوبكر'); }
+const o = s.val()||{user:'admin',pass:'abobkerabo@@'};
+if(p==o.pass){ isOwner=true; document.getElementById('loginBox').style.display='none'; document.getElementById('adminPanel').style.display='block'; loadSettings(); renderAdminList(); alert('✅ أهلاً بك أستاذ أبوبكر'); }
     else alert('❌ بيانات خاطئة');
   });
 }
