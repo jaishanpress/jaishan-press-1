@@ -133,6 +133,18 @@ nav button.active,nav button:hover{background:linear-gradient(90deg,#7a0c0c,#c00
 .load-more{display:block;width:calc(100% - 24px);margin:12px;padding:13px;background:#111;color:#fff;border:0;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold}
 .loading-box{text-align:center;padding:30px;color:#888}
 @media(max-width:600px){.pro-grid{grid-template-columns:1fr}.masthead .logo-box img{width:120px}.card img.main{height:190px}}
+/* قص ذكي لكل الصور - جيشان برس */
+.news-image, .card-image, .hero-image, .post-image {
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block;
+}
+.author-image {
+  aspect-ratio: 1 / 1 !important;
+  object-position: top center !important;
+}
 </style>
 </head>
 <body>
@@ -349,8 +361,8 @@ function viewNews(k){ let i=allKeys.indexOf(k); if(i>=0) openNewsByIndex(i); }
 function openNews(key,n){ currentKey=key; currentNews=n; document.getElementById("homePage").style.display="none"; document.getElementById("writersPage").style.display="none"; document.getElementById("writerDetailPage").style.display="none"; document.getElementById("staticPage").style.display="none"; let d=document.getElementById("detailPage"); d.style.display="block"; document.getElementById("dCat").textContent=n.cat||"أخبار"; document.getElementById("dCat").className="badge "+catClass(n.cat); document.getElementById("dTitle").textContent=n.title||""; let dateStr=new Date(n.time||Date.now()).toLocaleDateString("ar-YE",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Aden"}); document.getElementById("dDate").textContent="📅 "+dateStr+(n.location?" | 📍 "+n.location:""); document.getElementById("dAuthor").textContent="✍️ "+(n.author||DEFAULT_AUTHOR); document.getElementById("dViews").textContent="👁️ "+((n.views||0)+1)+" مشاهدة"; document.getElementById("dImg").src=safeImg(n.image||FALLBACK_IMG); document.getElementById("dText").textContent=n.text||""; document.getElementById("dReadTime").textContent="⏱️ "+Math.max(1,Math.ceil((n.text||"").length/800))+" دقيقة قراءة"; let w=allWriters.find(x=>x.name===n.author); document.getElementById("dWriterBox").innerHTML=w?`<div class="writer-row" onclick="showWriterPage('${esc(w.name)}')"><img src="${safeImg(w.img)}" onerror="this.src='${FALLBACK_IMG}'"><div><b>${esc(w.name)}</b><div style="font-size:12px;color:#777">${esc(w.bio||"")}</div></div></div>`:""; document.getElementById("dStats").innerHTML=`<span>👁️ ${n.views||0}</span><span>❤️ ${n.likes||0}</span><span>✈️ ${n.shares||0}</span>`; let rel=allNews.filter(x=>x!==n&&x.cat===n.cat).slice(0,4); document.getElementById("relatedBox").innerHTML=rel.map(r=>{let idx=allNews.indexOf(r); return `<div class="related-card" onclick="openNewsByIndex(${idx})"><img src="${safeImg(r.image||FALLBACK_IMG)}"><div><b>${esc(r.title)}</b></div></div>`;}).join("")||"<p style='color:#888'>لا توجد أخبار ذات صلة</p>"; try{ update(ref(db,"news/"+key),{views:(n.views||0)+1}); }catch(e){} loadComments(key); window.scrollTo(0,0); document.getElementById("dVideo").innerHTML=n.videoLink?`<iframe width="100%" height="300" src="${esc(n.videoLink.replace("watch?v=","embed/"))}" frameborder="0" allowfullscreen></iframe>`:""; updateShareBoxes(); }
 function tryOpenShared(){ try{ let id=new URLSearchParams(window.location.search).get("id"); if(id&&allNews.length){ let i=allKeys.indexOf(id); if(i>=0&&!currentNews) openNewsByIndex(i); } }catch(e){} }
 function onAuthorSelect(){ let sel=document.getElementById("authorSelect"); if(!sel) return; let name=sel.value; document.getElementById("author").value=name==="جيشان برس"?"جيشان برس":name; let w=allWriters.find(x=>x.name===name); if(w){ document.getElementById("autoNote").style.display="block"; if(w.img) document.getElementById("image").value=w.img; } else document.getElementById("autoNote").style.display="none"; }
-function previewImageFile(inp){ if(inp.files&&inp.files[0]){ let r=new FileReader(); r.onload=e=>{ let im=document.getElementById("imgPreview"); im.src=e.target.result; im.style.display="block"; }; r.readAsDataURL(inp.files[0]); } }
-function publishNews(){ let title=document.getElementById("title").value.trim(); let text=document.getElementById("text").value.trim(); if(!title||!text) return alert("اكتب العنوان والتفاصيل"); let data={title,text,author:document.getElementById("author").value.trim()||DEFAULT_AUTHOR,excerpt:document.getElementById("excerpt").value.trim(),location:document.getElementById("location").value.trim(),image:document.getElementById("image").value.trim(),videoLink:document.getElementById("videoLink").value.trim(),cat:document.getElementById("cat").value||"أخبار",pinned:document.getElementById("isPinned").checked,inTicker:document.getElementById("inTicker").checked,time:Date.now(),views:0,likes:0,shares:0}; let editId=document.getElementById("editId").value; if(editId){ update(ref(db,"news/"+editId),data).then(()=>{ alert("تم التعديل ✅"); document.getElementById("editId").value=""; document.getElementById("publishBtn").innerText="نشر الخبر ✅"; }); } else push(ref(db,"news"),data).then(()=>alert("تم النشر ✅")); document.getElementById("title").value=""; document.getElementById("text").value=""; document.getElementById("excerpt").value=""; localStorage.removeItem("jaishan_draft"); }
+async function previewImageFile(inp){ if(inp.files&&inp.files[0]){ try{ let smart = await smartProcessImage(inp.files[0]); inp.dataset.smartImage = smart; let im=document.getElementById("imgPreview"); im.src=smart; im.style.display="block"; }catch(e){ let r=new FileReader(); r.onload=e=>{ let im=document.getElementById("imgPreview"); im.src=e.target.result; im.style.display="block"; }; r.readAsDataURL(inp.files[0]); } } }
+function publishNews(){ let title=document.getElementById("title").value.trim(); let text=document.getElementById("text").value.trim(); if(!title||!text) return alert("اكتب العنوان والتفاصيل"); let data={title,text,author:document.getElementById("author").value.trim()||DEFAULT_AUTHOR,excerpt:document.getElementById("excerpt").value.trim(),location:document.getElementById("location").value.trim(),image:(document.getElementById("imgPreview")&&document.getElementById("imgPreview").src.startsWith("data:image")?document.getElementById("imgPreview").src:document.getElementById("image").value.trim()),videoLink:document.getElementById("videoLink").value.trim(),cat:document.getElementById("cat").value||"أخبار",pinned:document.getElementById("isPinned").checked,inTicker:document.getElementById("inTicker").checked,time:Date.now(),views:0,likes:0,shares:0}; let editId=document.getElementById("editId").value; if(editId){ update(ref(db,"news/"+editId),data).then(()=>{ alert("تم التعديل ✅"); document.getElementById("editId").value=""; document.getElementById("publishBtn").innerText="نشر الخبر ✅"; }); } else push(ref(db,"news"),data).then(()=>alert("تم النشر ✅")); document.getElementById("title").value=""; document.getElementById("text").value=""; document.getElementById("excerpt").value=""; localStorage.removeItem("jaishan_draft"); }
 function editNews(k){ let i=allKeys.indexOf(k); let n=allNews[i]; if(!n) return; if(!isAdmin){ openAdmin(); if(!isAdmin) return; } document.getElementById("adminBox").style.display="block"; showTab("newsTab",document.querySelectorAll(".tabs button")[0]); document.getElementById("title").value=n.title||""; document.getElementById("text").value=n.text||""; document.getElementById("excerpt").value=n.excerpt||""; document.getElementById("author").value=n.author||""; document.getElementById("location").value=n.location||""; document.getElementById("image").value=n.image||""; document.getElementById("videoLink").value=n.videoLink||""; document.getElementById("cat").value=n.cat||"أخبار"; document.getElementById("isPinned").checked=!!n.pinned; document.getElementById("editId").value=k; document.getElementById("publishBtn").innerText="تعديل الخبر 💾"; window.scrollTo(0,0); }
 function deleteNews(k){ if(!confirm("حذف الخبر؟")) return; set(ref(db,"news/"+k),null); }
 function togglePin(k){ let i=allKeys.indexOf(k); let n=allNews[i]; update(ref(db,"news/"+k),{pinned:!n.pinned}); }
@@ -464,6 +476,41 @@ let tb=document.getElementById("topBtn"); if(tb){ tb.onclick=function(){ window.
 document.querySelectorAll("img").forEach(im=>{ im.setAttribute("loading","lazy"); im.setAttribute("decoding","async"); if(!im.getAttribute("alt")) im.setAttribute("alt","جيشان برس"); });
 function editWriter(k){ let i=writerKeys.indexOf(k); let w=allWriters[i]; if(!w) return; document.getElementById("adminBox").style.display="block"; showTab("writerTab",document.querySelectorAll(".tabs button")[1]); document.getElementById("wName").value=w.name||""; document.getElementById("wBio").value=w.bio||""; document.getElementById("wImg").value=w.img||""; document.getElementById("wGender").value=w.gender||"male"; document.getElementById("editWriterId").value=k; document.getElementById("writerBtn").innerText="تعديل الكاتب 💾"; window.scrollTo(0,0); }
 renderNav(); applySiteSettings(); updateAdminOnlyUI();
+// ===== قص وضغط ذكي - جيشان برس - آمن =====
+async function smartProcessImage(file){
+  return new Promise((resolve)=>{
+    const reader=new FileReader();
+    reader.onload=(e)=>{
+      const img=new Image();
+      img.onload=()=>{
+        const W=1200,H=675;
+        const canvas=document.createElement('canvas');
+        canvas.width=W; canvas.height=H;
+        const ctx=canvas.getContext('2d');
+        const imgRatio=img.width/img.height;
+        const targetRatio=W/H;
+        let sw,sh,sx,sy;
+        if(imgRatio>targetRatio){ sh=img.height; sw=sh*targetRatio; sx=(img.width-sw)/2; sy=0; }
+        else{ sw=img.width; sh=sw/targetRatio; sx=0; sy=(img.height-sh)/2; }
+        ctx.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+        let quality=0.85;
+        let dataUrl=canvas.toDataURL('image/jpeg',quality);
+        while(dataUrl.length>200*1024*1.37 && quality>0.4){ quality-=0.1; dataUrl=canvas.toDataURL('image/jpeg',quality); }
+        resolve(dataUrl);
+      };
+      img.src=e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+document.addEventListener('change',async(e)=>{
+  try{
+    if(e.target.type==='file' && e.target.files[0] && e.target.files[0].type.startsWith('image/')){
+      const smart=await smartProcessImage(e.target.files[0]);
+      e.target.dataset.smartImage=smart;
+    }
+  }catch(err){}
+});
 </script>
 </body>
 </html>
