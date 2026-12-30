@@ -790,3 +790,11 @@ function doLogin(){
   } else { alert('❌ كلمة المرور خاطئة'); }
 }
 </script>
+<script>
+setTimeout(function(){
+  if(localStorage.getItem('isOwner')=='1'){
+    var p=document.getElementById('adminPanel');
+    if(p){ p.style.display='block'; p.scrollIntoView(); }
+  }
+},2000);
+</script>
