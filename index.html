@@ -913,6 +913,36 @@ updateClock(); setInterval(updateClock, 60000);
 setupLogoLogin();
 if(localStorage.getItem('isOwner')=='1'){ isOwner=true; var p=document.getElementById('adminPanel'); if(p) p.style.display='block'; }
 loadSettings(); updateFollowCount(); loadNews();
+// إصلاح نهائي: اختيار الكاتب = صورته + تصنيفه تلقائياً
+function autoFillWriter(name){
+  if(!name) return;
+  var w = allWriters.find(x=>x.name==name || (x.name && name.includes(x.name)) || (name && x.name.includes(name)));
+  if(!w) return;
+  var a = document.getElementById('nAuthor');
+  if(a) a.value = w.name;
+  var img = document.getElementById('nAuthorImage');
+  if(img && w.image) img.value = w.image;
+  // تصنيف الكاتب تلقائياً من آخر مقالاته
+  var arts = allNews.filter(n=>(n.author||'').includes(w.name));
+  if(arts.length){
+    // أكثر تصنيف يكتبه هذا الكاتب
+    var counts = {};
+    arts.forEach(n=>{ var c=n.category||'أخبار'; counts[c]=(counts[c]||0)+1; });
+    var best = 'أخبار', max = 0;
+    for(var k in counts){ if(counts[k]>max){ max=counts[k]; best=k; } }
+    var cat = document.getElementById('nCategory');
+    if(cat) cat.value = best;
+  }
+}
+(function(){
+  var selects = document.querySelectorAll('select');
+  selects.forEach(function(sel){
+    // القائمة اللي فيها أسماء الكتّاب فقط
+    sel.addEventListener('change', function(){
+      autoFillWriter(this.value);
+    });
+  });
+})();  
 </script>
 </body>
 </html>
