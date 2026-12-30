@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دخول المالك - جيشان برس</title>
+<style>body{font-family:Tahoma;text-align:center;background:#f0f0f0;padding:20px}input{width:90%;padding:14px;margin:10px 0;font-size:18px}button{width:95%;padding:14px;background:#c00000;color:#fff;border:0;font-size:18px}</style>
+</head><body>
+<h2>👤 دخول المالك<br>جيشان برس</h2>
+<input id="p" type="password" placeholder="كلمة المرور">
+<button onclick="go()">دخول</button>
+<p id="msg"></p>
+<script>
+function go(){
+  var p=document.getElementById('p').value.trim();
+  if(p==='abobkerabo@@'){ localStorage.setItem('isOwner','1'); location.href='/?admin=1'; }
+  else { document.getElementById('msg').innerText='❌ كلمة خاطئة'; }
+}
+</script>
+</body></html>
