@@ -2,113 +2,103 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جيشان برس | JAISHAN PRESS - صوت الجنوب يصل للعالم</title>
-<meta name="description" content="جيشان برس - صحيفة إلكترونية يومية مستقلة جامعة - أخبار الجنوب واليمن والعالم - رئيس التحرير والمالك الصحفي أبوبكر المنصوري">
-<meta property="og:title" content="جيشان برس | JAISHAN PRESS">
-<meta property="og:description" content="صوت الجنوب يصل للعالم">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://jaishanpress.vercel.app/">
-<meta property="og:image" content="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125%282%29.jpg">
-<meta name="theme-color" content="#c00000">
-<link rel="preconnect" href="https://www.gstatic.com">
-<link rel="preconnect" href="https://i.postimg.cc">
-<link rel="preconnect" href="https://images.unsplash.com">
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-window.OneSignalDeferred = window.OneSignalDeferred || [];
-OneSignalDeferred.push(async function(OneSignal){ try{ await OneSignal.init({ appId: "17a13c1e-1dbb-4df3-8006-d9498c24d021" }); }catch(e){} });
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جيشان برس - JAISHAN PRESS | صوت الجنوب يصل للعالم</title>
+<meta name="description" content="جيشان برس - صحيفة إلكترونية يومية مستقلة جامعة - أخبار - مقالات - تقارير - تحقيقات - صوت الجنوب يصل للعالم">
+<link rel="icon" href="https://i.postimg.cc/XJ68Ctsn/IMG-20261216-WA0125%282%29.jpg">
 <style>
-:root{ --main:#c00000; --dark:#111; --bg:#f0f0f0; }
 *{box-sizing:border-box}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);margin:0;padding:0;padding-bottom:140px;color:#1a1a1a;line-height:1.6}
-img{max-width:100%;height:auto;display:block}
-body.dark{background:#111;color:#eee}
-body.dark .card,body.dark .admin,body.dark .detail,body.dark .stats,body.dark .search-box,body.dark .static-page,body.dark .pro-section{background:#1e1e1e;color:#eee}
-body.dark input,body.dark textarea,body.dark select{background:#2a2a2a;color:#fff;border-color:#444}
-.topbar{background:linear-gradient(90deg,#5e0808,#a31212);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:12px;gap:8px;flex-wrap:wrap}
-.topbar button{background:#fff;color:#7a0c0c;border:0;padding:7px 14px;border-radius:20px;cursor:pointer;font-family:inherit;font-weight:700}
-.topbar .darkbtn{background:#111!important;color:#fff!important}
-.masthead{background:#fff;padding:10px 12px;border-bottom:4px solid var(--main);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.masthead .logo-box{flex-shrink:0;text-align:center}
-.masthead .logo-box img{width:160px;height:auto;border-radius:10px;margin:0 auto}
-.masthead .owner-line{margin-top:5px;font-size:11px;color:#777}
-.masthead .live-box{text-align:left;flex:1}
-.masthead .live-badge{background:var(--main);color:#fff;display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.date-bar{background:linear-gradient(90deg,#5e0808,#a31212);color:#fff;text-align:center;font-size:13px;padding:7px;font-weight:bold}
-nav{background:#111;display:flex;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:50;scrollbar-width:none;border-bottom:3px solid #a31212}
-nav::-webkit-scrollbar{display:none}
-nav button{color:#fff;padding:14px 16px;font-size:14px;font-weight:bold;background:none;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
-nav button.active,nav button:hover{background:linear-gradient(90deg,#7a0c0c,#c00000)}
-.search-box{background:#fff;margin:10px;border-radius:10px;display:flex;overflow:hidden;border:1px solid #ddd}
-.search-box input{border:0;flex:1;padding:12px;font-family:inherit;outline:none;text-align:right}
-.search-box button{background:var(--main);color:#fff;border:0;padding:0 18px;cursor:pointer;font-family:inherit}
-.card{background:#fff;margin:12px;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
-.card img.main{width:100%;height:220px;object-fit:cover}
-.card .c-body{padding:14px}
-.card h2{font-size:18px;margin:8px 0;line-height:1.5}
-.card p{font-size:14px;color:#555;line-height:1.7;margin:0}
-.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:#fff}
-.badge-عاجل{background:#c00000}.badge-مقالات{background:#6a1b9a}.badge-رياضة{background:#0d7a3e}.badge-اقتصاد{background:#e65100}.badge-تقارير{background:#0d47a1}.badge-أخبار{background:#333}
-.time-ago{font-size:12px;color:#888}
-.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#777;margin-top:10px}
-.actions{display:flex;gap:8px;margin-top:10px}
-.actions button{flex:1;padding:10px;border:0;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold;background:#f5f5f5}
-.actions .readmore{background:var(--main);color:#fff}
-.ticker-wrap{margin:0;background:#000}
-.ticker-row{display:flex;align-items:stretch;height:36px;overflow:hidden}
-.ticker-row.red{background:#c00000}.ticker-row.black{background:#111}
-.ticker-label{background:#c00000;color:#fff;font-weight:bold;padding:0 14px;display:flex;align-items:center;white-space:nowrap;font-size:14px}
-.ticker-label.red2{background:#c00000}
+:root{--main:#c00000}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f2f2f2;color:#222;direction:rtl;padding-bottom:70px}
+a{color:var(--main)}
+.topbar{background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:13px;flex-wrap:wrap;gap:6px}
+.topbar button{background:#222;color:#fff;border:1px solid #444;padding:6px 10px;border-radius:20px;cursor:pointer;font-family:inherit}
+.masthead{background:#fff;padding:12px;text-align:center;cursor:pointer;border-bottom:3px solid var(--main)}
+.logo-box img{width:160px;max-width:90%;border-radius:10px}
+.owner-line{font-size:12px;color:#555;margin-top:6px;font-weight:bold}
+.live-box{margin-top:8px}
+.live-badge{background:#c00000;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;display:inline-block}
+.date-bar{background:var(--main);color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:bold}
+nav{background:#fff;display:flex;gap:6px;overflow-x:auto;padding:8px;position:sticky;top:0;z-index:90;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+nav button{background:#eee;border:0;padding:9px 14px;border-radius:20px;cursor:pointer;font-family:inherit;font-weight:bold;font-size:13px;white-space:nowrap}
+nav button.active{background:var(--main);color:#fff}
+.search-box{display:flex;gap:6px;padding:10px;background:#fff;margin:10px;border-radius:10px}
+.search-box input{flex:1;padding:11px;border:1px solid #ddd;border-radius:8px;font-family:inherit}
+.search-box button{background:var(--main);color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold}
+.ticker-wrap{margin:10px 12px 0}
+.ticker-row{display:flex;align-items:stretch;overflow:hidden;border-radius:8px;margin-bottom:6px;height:36px}
+.ticker-row.red{background:#c00000;color:#fff}
+.ticker-row.black{background:#111;color:#fff}
+.ticker-label{background:#ffeb00;color:#000;font-weight:bold;padding:0 12px;display:flex;align-items:center;white-space:nowrap;font-size:13px;z-index:2}
 .ticker-track{flex:1;overflow:hidden;position:relative;display:flex;align-items:center}
-.ticker-inner{display:flex;white-space:nowrap;will-change:transform;animation:tickerSlow 180s linear infinite}
-@keyframes tickerSlow{from{transform:translateX(0)}to{transform:translateX(50%)}}
-.j-item{padding:0 30px;font-size:14px;color:#fff;font-weight:bold}
+.ticker-inner{display:flex;white-space:nowrap;animation:tick 180s linear infinite;will-change:transform}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.j-item{padding:0 20px;font-size:14px;font-weight:bold}
 .j-cat{background:#ffeb00;color:#000;padding:2px 8px;border-radius:10px;margin-left:8px;font-size:12px}
-.j-dot{color:#ffeb00;padding:0 20px}
-.section{margin:16px 12px 6px;font-size:18px;font-weight:bold;display:flex;align-items:center;gap:8px}
-.admin{background:#fff;margin:12px;padding:14px;border-radius:12px;display:none;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-.admin input,.admin textarea,.admin select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-family:inherit;font-size:15px}
-.admin textarea{resize:vertical}
-.publish{width:100%;padding:13px;background:var(--main);color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:bold;font-size:16px;margin-top:8px;font-family:inherit}
+.j-dot{color:#ffeb00;padding:0 10px}
+.ad-box{background:#fff3cd;border:2px dashed #ff9800;margin:12px;padding:14px;border-radius:12px;text-align:center}
+.ad-box img{width:100%;border-radius:10px;margin-bottom:8px}
+.admin{background:#fff3cd;margin:12px;padding:12px;border-radius:12px;display:none;border:2px solid #ff9800}
+.admin input,.admin select,.admin textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-family:inherit}
+.admin label{font-size:13px;font-weight:bold;display:block;margin-top:8px}
+.publish{width:100%;padding:13px;background:var(--main);color:#fff;border:0;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold;margin:8px 0;font-size:15px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.tabs button{padding:10px 12px;border:0;border-radius:20px;background:#eee;cursor:pointer;font-family:inherit;font-weight:bold}
-.tabs button.active{background:var(--main);color:#fff}
-.owner-box{background:#fff3cd;padding:10px;border-radius:8px;font-size:13px}
-.owner-sec{background:#f9f9f9;padding:12px;border-radius:10px;margin:10px 0}
-.admin-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f9f9f9;padding:10px;border-radius:8px;margin:8px 0}
-.admin-item button{padding:8px 10px;border:0;border-radius:6px;cursor:pointer;font-family:inherit}
-.preview-img{width:100%;max-height:200px;object-fit:cover;border-radius:8px;display:none;margin-top:6px}
+.tabs button{flex:1;padding:10px;border:0;background:#eee;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold;font-size:12px}
+.tabs button.active{background:#111;color:#fff}
+.owner-box{background:#e8f5e9;padding:12px;border-radius:10px;font-size:13px;margin:10px 0}
+.owner-sec{background:#fff;padding:12px;border-radius:10px;margin:10px 0;border:1px solid #eee}
+.owner-sec h4{margin:0 0 8px}
+.preview-img{width:100%;max-height:200px;object-fit:cover;border-radius:10px;display:none;margin:6px 0}
+.admin-item{background:#fff;padding:10px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid #eee}
+.admin-item button{padding:7px 12px;border:0;border-radius:6px;cursor:pointer;font-family:inherit;background:#333;color:#fff;font-size:12px}
+.section{background:#fff;margin:14px 12px 8px;padding:10px 12px;border-radius:10px;font-weight:bold;font-size:17px;border-right:5px solid var(--main)}
+#newsList,#mostRead,#articlesList,#freeSpaceList,#writersList,#writersPageList{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.card img.main{width:100%;height:180px;object-fit:cover;display:block}
+.c-body{padding:11px}
+.c-body h2{font-size:15px;line-height:1.6;margin:8px 0}
+.c-body p{font-size:13px;color:#666;line-height:1.7;margin:0}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold;color:#fff;background:var(--main)}
+.badge-عاجل{background:#c00000}.badge-مقالات{background:#6a1b9a}.badge-رياضة{background:#0d7a3e}.badge-اقتصاد{background:#ff9800}.badge-تقارير{background:#0d47a1}.badge-أخبار{background:#333}
+.time-ago{font-size:11px;color:#999}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#777;margin-top:8px}
+.actions{display:flex;gap:6px;margin-top:10px}
+.actions button{flex:1;padding:8px;border:1px solid #eee;background:#f9f9f9;border-radius:8px;cursor:pointer;font-family:inherit;font-size:12px}
+.actions .readmore{background:var(--main);color:#fff;border:0;font-weight:bold}
 .detail{background:#fff;margin:12px;border-radius:12px;overflow:hidden}
-.detail .d-body{padding:14px}
-.detail h1{font-size:22px;line-height:1.6;margin:10px 0}
-.detail .d-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#777}
-.detail .main-detail{width:100%;height:280px;object-fit:cover;object-position:center;border-radius:10px;display:block;}
-.detail #dText{font-size:17px;line-height:1.9;white-space:pre-line}
+.d-body{padding:16px}
+.d-body h1{font-size:22px;line-height:1.6;margin:10px 0}
+.d-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#777}
+.main-detail{width:100%;max-height:420px;object-fit:cover;display:block}
+#dText{font-size:16px;line-height:1.9;white-space:pre-line}
 .font-controls{display:flex;gap:8px;margin:12px 0}
-.font-controls button{flex:1;padding:10px;border:1px solid #ddd;background:#f9f9f9;border-radius:8px;cursor:pointer;font-family:inherit}
-.share-group-box{background:#f9f9f9;padding:14px;border-radius:10px;text-align:center;margin:14px 0}
-.share-group-box a{display:inline-block;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;margin:4px;font-weight:bold;font-size:14px}
-.share-row{display:flex;gap:8px;margin:12px 0}
-.share-row button{flex:1;padding:12px;border:0;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold}
-.wa-cta{background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:10px;cursor:pointer;font-weight:bold;margin:12px;font-size:15px}
-.wa-cta small{display:block;font-size:12px;opacity:.9;margin-top:4px}
-.social-box{background:#fff;margin:12px;padding:14px;border-radius:12px;text-align:center}
-.social-box a{display:inline-block;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;margin:4px;font-weight:bold;font-size:13px}
-.follow-box{background:#111;color:#fff;margin:12px;padding:14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.follow-btns{display:flex;gap:8px;flex-wrap:wrap}
-.follow-btns button,.follow-btns a{padding:10px 16px;border-radius:20px;border:0;cursor:pointer;font-weight:bold;text-decoration:none;font-family:inherit}
-#followBtn{background:#fff;color:#111}.follow-btns .wa-btn{background:#25D366;color:#fff}
-.follow-count{background:#fff;color:#111;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.writer-row,.writer-card{display:flex;gap:10px;align-items:center;background:#fff;margin:10px 12px;padding:12px;border-radius:12px;cursor:pointer}
-.writer-row img,.writer-card img{width:50px;height:50px;border-radius:50%;object-fit:cover;flex-shrink:0}
-.writer-page-head{background:#fff;margin:12px;padding:20px;border-radius:12px;text-align:center}
-.writer-page-head img{width:90px;height:90px;border-radius:50%;object-fit:cover;margin:0 auto}
-.pro-section{margin:12px}.pro-section-head{display:flex;justify-content:space-between;align-items:center}
-.pro-section-head button{background:var(--main);color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer;font-family:inherit}
+.font-controls button{padding:9px 14px;border:1px solid #ddd;background:#fff;border-radius:8px;cursor:pointer;font-family:inherit}
+.writer-row{display:flex;gap:10px;align-items:center;background:#f9f9f9;padding:10px;border-radius:10px;margin:10px 0;cursor:pointer}
+.writer-row img,.writer-card img{width:55px;height:55px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.writer-card{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:12px}
+.writer-page-head{text-align:center;background:#fff;padding:16px;border-radius:12px;margin:12px}
+.writer-page-head img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+.wa-cta{background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:12px;margin:12px;cursor:pointer;font-weight:bold;font-size:16px}
+.wa-cta small{display:block;font-size:12px;font-weight:normal;margin-top:4px;opacity:.9}
+.social-box{background:#fff;margin:12px;padding:16px;border-radius:12px;text-align:center}
+.social-box a{display:inline-block;color:#fff;padding:10px 16px;border-radius:20px;margin:4px;text-decoration:none;font-weight:bold;font-size:13px}
+.follow-box{background:#fff;margin:12px;padding:14px;border-radius:12px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.follow-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.follow-btns button,.follow-btns a{padding:10px 18px;border-radius:20px;border:0;cursor:pointer;font-weight:bold;text-decoration:none;font-size:13px}
+#followBtn{background:#111;color:#fff}
+#followBtn.followed{background:#0d7a3e}
+.wa-btn{background:#25D366;color:#fff}
+.follow-count{font-size:12px;color:#777}
+.share-group-box{background:#f9f9f9;border-radius:10px;padding:14px;text-align:center;margin:14px 0}
+.share-group-box a{display:inline-block;color:#fff;padding:10px 16px;border-radius:20px;margin:4px;text-decoration:none;font-weight:bold}
+.share-row{display:flex;gap:6px;margin:12px 0}
+.share-row button{flex:1;padding:11px;border:0;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold}
+.pro-section{margin:12px}
+.pro-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pro-section-head h3{margin:0}
+.pro-section-head button{background:#111;color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer;font-family:inherit}
 .pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .pro-card{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer}
+.pro-card{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer}
 .pro-card img{width:100%;height:130px;object-fit:cover}
 .pro-card-body{padding:10px}.pro-card-body h4{font-size:14px;margin:8px 0;line-height:1.5}
 .pro-card-body p{font-size:12px;color:#666;margin:0}
@@ -135,17 +125,11 @@ nav button.active,nav button:hover{background:linear-gradient(90deg,#7a0c0c,#c00
 .load-more{display:block;width:calc(100% - 24px);margin:12px;padding:13px;background:#111;color:#fff;border:0;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:bold}
 .loading-box{text-align:center;padding:30px;color:#888}
 @media(max-width:600px){.pro-grid{grid-template-columns:1fr}.masthead .logo-box img{width:120px}.card img.main{height:190px}}
-.news-image, .card-image, .hero-image, .post-image {
-  width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  object-fit: cover !important;
-  object-position: top center !important;
-  display: block;
-}
-.author-image {
-  aspect-ratio: 1 / 1 !important;
-  object-position: top center !important;
-}
+.news-image,.card-image,.hero-image,.post-image{width:100% !important;aspect-ratio:16 / 9 !important;object-fit:cover !important;object-position:top center !important;display:block}
+.author-image{aspect-ratio:1 / 1 !important;object-position:top center !important}
+body.dark{background:#111;color:#eee}
+body.dark .card,body.dark .detail,body.dark .section,body.dark .social-box,body.dark .follow-box,body.dark .writer-card,body.dark .masthead{background:#222;color:#eee}
+body.dark .c-body p{color:#aaa}
 </style>
 </head>
 <body>
@@ -212,60 +196,42 @@ nav button.active,nav button:hover{background:linear-gradient(90deg,#7a0c0c,#c00
 <label>🟢 قالب القروب - الأخبار - مختصر</label><textarea id="shareTemplateNews" rows="10">*صحيفة جيشان برس*
 *JAISHAN PRESS*
 ━━━━━━━━━━━━━━━
-
 *📰 {location}*
 📅 {date}
-
 *{title}*
-
 💬 {excerpt}
-
 🔗 لقراءة الخبر كاملاً 👇
 {link}
-
 📌 *قرأت الخبر كاملاً في قناة جيشان برس على واتساب*
 🟢 https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
-
 📲 تابعنا:
 🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
 🌐 الموقع: https://jaishanpress.vercel.app</textarea>
 <label>🟢 قالب القروب - المقالات - مختصر</label><textarea id="shareTemplateArticle" rows="10">*صحيفة جيشان برس*
 *JAISHAN PRESS*
 ━━━━━━━━━━━━━━━
-
 *🖋️ مقالات وآراء*
 📅 {date}
 📍 {location}
-
 *{title}*
-
 ✍️ بقلم: {author}
-
 💬 {excerpt}
-
 🔗 لقراءة المقال كاملاً 👇
 {link}
 📌 *قرأت المقال كاملاً في قناة جيشان برس على واتساب*
 🟢 https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
-
 📲 تابعنا:
 🟢 واتساب: https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
 🌐 الموقع: https://jaishanpress.vercel.app</textarea>
 <label>⬛ قالب القناة - كامل - زر النسخ الأسود</label><textarea id="copyTemplateFull" rows="10">*صحيفة جيشان برس*
 *JAISHAN PRESS*
 ━━━━━━━━━━━━━━━
-
 *{title}*
-
 ━━━━━━━━━━━━━━━
-
 {content}
-
 ━━━━━━━━━━━━━━━
-
 لقراءة الخبر كاملاً: 🌐
 {link}
-
 تابعنا: 📲
 قناة واتساب: 🟢
 https://whatsapp.com/channel/0029Vb8qqc3D38CMaMoMPf36
@@ -364,7 +330,17 @@ function openNews(key,n){ currentKey=key; currentNews=n; document.getElementById
 function tryOpenShared(){ try{ let id=new URLSearchParams(window.location.search).get("id"); if(id&&allNews.length){ let i=allKeys.indexOf(id); if(i>=0&&!currentNews) openNewsByIndex(i); } }catch(e){} }
 function onAuthorSelect(){ let sel=document.getElementById("authorSelect"); if(!sel) return; let name=sel.value; document.getElementById("author").value=name==="جيشان برس"?"جيشان برس":name; let w=allWriters.find(x=>x.name===name); if(w){ document.getElementById("autoNote").style.display="block"; if(w.img) document.getElementById("image").value=w.img; } else document.getElementById("autoNote").style.display="none"; }
 async function previewImageFile(inp){ if(inp.files&&inp.files[0]){ try{ let smart = await smartProcessImage(inp.files[0]); inp.dataset.smartImage = smart; let im=document.getElementById("imgPreview"); im.src=smart; im.style.display="block"; }catch(e){ let r=new FileReader(); r.onload=e=>{ let im=document.getElementById("imgPreview"); im.src=e.target.result; im.style.display="block"; }; r.readAsDataURL(inp.files[0]); } } }
-function publishNews(){ let title=document.getElementById("title").value.trim(); let text=document.getElementById("text").value.trim(); if(!title||!text) return alert("اكتب العنوان والتفاصيل"); let data={title,text,author:document.getElementById("author").value.trim()||DEFAULT_AUTHOR,excerpt:document.getElementById("excerpt").value.trim(),location:document.getElementById("location").value.trim(),image:(document.getElementById("imgPreview")&&document.getElementById("imgPreview").src.startsWith("data:image")?document.getElementById("imgPreview").src:document.getElementById("image").value.trim()),[STRIPPED] let editId=document.getElementById("editId").value; if(editId){ update(ref(db,"news/"+editId),data).then(()=>{ alert("تم التعديل ✅"); document.getElementById("editId").value=""; document.getElementById("publishBtn").innerText="نشر الخبر ✅"; }); } else push(ref(db,"news"),data).then(()=>alert("تم النشر ✅")); document.getElementById("title").value=""; document.getElementById("text").value=""; document.getElementById("excerpt").value=""; localStorage.removeItem("jaishan_draft"); }
+function publishNews(){
+  let title=document.getElementById("title").value.trim();
+  let text=document.getElementById("text").value.trim();
+  if(!title||!text) return alert("اكتب العنوان والتفاصيل");
+  let imgEl=document.getElementById("imgPreview");
+  let imgVal=(imgEl && imgEl.src && imgEl.src.startsWith("data:image")) ? imgEl.src : document.getElementById("image").value.trim();
+  let data={ title:title, text:text, author:document.getElementById("author").value.trim()||DEFAULT_AUTHOR, excerpt:document.getElementById("excerpt").value.trim(), location:document.getElementById("location").value.trim(), image:imgVal, videoLink:document.getElementById("videoLink").value.trim(), cat:document.getElementById("cat").value, kicker:document.getElementById("kicker")?document.getElementById("kicker").value.trim():"", time:Date.now(), views:0, likes:0, shares:0, pinned:document.getElementById("isPinned").checked, inTicker:document.getElementById("inTicker").checked };
+  let editId=document.getElementById("editId").value;
+  if(editId){ update(ref(db,"news/"+editId),data).then(()=>{ alert("تم التعديل ✅"); document.getElementById("editId").value=""; document.getElementById("publishBtn").innerText="نشر الخبر ✅"; }); } else { push(ref(db,"news"),data).then(()=>alert("تم النشر ✅")); }
+  document.getElementById("title").value=""; document.getElementById("text").value=""; document.getElementById("excerpt").value=""; localStorage.removeItem("jaishan_draft");
+}
 function publishQuickBreaking(){ let t=document.getElementById("quickBreaking").value.trim(); if(!t) return alert("اكتب الخبر العاجل"); push(ref(db,"news"),{title:t,text:t,author:"جيشان برس",cat:"عاجل",location:"عدن | الجنوب",time:Date.now(),views:0,likes:0,shares:0,inTicker:true,pinned:true}); alert("تم نشر العاجل ✅"); document.getElementById("quickBreaking").value=""; }
 function deleteQuickBreaking(){ if(!confirm("حذف كل العاجل؟")) return; allNews.filter(n=>n.cat==="عاجل").forEach(n=>{ let k=allKeys[allNews.indexOf(n)]; set(ref(db,"news/"+k),null); }); }
 function editNews(k){ let i=allKeys.indexOf(k); let n=allNews[i]; if(!n) return; if(!isAdmin){ openAdmin(); if(!isAdmin) return; } document.getElementById("adminBox").style.display="block"; showTab("newsTab",document.querySelectorAll(".tabs button")[0]); document.getElementById("title").value=n.title||""; document.getElementById("text").value=n.text||""; document.getElementById("excerpt").value=n.excerpt||""; document.getElementById("author").value=n.author||""; document.getElementById("location").value=n.location||""; document.getElementById("image").value=n.image||""; document.getElementById("videoLink").value=n.videoLink||""; document.getElementById("cat").value=n.cat||"أخبار"; document.getElementById("isPinned").checked=!!n.pinned; document.getElementById("editId").value=k; document.getElementById("publishBtn").innerText="تعديل الخبر 💾"; window.scrollTo(0,0); }
@@ -400,12 +376,11 @@ function renderArticles(){ let box=document.getElementById("articlesList"); if(!
 function renderFreeSpace(){ let box=document.getElementById("freeSpaceList"); if(!box) return; let arts=allNews.filter(n=>n.cat==="ساحة حرة").slice(0,4); if(!arts.length){ box.innerHTML='<p style="text-align:center;color:#888;padding:10px">الساحة الحرة بانتظار أول مقال من القراء ✍️</p>'; return; } box.innerHTML=arts.map(n=>{ let idx=allNews.indexOf(n); return `<div class="card" onclick="openNewsByIndex(${idx})"><div class="c-body"><span class="badge" style="background:#0d47a1">ساحة حرة</span><h2>${esc(n.title)}</h2><p>${esc((n.text||"").substring(0,120))}...</p><div class="meta"><span>✍️ ${esc(n.author||"قارئ")}</span></div></div></div>`; }).join(""); }
 function renderProSections(){ let box=document.getElementById("proSections"); if(!box) return; if(!allNews.length){ box.innerHTML=""; return; } let cats=[["أخبار الجنوب","🟢 أخبار الجنوب"],["أخبار اليمن","🇾🇪 أخبار اليمن"],["أخبار العالم","🌍 أخبار العالم"]]; let html=""; cats.forEach(([cat,title])=>{ let items=allNews.filter(n=>n.cat===cat).slice(0,3); if(!items.length) return; let cards=items.map(n=>{ let idx=allNews.indexOf(n); return `<div class="pro-card" onclick="openNewsByIndex(${idx})"><img src="${safeImg(n.image||FALLBACK_IMG)}" loading="lazy" decoding="async" onerror="this.src='${FALLBACK_IMG}'" alt=""><div class="pro-card-body"><span class="badge ${catClass(n.cat)}">${esc(n.cat)}</span><span class="time-ago" style="float:left">${timeAgo(n.time)}</span><h4>${esc(n.title)}</h4><p>${esc((n.text||"").substring(0,90))}...</p></div></div>`; }).join(""); html+=`<div class="pro-section"><div class="pro-section-head"><h3>${esc(title)}</h3><button onclick="filterCat('${esc(cat)}',this)">عرض الكل</button></div><div class="pro-grid">${cards}</div></div>`; }); box.innerHTML=html; }
 function renderFront(){ let pinned=allNews.find(n=>n.pinned); let box=document.getElementById("frontGrid"); if(!box) return; if(!pinned){ box.innerHTML=""; return; } let idx=allNews.indexOf(pinned); box.innerHTML=`<div class="pro-hero"><div class="pro-main" onclick="openNewsByIndex(${idx})"><img src="${safeImg(pinned.image||FALLBACK_IMG)}" loading="lazy" decoding="async" alt=""><div class="overlay"><span class="badge ${catClass(pinned.cat)}">${esc(pinned.cat)}</span><h2>${esc(pinned.title)}</h2><p>${esc((pinned.text||"").substring(0,120))}...</p></div></div></div>`; }
- function renderWritersAdminList(){ let box=document.getElementById("writersAdminList"); if(!box) return; if(!allWriters.length){ box.innerHTML='<p style="text-align:center;color:#888">لا يوجد كتّاب بعد</p>'; return; } box.innerHTML=allWriters.map((w,i)=>{ let k=writerKeys[i]; return `<div class="admin-item"><div style="display:flex;gap:10px;align-items:center"><img src="${safeImg(w.img||FALLBACK_IMG)}" style="width:45px;height:45px;border-radius:50%;object-fit:cover" onerror="this.src='${FALLBACK_IMG}'"><div><b>${esc(w.name)}</b><div style="font-size:12px;color:#777">${esc(w.bio||"")}</div></div></div><div style="display:flex;gap:5px"><button onclick="editWriter('${k}')" style="background:#1a73e8;color:#fff">تعديل ✏️</button><button onclick="deleteWriter('${k}')" style="background:#c00000;color:#fff">حذف</button></div></div>`; }).join(""); }
+function renderWritersAdminList(){ let box=document.getElementById("writersAdminList"); if(!box) return; if(!allWriters.length){ box.innerHTML='<p style="text-align:center;color:#888">لا يوجد كتّاب بعد</p>'; return; } box.innerHTML=allWriters.map((w,i)=>{ let k=writerKeys[i]; return `<div class="admin-item"><div style="display:flex;gap:10px;align-items:center"><img src="${safeImg(w.img||FALLBACK_IMG)}" style="width:45px;height:45px;border-radius:50%;object-fit:cover" onerror="this.src='${FALLBACK_IMG}'"><div><b>${esc(w.name)}</b><div style="font-size:12px;color:#777">${esc(w.bio||"")}</div></div></div><div style="display:flex;gap:5px"><button onclick="editWriter('${k}')" style="background:#1a73e8;color:#fff">تعديل ✏️</button><button onclick="deleteWriter('${k}')" style="background:#c00000;color:#fff">حذف</button></div></div>`; }).join(""); }
 function renderWritersPage(){ let box=document.getElementById("writersPageList"); if(!box) return; box.innerHTML=allWriters.map((w,i)=>{ let k=writerKeys[i]; let editBtn=isAdmin?`<button onclick="event.stopPropagation(); editWriter('${k}')" style="background:#1a73e8;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer">تعديل ✏️</button>`:""; return `<div class="writer-row"><div onclick="showWriterPage('${esc(w.name)}')" style="display:flex;gap:10px;align-items:center;flex:1;cursor:pointer"><img src="${safeImg(w.img)}" loading="lazy" decoding="async" onerror="this.src='${FALLBACK_IMG}'"><div><b>${esc(w.name)}</b><div style="font-size:12px;color:#777">${esc(w.bio||"")}</div></div></div>${editBtn}</div>`; }).join("")||"<p style='text-align:center'>لا يوجد كتّاب بعد</p>"; }
 function renderWriters(){ let box=document.getElementById("writersList"); if(!box) return; box.innerHTML=allWriters.slice(0,6).map(w=>{ let k=writerKeys[allWriters.indexOf(w)]; let editBtn=isAdmin?`<button onclick="event.stopPropagation(); editWriter('${k}')" style="background:#1a73e8;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer">تعديل ✏️</button>`:""; return `<div class="writer-card"><div onclick="showWriterPage('${esc(w.name)}')" style="display:flex;gap:10px;align-items:center;flex:1;cursor:pointer"><img src="${safeImg(w.img)}" loading="lazy" decoding="async" onerror="this.src='${FALLBACK_IMG}'"><div><b>${esc(w.name)}</b><div style="font-size:12px;color:#777">${esc(w.bio||"")}</div></div></div>${editBtn}</div>`; }).join(""); }
 function renderAdminList(){ let box=document.getElementById("adminList"); if(!box) return; box.innerHTML=allNews.map(n=>{ let k=allKeys[allNews.indexOf(n)]; return `<div class="admin-item"><b>${esc((n.title||"").substring(0,60))}</b><div style="display:flex;gap:5px;flex-wrap:wrap"><button onclick="viewNews('${k}')">عرض</button><button onclick="editNews('${k}')">تعديل</button><button onclick="togglePin('${k}')" style="background:#FF9800;color:#fff">${n.pinned?"إلغاء تثبيت":"📌 تثبيت"}</button><button onclick="toggleTicker('${k}')" style="background:#2196F3;color:#fff">${n.inTicker===false?"إضافة للشريط":"إزالة من الشريط"}</button><button onclick="deleteNews('${k}')" style="background:#c00000;color:#fff">حذف</button></div></div>`; }).join(""); }
 function applyGlobalTickerSpeed(){ let dur=globalTickerSpeed==="slow"?"180s":globalTickerSpeed==="normal"?"120s":"80s"; let t=document.getElementById("jayshanTickerTrack"); if(t) t.style.animationDuration=dur; let n=document.getElementById("jayshanNewsTrack"); if(n) n.style.animationDuration=dur; let txt=document.getElementById("currentSpeedText"); if(txt) txt.textContent="السرعة: "+(globalTickerSpeed==="slow"?"بطيئة مثل الجزيرة 🐢":globalTickerSpeed==="fast"?"سريع 🐇":"عادي 🚶"); }
-// === شريط عاجل - مصلح: يعرض عاجل فقط ===
 function renderTicker(){
   let track=document.getElementById("jayshanTickerTrack");
   if(!track) return;
@@ -503,7 +478,6 @@ let tb=document.getElementById("topBtn"); if(tb){ tb.onclick=function(){ window.
 document.querySelectorAll("img").forEach(im=>{ im.setAttribute("loading","lazy"); im.setAttribute("decoding","async"); if(!im.getAttribute("alt")) im.setAttribute("alt","جيشان برس"); });
 function editWriter(k){ let i=writerKeys.indexOf(k); let w=allWriters[i]; if(!w) return; document.getElementById("adminBox").style.display="block"; showTab("writerTab",document.querySelectorAll(".tabs button")[1]); document.getElementById("wName").value=w.name||""; document.getElementById("wBio").value=w.bio||""; document.getElementById("wImg").value=w.img||""; document.getElementById("wGender").value=w.gender||"male"; document.getElementById("editWriterId").value=k; document.getElementById("writerBtn").innerText="تعديل الكاتب 💾"; window.scrollTo(0,0); }
 renderNav(); applySiteSettings(); updateAdminOnlyUI();
-// === عداد الزوار الصحيح ===
 async function smartProcessImage(file){
   return new Promise((resolve)=>{
     const reader=new FileReader();
@@ -540,4 +514,4 @@ document.addEventListener('change',async(e)=>{
 });
 </script>
 </body>
-</html> 
+</html>
